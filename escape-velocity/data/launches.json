@@ -1,23 +1,23 @@
 {
-  "updated": "2026-11-29T03:06:18Z",
+  "updated": "2026-11-29T13:34:39Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
     {
       "id": "13270554-4bdb-42ae-916f-1bb54492204f",
-      "name": "Long March 6C | Unknown Payload",
-      "slug": "long-march-6c-unknown-payload",
-      "net": "2026-11-29T03:50:00Z",
+      "name": "Long March 6C | 4 satellites",
+      "slug": "long-march-6c-4-satellites",
+      "net": "2026-11-29T03:53:00Z",
       "window_start": "2026-11-29T03:46:00Z",
       "window_end": "2026-11-29T04:15:00Z",
       "status": {
-        "id": 1,
-        "name": "Go for Launch",
-        "abbrev": "Go"
+        "id": 3,
+        "name": "Launch Successful",
+        "abbrev": "Success"
       },
       "net_precision": {
-        "abbrev": "HR",
-        "name": "Hour"
+        "abbrev": "MIN",
+        "name": "Minute"
       },
       "provider": "China Aerospace Science and Technology Corporation",
       "provider_abbrev": "CASC",
@@ -29,14 +29,14 @@
         "diameter_m": 3.35
       },
       "mission": {
-        "name": "Unknown Payload",
-        "type": "Unknown",
-        "description": "Details TBD.",
-        "orbit": "Unknown",
-        "orbit_abbrev": "N/A"
+        "name": "4 satellites",
+        "type": "Earth Science",
+        "description": "Share-ride of 4 commercial Earth observation and technology demonstration satellites to SSO, including CAS' AIRSAT-12 & 13 X-band radar Earth observation satellites. Details TBD.",
+        "orbit": "Sun-Synchronous Orbit",
+        "orbit_abbrev": "SSO"
       },
       "pad": {
-        "name": "Launch Complex 9A",
+        "name": "Launch Complex 16 CZ-6C Pad",
         "location": "Taiyuan Satellite Launch Center, People's Republic of China",
         "country_code": "CN"
       },
