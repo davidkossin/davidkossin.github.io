@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T13:34:39Z",
+  "updated": "2026-11-29T21:51:00Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
@@ -51,15 +51,15 @@
     },
     {
       "id": "d74afbc7-0de5-491c-be05-4e9c31f736ac",
-      "name": "Falcon 9 Block 5 | Cygnus CRS-2 NG-25",
-      "slug": "falcon-9-block-5-cygnus-crs-2-ng-25",
+      "name": "Falcon 9 Block 5 | Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
+      "slug": "falcon-9-block-5-cygnus-crs-2-ng-25-ss-james-jim-a",
       "net": "2026-11-29T15:47:23Z",
       "window_start": "2026-11-29T15:47:23Z",
       "window_end": "2026-11-29T15:47:23Z",
       "status": {
-        "id": 1,
-        "name": "Go for Launch",
-        "abbrev": "Go"
+        "id": 9,
+        "name": "Payload Deployed",
+        "abbrev": "Deployed"
       },
       "net_precision": {
         "abbrev": "SEC",
@@ -75,7 +75,7 @@
         "diameter_m": 3.65
       },
       "mission": {
-        "name": "Cygnus CRS-2 NG-25",
+        "name": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
         "type": "Resupply",
         "description": "This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA.",
         "orbit": "Low Earth Orbit",
@@ -89,7 +89,7 @@
       "vandenberg": false,
       "webcasts": [
         {
-          "url": "https://www.youtube.com/watch?v=YLrybIli73I",
+          "url": "https://www.youtube.com/watch?v=p60kliiJUTs",
           "title": "NASA's Northrop Grumman Commercial Resupply Services 25 Launch",
           "type": "Official Webcast"
         },
@@ -115,7 +115,7 @@
       "id": "b0d27def-0a88-44c3-a947-1fd5b8503e2c",
       "name": "Falcon 9 Block 5 | USSF-380",
       "slug": "falcon-9-block-5-ussf-380",
-      "net": "2026-11-30T02:26:00Z",
+      "net": "2026-11-30T04:22:05Z",
       "window_start": "2026-11-30T02:26:00Z",
       "window_end": "2026-11-30T06:26:00Z",
       "status": {
@@ -124,8 +124,8 @@
         "abbrev": "Go"
       },
       "net_precision": {
-        "abbrev": "MIN",
-        "name": "Minute"
+        "abbrev": "SEC",
+        "name": "Second"
       },
       "provider": "SpaceX",
       "provider_abbrev": "SpX",
@@ -927,52 +927,6 @@
       "probability": null
     },
     {
-      "id": "11b218b1-5e40-4b9d-854e-50320299239d",
-      "name": "Falcon 9 Block 5 | BlueBird 14-16 (Block 2 #9-11)",
-      "slug": "falcon-9-block-5-bluebird-14-16-block-2-9-11",
-      "net": "2026-12-31T00:00:00Z",
-      "window_start": "2026-12-31T00:00:00Z",
-      "window_end": "2026-12-31T00:00:00Z",
-      "status": {
-        "id": 2,
-        "name": "To Be Determined",
-        "abbrev": "TBD"
-      },
-      "net_precision": {
-        "abbrev": "Q4",
-        "name": "Quarter 4"
-      },
-      "provider": "SpaceX",
-      "provider_abbrev": "SpX",
-      "vehicle": {
-        "name": "Falcon 9 Block 5",
-        "family": "falcon9",
-        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
-        "length_m": 70.0,
-        "diameter_m": 3.65
-      },
-      "mission": {
-        "name": "BlueBird 14-16 (Block 2 #9-11)",
-        "type": "Communications",
-        "description": "AST SpaceMobile’s Block 2 BlueBird satellites are designed to deliver up to 10 times the bandwidth capacity of the BlueBird Block 1 satellites, required to achieve 24/7 continuous cellular broadband service coverage in the United States, with beams designed to support a capacity of up to 40 MHz, enabling peak data transmission speeds up to 120 Mbps, supporting voice, full data and video applications. The Block 2 BlueBirds, featuring as large as 2400 square foot communications arrays, will be the largest satellites ever commercially deployed in Low Earth orbit once launched.\r\n\r\nThis launch will feature 3 satellites.",
-        "orbit": "Low Earth Orbit",
-        "orbit_abbrev": "LEO"
-      },
-      "pad": {
-        "name": "Space Launch Complex 40",
-        "location": "Cape Canaveral SFS, FL, USA",
-        "country_code": "US"
-      },
-      "vandenberg": false,
-      "webcasts": [],
-      "webcast_live": false,
-      "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/f9_on_slc-40_2_image_thumbnail_20240919072420.jpeg",
-        "credit": "SpaceX"
-      },
-      "probability": null
-    },
-    {
       "id": "2d0472b9-463d-49c8-afb1-7925e49a3368",
       "name": "Falcon 9 Block 5 | SDA Tranche 1 Tracking Layer A",
       "slug": "falcon-9-block-5-sda-tranche-1-tracking-layer-a",
@@ -1415,6 +1369,52 @@
         "name": "iQPS Launch 11",
         "type": "Earth Science",
         "description": "Synthetic aperture radar Earth observation satellite for Japanese Earth imaging company iQPS.",
+        "orbit": "Low Earth Orbit",
+        "orbit_abbrev": "LEO"
+      },
+      "pad": {
+        "name": "Unknown Pad",
+        "location": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+        "country_code": "NZ"
+      },
+      "vandenberg": false,
+      "webcasts": [],
+      "webcast_live": false,
+      "image": {
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
+        "credit": null
+      },
+      "probability": null
+    },
+    {
+      "id": "599ba2df-7483-4b2f-a083-2b5ddc06e069",
+      "name": "Electron | LOXSAT 1",
+      "slug": "electron-loxsat-1",
+      "net": "2026-12-31T00:00:00Z",
+      "window_start": "2026-12-31T00:00:00Z",
+      "window_end": "2026-12-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "name": "To Be Determined",
+        "abbrev": "TBD"
+      },
+      "net_precision": {
+        "abbrev": "Y",
+        "name": "Year"
+      },
+      "provider": "Rocket Lab",
+      "provider_abbrev": "RL",
+      "vehicle": {
+        "name": "Electron",
+        "family": "electron",
+        "description": "Electron is a two-stage orbital expendable launch vehicle (with an optional third stage) developed by the American aerospace company Rocket Lab. Electron is a small-lift launch vehicle designed to launch small satellites and cubesats to sun-synchronous orbit and low earth orbit. The Electron is the first orbital class rocket to use electric-pump-fed engines, powered by the 9 Rutherford engines on the first stage. It is also used as a suborbital testbed (called HASTE) for hypersonics research.",
+        "length_m": 18.0,
+        "diameter_m": 1.2
+      },
+      "mission": {
+        "name": "LOXSAT 1",
+        "type": "Technology",
+        "description": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple customers in the future.",
         "orbit": "Low Earth Orbit",
         "orbit_abbrev": "LEO"
       },
