@@ -1,54 +1,8 @@
 {
-  "updated": "2026-11-30T03:33:17Z",
+  "updated": "2026-11-30T15:47:00Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
-    {
-      "id": "13270554-4bdb-42ae-916f-1bb54492204f",
-      "name": "Long March 6C | 4 satellites",
-      "slug": "long-march-6c-4-satellites",
-      "net": "2026-11-29T03:53:00Z",
-      "window_start": "2026-11-29T03:46:00Z",
-      "window_end": "2026-11-29T04:15:00Z",
-      "status": {
-        "id": 3,
-        "name": "Launch Successful",
-        "abbrev": "Success"
-      },
-      "net_precision": {
-        "abbrev": "MIN",
-        "name": "Minute"
-      },
-      "provider": "China Aerospace Science and Technology Corporation",
-      "provider_abbrev": "CASC",
-      "vehicle": {
-        "name": "Long March 6C",
-        "family": "long-march",
-        "description": "The Long March 6C is a Chinese launch vehicle of the Long March family, which was developed by the China Aerospace Science and Technology Corporation (CASC) and the Shanghai Academy of Spaceflight Technology (SAST). The vehicle is a further development of the Long March 6A, with its solid rocket boosters deleted, with 2 YF-100 engines on the first stage and 1 YF-115 engine on the second stage.",
-        "length_m": 43.0,
-        "diameter_m": 3.35
-      },
-      "mission": {
-        "name": "4 satellites",
-        "type": "Earth Science",
-        "description": "Share-ride of 4 commercial Earth observation and technology demonstration satellites to SSO, including CAS' AIRSAT-12 & 13 X-band radar Earth observation satellites. Details TBD.",
-        "orbit": "Sun-Synchronous Orbit",
-        "orbit_abbrev": "SSO"
-      },
-      "pad": {
-        "name": "Launch Complex 16 CZ-6C Pad",
-        "location": "Taiyuan Satellite Launch Center, People's Republic of China",
-        "country_code": "CN"
-      },
-      "vandenberg": false,
-      "webcasts": [],
-      "webcast_live": false,
-      "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/cz-6c_on_the_la_image_thumbnail_20240507065153.jpeg",
-        "credit": "SAST/CASC"
-      },
-      "probability": null
-    },
     {
       "id": "d74afbc7-0de5-491c-be05-4e9c31f736ac",
       "name": "Falcon 9 Block 5 | Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
@@ -119,9 +73,9 @@
       "window_start": "2026-11-30T02:26:00Z",
       "window_end": "2026-11-30T06:26:00Z",
       "status": {
-        "id": 1,
-        "name": "Go for Launch",
-        "abbrev": "Go"
+        "id": 3,
+        "name": "Launch Successful",
+        "abbrev": "Success"
       },
       "net_precision": {
         "abbrev": "SEC",
@@ -151,8 +105,8 @@
       "vandenberg": true,
       "webcasts": [
         {
-          "url": "https://www.youtube.com/watch?v=xpfmP-4EGIw",
-          "title": "GO! - SpaceX - Falcon 9 - USSF-380 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
+          "url": "https://www.youtube.com/watch?v=6l2g2CgK1nM",
+          "title": "SpaceX USSF-380",
           "type": "Unofficial Re-stream"
         },
         {
@@ -161,9 +115,9 @@
           "type": "Unofficial Webcast"
         },
         {
-          "url": "https://www.youtube.com/watch?v=CLULlErcxF4",
-          "title": "SpaceX Launches Falcon 9 with USSF-380",
-          "type": "Unofficial Webcast"
+          "url": "https://x.com/i/broadcasts/2ybQqgpAAEJmBB",
+          "title": "USSF-380 Mission",
+          "type": "Official Webcast"
         }
       ],
       "webcast_live": false,
@@ -1429,6 +1383,52 @@
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
         "credit": null
+      },
+      "probability": null
+    },
+    {
+      "id": "0a07a23e-606a-4589-bf3e-c3e41bd4de51",
+      "name": "Falcon 9 Block 5 | SDA Tranche 2 Tracking Layer A",
+      "slug": "falcon-9-block-5-sda-tranche-2-tracking-layer-a",
+      "net": "2026-12-31T00:00:00Z",
+      "window_start": "2026-12-31T00:00:00Z",
+      "window_end": "2026-12-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "name": "To Be Determined",
+        "abbrev": "TBD"
+      },
+      "net_precision": {
+        "abbrev": "Y",
+        "name": "Year"
+      },
+      "provider": "SpaceX",
+      "provider_abbrev": "SpX",
+      "vehicle": {
+        "name": "Falcon 9 Block 5",
+        "family": "falcon9",
+        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
+        "length_m": 70.0,
+        "diameter_m": 3.65
+      },
+      "mission": {
+        "name": "SDA Tranche 2 Tracking Layer A",
+        "type": "Government/Top Secret",
+        "description": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Tracking Layer.",
+        "orbit": "Polar Orbit",
+        "orbit_abbrev": "PO"
+      },
+      "pad": {
+        "name": "Unknown Pad",
+        "location": "Cape Canaveral SFS, FL, USA",
+        "country_code": "US"
+      },
+      "vandenberg": false,
+      "webcasts": [],
+      "webcast_live": false,
+      "image": {
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
+        "credit": "SpaceX"
       },
       "probability": null
     }
