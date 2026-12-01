@@ -392,6 +392,10 @@ summary:focus-visible {
   cursor: pointer;
   font-size: 0.95rem;
   color: var(--text);
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  white-space: normal;
 }
 
 .history-answer {

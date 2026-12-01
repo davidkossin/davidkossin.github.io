@@ -90,6 +90,43 @@
     return d ? d.label : id;
   }
 
+  const DAY_FULL = {
+    mon: "Monday",
+    tue: "Tuesday",
+    wed: "Wednesday",
+    thu: "Thursday",
+    fri: "Friday",
+  };
+
+  function dayLabelFull(id) {
+    return DAY_FULL[id] || dayLabel(id);
+  }
+
+  function formatWeekMonday(monday) {
+    if (!monday) return "—";
+    const [y, m, d] = monday.split("-").map(Number);
+    const mon = new Date(Date.UTC(y, m - 1, d));
+    return new Intl.DateTimeFormat("en-US", {
+      timeZone: "UTC",
+      month: "short",
+      day: "numeric",
+    }).format(mon);
+  }
+
+  function historyResultReason(result) {
+    if (!result) return "";
+    if (result.reason === "other") {
+      const other = (result.reasonOther || "").trim();
+      if (other) return other;
+    }
+    return reasonLabel(result.reason, result.reasonOther);
+  }
+
+  function historySummaryText(h) {
+    if (!h.result) return formatWeekRange(h.monday);
+    return `${formatWeekMonday(h.monday)} · ${historyResultReason(h.result)} · ${dayLabelFull(h.result.day)}`;
+  }
+
   function formatWeekRange(monday) {
     if (!monday) return "—";
     const [y, m, d] = monday.split("-").map(Number);
@@ -305,10 +342,7 @@
     for (const h of history) {
       const details = document.createElement("details");
       const summary = document.createElement("summary");
-      summary.textContent = formatWeekRange(h.monday);
-      const ans = document.createElement("p");
-      ans.className = "history-answer";
-      ans.textContent = `Answer: ${reasonLabel(h.result.reason, h.result.reasonOther)} · ${dayLabel(h.result.day)}`;
+      summary.textContent = historySummaryText(h);
       const table = document.createElement("table");
       table.className = "picks-table";
       table.innerHTML =
@@ -316,7 +350,14 @@
       const tb = document.createElement("tbody");
       renderPicksTable(tb, h.picks, true);
       table.appendChild(tb);
-      details.append(summary, ans, table);
+      details.append(summary);
+      if (h.result) {
+        const ans = document.createElement("p");
+        ans.className = "history-answer";
+        ans.textContent = `Answer: ${reasonLabel(h.result.reason, h.result.reasonOther)} · ${dayLabel(h.result.day)}`;
+        details.append(ans);
+      }
+      details.append(table);
       list.appendChild(details);
     }
   }
