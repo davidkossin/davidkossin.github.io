@@ -321,13 +321,13 @@
   function renderScoreboard(rows) {
     const body = $("scoreboard-body");
     if (!rows || !rows.length) {
-      body.innerHTML = `<tr><td colspan="5" class="empty">No scored weeks yet.</td></tr>`;
+      body.innerHTML = `<tr><td colspan="4" class="empty">No scored weeks yet.</td></tr>`;
       return;
     }
     body.innerHTML = rows
       .map(
         (r, i) =>
-          `<tr><td>${i + 1}</td><td>${escapeHtml(r.name)}</td><td class="pts-cell">${r.points}</td><td>${r.weeksPlayed}</td><td>${r.exactHits}</td></tr>`
+          `<tr><td>${i + 1}</td><td>${escapeHtml(r.name)}</td><td class="pts-cell">${r.points}</td><td>${r.exactHits}</td></tr>`
       )
       .join("");
   }
