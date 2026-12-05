@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T17:09:09Z",
+  "updated": "2026-12-05T01:05:05Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
@@ -11,9 +11,9 @@
       "window_start": "2026-12-04T12:55:00Z",
       "window_end": "2026-12-04T13:24:00Z",
       "status": {
-        "id": 9,
-        "name": "Payload Deployed",
-        "abbrev": "Deployed"
+        "id": 3,
+        "name": "Launch Successful",
+        "abbrev": "Success"
       },
       "net_precision": {
         "abbrev": "MIN",
@@ -69,17 +69,17 @@
       "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
       "name": "Falcon 9 Block 5 | NROL-132",
       "slug": "falcon-9-block-5-nrol-132",
-      "net": "2026-12-04T20:17:56Z",
-      "window_start": "2026-12-04T20:02:00Z",
-      "window_end": "2026-12-04T23:02:00Z",
+      "net": "2026-12-05T19:48:00Z",
+      "window_start": "2026-12-05T19:48:00Z",
+      "window_end": "2026-12-05T22:48:00Z",
       "status": {
         "id": 1,
         "name": "Go for Launch",
         "abbrev": "Go"
       },
       "net_precision": {
-        "abbrev": "SEC",
-        "name": "Second"
+        "abbrev": "MIN",
+        "name": "Minute"
       },
       "provider": "SpaceX",
       "provider_abbrev": "SpX",
@@ -126,9 +126,9 @@
       "id": "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c",
       "name": "Falcon 9 Block 5 | OneWeb 21",
       "slug": "falcon-9-block-5-oneweb-21",
-      "net": "2026-12-06T15:54:00Z",
-      "window_start": "2026-12-06T15:54:00Z",
-      "window_end": "2026-12-06T15:54:00Z",
+      "net": "2026-12-07T15:50:00Z",
+      "window_start": "2026-12-07T15:50:00Z",
+      "window_end": "2026-12-07T15:50:00Z",
       "status": {
         "id": 1,
         "name": "Go for Launch",
