@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T20:42:46Z",
+  "updated": "2026-12-06T03:20:15Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
@@ -11,9 +11,9 @@
       "window_start": "2026-12-05T19:48:00Z",
       "window_end": "2026-12-05T23:48:00Z",
       "status": {
-        "id": 1,
-        "name": "Go for Launch",
-        "abbrev": "Go"
+        "id": 3,
+        "name": "Launch Successful",
+        "abbrev": "Success"
       },
       "net_precision": {
         "abbrev": "MIN",
@@ -43,8 +43,8 @@
       "vandenberg": true,
       "webcasts": [
         {
-          "url": "https://www.youtube.com/watch?v=ojZZHkUU55g",
-          "title": "GO! - SpaceX - Falcon 9 - NROL-132 - SLC-4E - Vandenberg Space Force Base, CA - Space Affairs Live",
+          "url": "https://www.youtube.com/watch?v=z-838WHey7A",
+          "title": "SpaceX NROL-132",
           "type": "Unofficial Re-stream"
         },
         {
@@ -58,9 +58,9 @@
           "type": "Official Webcast"
         }
       ],
-      "webcast_live": true,
+      "webcast_live": false,
       "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_thumbnail_20241024165957.jpeg",
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_thumbnail_20261205204359.jpeg",
         "credit": "SpaceX"
       },
       "probability": null
