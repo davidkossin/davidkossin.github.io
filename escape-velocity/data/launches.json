@@ -1,70 +1,8 @@
 {
-  "updated": "2026-12-06T03:20:15Z",
+  "updated": "2026-12-06T21:57:38Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
-    {
-      "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
-      "name": "Falcon 9 Block 5 | NROL-132",
-      "slug": "falcon-9-block-5-nrol-132",
-      "net": "2026-12-05T21:00:00Z",
-      "window_start": "2026-12-05T19:48:00Z",
-      "window_end": "2026-12-05T23:48:00Z",
-      "status": {
-        "id": 3,
-        "name": "Launch Successful",
-        "abbrev": "Success"
-      },
-      "net_precision": {
-        "abbrev": "MIN",
-        "name": "Minute"
-      },
-      "provider": "SpaceX",
-      "provider_abbrev": "SpX",
-      "vehicle": {
-        "name": "Falcon 9 Block 5",
-        "family": "falcon9",
-        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
-        "length_m": 70.0,
-        "diameter_m": 3.65
-      },
-      "mission": {
-        "name": "NROL-132",
-        "type": "Government/Top Secret",
-        "description": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
-        "orbit": "Low Earth Orbit",
-        "orbit_abbrev": "LEO"
-      },
-      "pad": {
-        "name": "Space Launch Complex 4E",
-        "location": "Vandenberg SFB, CA, USA",
-        "country_code": "US"
-      },
-      "vandenberg": true,
-      "webcasts": [
-        {
-          "url": "https://www.youtube.com/watch?v=z-838WHey7A",
-          "title": "SpaceX NROL-132",
-          "type": "Unofficial Re-stream"
-        },
-        {
-          "url": "https://www.youtube.com/watch?v=616dSPCHYio",
-          "title": "Live: SpaceX Falcon 9 rocket launches satellites for U.S. spy satellite agency from Vandenberg",
-          "type": "Unofficial Webcast"
-        },
-        {
-          "url": "https://x.com/i/broadcasts/2kEmZgyAnXEyJk",
-          "title": "NROL-132 Mission",
-          "type": "Official Webcast"
-        }
-      ],
-      "webcast_live": false,
-      "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_thumbnail_20261205204359.jpeg",
-        "credit": "SpaceX"
-      },
-      "probability": null
-    },
     {
       "id": "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c",
       "name": "Falcon 9 Block 5 | OneWeb 21",
@@ -1411,6 +1349,52 @@
       "webcasts": [],
       "webcast_live": false,
       "image": null,
+      "probability": null
+    },
+    {
+      "id": "dc570565-4dcf-4ab9-8174-bf88efef477f",
+      "name": "Long March 12A | Flight 2",
+      "slug": "long-march-12a-flight-2",
+      "net": "2026-12-31T00:00:00Z",
+      "window_start": "2026-12-31T00:00:00Z",
+      "window_end": "2026-12-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "name": "To Be Determined",
+        "abbrev": "TBD"
+      },
+      "net_precision": {
+        "abbrev": "Y",
+        "name": "Year"
+      },
+      "provider": "China Aerospace Science and Technology Corporation",
+      "provider_abbrev": "CASC",
+      "vehicle": {
+        "name": "Long March 12A",
+        "family": "long-march",
+        "description": "Long March 12A/Changzheng 12A (LM-12A/CZ-12A) is a reusable orbital launch vehicle developed by the Shanghai Academy of Spaceflight Technology (SAST) of the state-owned China Aerospace Science and Technology Corporation (CASC). The rocket is based on the Long March 12, but extensively re-designed for first stage re-usability, and use of gas generator cycle methane/liquid oxygen powered rocket engines in both stages.\r\n\r\nThe first stage uses 7 Longyun-70 engines designed and manufactured by the private company Jiuzhou Yunjian (JZYJ), while the second stage uses 1 YF-209V engine from CASC's Academy of Aerospace Liquid Propulsion Technology (AALPT).\r\n\r\nOn launch missions where the first stage is recovered, it will land on a down-range landing pad located in Minqin County, Gansu Province.",
+        "length_m": 69.0,
+        "diameter_m": 3.8
+      },
+      "mission": {
+        "name": "Flight 2",
+        "type": "Test Flight",
+        "description": "Second test launch of CASC/SAST’s Long March 12A rocket. Payload identities are TBD.",
+        "orbit": "Low Earth Orbit",
+        "orbit_abbrev": "LEO"
+      },
+      "pad": {
+        "name": "Long March 12 series Pad",
+        "location": "Jiuquan Satellite Launch Center, People's Republic of China",
+        "country_code": "CN"
+      },
+      "vandenberg": false,
+      "webcasts": [],
+      "webcast_live": false,
+      "image": {
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_12a__image_thumbnail_20251224005750.jpeg",
+        "credit": "CASC"
+      },
       "probability": null
     }
   ]
