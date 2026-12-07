@@ -200,3 +200,20 @@ body.familytree-page {
   .familytree-page .nebula { animation: none; }
   .panel, .panel.open, .node .card, .tbtn { transition: none; }
 }
+
+/* Branch controls */
+.count-bar {
+  position: absolute; right: 0.75rem; bottom: 0.75rem; z-index: 5;
+  padding: 0.4rem 0.7rem; font-size: 0.8rem; color: var(--muted);
+  background: rgba(14, 18, 38, 0.9); border: 1px solid rgba(232, 236, 255, 0.14); border-radius: 8px;
+}
+.count-bar[hidden] { display: none; }
+.ctl { cursor: pointer; outline: none; }
+.ctl .cbg { fill: #121736; stroke: rgba(232, 236, 255, 0.45); stroke-width: 1.4; }
+.ctl.plus .cbg { fill: #14264a; stroke: #7dd3fc; }
+.ctl:hover .cbg, .ctl:focus-visible .cbg { fill: #1d2f5c; stroke: #ffffff; }
+.ctl text { fill: #e8ecff; font-family: "Outfit", system-ui, sans-serif; font-size: 13px; font-weight: 500; text-anchor: middle; pointer-events: none; }
+.ctl .sign { font-size: 17px; font-weight: 500; }
+.stem { stroke: #6f7aa8; stroke-width: 1.6; }
+.edge.secondary { stroke: #8b86c9; }
+.branch-note { align-self: center; font-size: 0.82rem; color: var(--muted); }

@@ -4,7 +4,8 @@
 #   familytree/publish.sh [--dry-run] [--no-push] [-m "commit message"]
 #
 # Reads   $FT_SRC/tree.json and $FT_SRC/photos/   (default FT_SRC=/workspace/familytree)
-# Writes  <repo>/familytree/tree.json and <repo>/familytree/photos/
+# Writes  <repo>/familytree/tree.json (index: structure), details.json (bio, facts, photos)
+#         and <repo>/familytree/photos/
 # Checks  JSON shape, unique ids, parent/spouse references (dangling refs warn; hard errors abort)
 # Cleans  strips EXIF/metadata from photos, downsizes photos over 1600px (same file name and format)
 # Privacy removes birth.date for every person with living:true from the published copy
@@ -83,6 +84,8 @@ for p in people:
                 warnings.append("%s lists itself in %s" % (pid, key))
 
 # ---------- living privacy ----------
+import copy
+src_people_original = copy.deepcopy(people)
 stripped = 0
 for p in people:
     if isinstance(p, dict) and (p.get("living") is True or str(p.get("living")).lower() == "true"):
@@ -98,8 +101,111 @@ if errors:
     for w in warnings: print("  warn:  " + w, file=sys.stderr)
     sys.exit(1)
 
-with open(os.path.join(stage, "tree.json"), "w", encoding="utf-8") as f:
-    json.dump(data, f, ensure_ascii=False, indent=1); f.write("\n")
+# ---------- living privacy: birth dates quoted in the person's own bio/facts/captions ----------
+MONTHS = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December"
+def date_variants(dt):
+    dt = dt.strip()
+    core = re.sub(r"^(abt\.?|about|bef\.?|before|aft\.?|after|cal\.?|calculated|est\.?|estimated|circa|c\.?)\s+", "", dt, flags=re.I).strip()
+    out = set()
+    if len(re.sub(r"\D", "", core)) <= 4:
+        return out  # year only: too ambiguous to scrub from free text
+    out.add(core)
+    m = re.match(r"^(\d{1,2})\s+([A-Za-z]+)\.?\s+(\d{4})$", core)
+    if m:
+        d_, mon, y = m.groups()
+        for mm in (mon, mon[:3]):
+            out.add("%s %s %s" % (int(d_), mm, y)); out.add("%s %s %s" % (d_.zfill(2), mm, y))
+    m = re.match(r"^([A-Za-z]+)\.?\s+(\d{1,2}),?\s+(\d{4})$", core)
+    if m:
+        mon, d_, y = m.groups()
+        for mm in (mon, mon[:3]):
+            out.add("%s %s %s" % (mm, int(d_), y)); out.add("%s %s, %s" % (mm, int(d_), y))
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", core)
+    if m:
+        y, mo, d_ = m.groups()
+        mons = MONTHS.split("|")
+        mon = mons[int(mo) - 1] if 1 <= int(mo) <= 12 else None
+        if mon:
+            out.add("%d %s %s" % (int(d_), mon, y)); out.add("%s %s %s" % (d_, mon, y))
+    return {v for v in out if len(v) > 4}
+
+import re
+scrubbed_people = 0
+living_dates = {}
+for p in src_people_original:
+    if isinstance(p, dict) and (p.get("living") is True or str(p.get("living")).lower() == "true"):
+        b = p.get("birth")
+        dt = b.get("date") if isinstance(b, dict) else b
+        if isinstance(dt, str) and dt.strip():
+            v = date_variants(dt)
+            if v: living_dates[str(p.get("id"))] = v
+
+def scrub_text(t, variants):
+    for v in sorted(variants, key=len, reverse=True):
+        t = re.sub(r"(?<![\w])" + re.escape(v) + r"(?![\w])", "", t)
+    return t
+
+def scrub_obj(o, variants):
+    if isinstance(o, str): return scrub_text(o, variants)
+    if isinstance(o, list): return [scrub_obj(x, variants) for x in o]
+    if isinstance(o, dict): return {k: scrub_obj(v, variants) for k, v in o.items()}
+    return o
+
+# ---------- split: tree.json = index (structure), details.json = bio/facts/photos ----------
+# The page draws the tree from the index and loads details.json in the background (or when a
+# panel opens). Both are minified (no whitespace) so they gzip well on GitHub Pages.
+DETAIL_KEYS = ("bio", "facts", "photos", "lines", "familySources")
+index = {k: v for k, v in data.items() if k not in ("people", "details")}
+index_people, detail_people, sources, src_idx = [], {}, [], {}
+for p in people:
+    if not isinstance(p, dict):
+        continue
+    index_people.append({k: v for k, v in p.items() if k not in DETAIL_KEYS})
+    r = {}
+    for k in DETAIL_KEYS:
+        if k in ("lines", "familySources"):
+            continue  # not displayed by the page
+        v = p.get(k)
+        if not v:
+            continue
+        if k == "facts" and isinstance(v, list):
+            fs = []
+            for f in v:
+                if isinstance(f, dict) and isinstance(f.get("source"), str) and f.get("source"):
+                    f = dict(f)
+                    sname = f["source"]
+                    if sname not in src_idx:
+                        src_idx[sname] = len(sources); sources.append(sname)
+                    f["source"] = src_idx[sname]
+                fs.append(f)
+            v = fs
+        r[k] = v
+    if r:
+        detail_people[str(p.get("id"))] = r
+index_people_by_id = {str(p.get("id")): p for p in index_people}
+index["details"] = "details.json"
+details = {"sources": sources, "people": detail_people}
+
+def dump_min(obj, path):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
+        f.write("\n")
+
+for pid, variants in living_dates.items():
+    changed = False
+    for coll in (index_people_by_id, detail_people):
+        if pid in coll:
+            before = json.dumps(coll[pid], ensure_ascii=False)
+            coll[pid] = scrub_obj(coll[pid], variants)
+            if json.dumps(coll[pid], ensure_ascii=False) != before: changed = True
+    if changed: scrubbed_people += 1
+index["people"] = [index_people_by_id.get(str(p.get("id")), p) for p in index_people]
+dump_min(index, os.path.join(stage, "tree.json"))
+dump_min(details, os.path.join(stage, "details.json"))
+import gzip
+for fn in ("tree.json", "details.json"):
+    b = open(os.path.join(stage, fn), "rb").read()
+    print("  %-13s %8.0f KB raw, %6.0f KB gzip" % (fn, len(b) / 1024.0, len(gzip.compress(b, 9)) / 1024.0))
 
 # ---------- photos ----------
 from PIL import Image, ImageOps
@@ -156,6 +262,7 @@ if os.path.isdir(psrc):
 total = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(pstage) for f in fs)
 print("Validated %d people; %d photos (%d downsized, %d metadata-stripped), %.1f MiB" % (len(people), count, resized, cleaned, total / 1048576.0))
 if stripped: print("Removed birth dates for %d living people from the published copy." % stripped)
+if scrubbed_people: print("Removed %d living people's birth dates from their own bio, facts or photo captions." % scrubbed_people)
 if total > 80 * 1048576: print("  warn:  photos exceed 80 MiB; consider smaller images (GitHub Pages limit is 1 GB total)")
 for w in warnings: print("  warn:  " + w)
 PY
@@ -165,6 +272,7 @@ if [ "$DRY" = 1 ]; then echo "Dry run: validated only; repo not modified."; exit
 DEST="$REPO/familytree"
 mkdir -p "$DEST/photos"
 cp "$STAGE/tree.json" "$DEST/tree.json"
+cp "$STAGE/details.json" "$DEST/details.json"
 # mirror photos (add/update/delete)
 if command -v rsync >/dev/null; then
   rsync -a --delete "$STAGE/photos/" "$DEST/photos/"
@@ -173,12 +281,12 @@ else
 fi
 
 cd "$REPO"
-git add -A familytree/tree.json familytree/photos
-if git diff --cached --quiet -- familytree/tree.json familytree/photos; then
+git add -A familytree/tree.json familytree/details.json familytree/photos
+if git diff --cached --quiet -- familytree/tree.json familytree/details.json familytree/photos; then
   echo "No changes to publish."; exit 0
 fi
 N="$(python3 -c "import json;print(len(json.load(open('familytree/tree.json'))['people']))")"
-git commit -q -m "${MSG:-familytree: update data ($N people)}" -- familytree/tree.json familytree/photos
+git commit -q -m "${MSG:-familytree: update data ($N people)}" -- familytree/tree.json familytree/details.json familytree/photos
 git --no-pager log -1 --oneline
 if [ "$PUSH" = 1 ]; then
   out="$(git pull --rebase --autostash 2>&1)" || { echo "$out"; echo "git pull --rebase failed; not pushed." >&2; exit 1; }

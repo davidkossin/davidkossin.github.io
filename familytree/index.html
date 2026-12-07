@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="familytree.css?v=ft1" />
-  <script src="familytree.js?v=ft1" defer></script>
+  <link rel="stylesheet" href="familytree.css?v=ft2" />
+  <script src="familytree.js?v=ft2" defer></script>
   <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ed4660d74de24898991981cdb05e73b9"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body class="familytree-page">
@@ -29,6 +29,8 @@
       <button type="button" id="ft-zoom-in" class="tbtn" aria-label="Zoom in" title="Zoom in">+</button>
       <button type="button" id="ft-zoom-out" class="tbtn" aria-label="Zoom out" title="Zoom out">&minus;</button>
       <button type="button" id="ft-fit" class="tbtn wide" aria-label="Fit tree to screen" title="Fit to screen">Fit</button>
+      <button type="button" id="ft-expand-all" class="tbtn wide" title="Expand every branch">Expand all</button>
+      <button type="button" id="ft-collapse-all" class="tbtn wide" title="Collapse back to the oldest ancestors">Collapse all</button>
     </div>
   </header>
 
@@ -45,11 +47,13 @@
       <button type="button" class="tbtn wide" id="ft-focus-clear">Show all</button>
     </div>
 
+    <div class="count-bar" id="ft-countbar" hidden><span id="ft-count"></span></div>
+
     <div class="legend" id="ft-legend" aria-label="Legend" hidden>
       <span class="lg"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#56B4E9"/></svg>Male</span>
       <span class="lg"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#E69F00"/></svg>Female</span>
       <span class="lg"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0.5 L11.5 6 L6 11.5 L0.5 6 Z" fill="#b4bdd9"/></svg>Unspecified</span>
-      <span class="lg count" id="ft-count"></span>
+      
     </div>
 
     <aside class="panel" id="ft-panel" aria-label="Person details" aria-hidden="true">
