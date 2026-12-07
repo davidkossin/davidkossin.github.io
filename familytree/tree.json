@@ -3684,6 +3684,11 @@
      "text": "Occupation: Teacher, Planned Parenthood Volunteer Coordinator",
      "source": "family: Kossin Family Tree 1760 - 2026 (Family Tree Maker report compiled by Elyse Debra Eisenberg, exported 2026-10-18)",
      "confidence": "FAMILY"
+    },
+    {
+     "text": "Twin sister of Frances Carol Kossin",
+     "source": "family (David Kossin, 7 Dec 2026)",
+     "confidence": "FAMILY"
     }
    ],
    "photos": [
@@ -7613,14 +7618,14 @@
    "altNames": [],
    "sex": "F",
    "birth": {
-    "date": "",
+    "date": "26 Oct 1931",
     "place": "Bronx, NY"
    },
    "death": {
-    "date": "",
+    "date": "07 Dec 2026",
     "place": ""
    },
-   "living": true,
+   "living": false,
    "parents": [
     "maurice-norman-kossin-1889",
     "sarah-r-dolinsky-1895"
@@ -7658,6 +7663,16 @@
     {
      "text": "Occupation: Teacher; Assistant Occupational Therapist",
      "source": "family: Kossin Family Tree 1760 - 2026 (Family Tree Maker report compiled by Elyse Debra Eisenberg, exported 2026-10-18)",
+     "confidence": "FAMILY"
+    },
+    {
+     "text": "Died 7 Dec 2026",
+     "source": "family (David Kossin, 7 Dec 2026)",
+     "confidence": "FAMILY"
+    },
+    {
+     "text": "Twin sister of Carol Frances Kossin",
+     "source": "family (David Kossin, 7 Dec 2026)",
      "confidence": "FAMILY"
     }
    ],
