@@ -1,0 +1,78 @@
+{
+  "example": true,
+  "note": "Fictional example data used to test the page. Replace with real data via publish.sh.",
+  "people": [
+    {
+      "id": "p1", "name": "Harold Example", "sex": "M", "living": false,
+      "birth": { "date": "1921-03-14", "place": "Springfield, Illinois" },
+      "death": { "date": "1988-11-02", "place": "Springfield, Illinois" },
+      "parents": [], "spouses": ["p2"],
+      "bio": "Fictional person. Worked as a machinist and later as a shop foreman.",
+      "facts": [ { "text": "Listed as a machinist in the 1950 census.", "source": "Example census record", "confidence": "high" } ],
+      "photos": []
+    },
+    {
+      "id": "p2", "name": "Edith Example", "sex": "F", "living": false,
+      "birth": { "date": "1924-07-09", "place": "Peoria, Illinois" },
+      "death": { "date": "2001-05-21", "place": "Springfield, Illinois" },
+      "parents": [], "spouses": ["p1"],
+      "bio": "Fictional person. Taught elementary school for thirty years.",
+      "facts": [ { "text": "Married Harold Example in 1946.", "source": "Example marriage index", "confidence": "medium" } ],
+      "photos": []
+    },
+    {
+      "id": "p3", "name": "Margaret Example Sample", "sex": "F", "living": false,
+      "birth": { "date": "1948-01-30", "place": "Springfield, Illinois" },
+      "death": { "date": "2019-09-12", "place": "Denver, Colorado" },
+      "parents": ["p1", "p2"], "spouses": ["p4"],
+      "bio": "Fictional person.",
+      "facts": [ { "text": "Graduated from a state university in 1970.", "source": "Example yearbook", "confidence": "high" } ],
+      "photos": []
+    },
+    {
+      "id": "p4", "name": "Thomas Sample", "sex": "M", "living": false,
+      "birth": { "date": "1946-10-05", "place": "Omaha, Nebraska" },
+      "death": { "date": "2015-02-18", "place": "Denver, Colorado" },
+      "parents": [], "spouses": ["p3"],
+      "bio": "Fictional person.",
+      "facts": [],
+      "photos": []
+    },
+    {
+      "id": "p5", "name": "Walter Example", "sex": "M", "living": false,
+      "birth": { "date": "1951-06-22", "place": "Springfield, Illinois" },
+      "death": { "date": "2022-12-03", "place": "Chicago, Illinois" },
+      "parents": ["p1", "p2"], "spouses": ["p6"],
+      "bio": "Fictional person.",
+      "facts": [],
+      "photos": []
+    },
+    {
+      "id": "p6", "name": "Ana Example", "sex": "F", "living": false,
+      "birth": { "date": "1953-04-11", "place": "Chicago, Illinois" },
+      "death": { "date": "", "place": "" },
+      "parents": [], "spouses": ["p5"],
+      "bio": "Fictional person.",
+      "facts": [],
+      "photos": []
+    },
+    {
+      "id": "p7", "name": "Claire Sample", "sex": "F", "living": true,
+      "birth": { "date": "1977-08-17", "place": "Denver, Colorado" },
+      "death": { "date": "", "place": "" },
+      "parents": ["p3", "p4"], "spouses": [],
+      "bio": "Fictional person.",
+      "facts": [],
+      "photos": []
+    },
+    {
+      "id": "p8", "name": "Daniel Sample", "sex": "M", "living": false,
+      "birth": { "date": "1980-02-26", "place": "Denver, Colorado" },
+      "death": { "date": "2004-06-15", "place": "Boulder, Colorado" },
+      "parents": ["p3", "p4"], "spouses": [],
+      "bio": "Fictional person.",
+      "facts": [ { "text": "Fictional fact with no source.", "source": "", "confidence": "low" } ],
+      "photos": []
+    }
+  ]
+}

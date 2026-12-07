@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Family tree." />
+  <title>Family Tree · Objects In Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="familytree.css?v=ft1" />
+  <script src="familytree.js?v=ft1" defer></script>
+  <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ed4660d74de24898991981cdb05e73b9"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body class="familytree-page">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="nebula" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="../">Objects In Space</a>
+    <h1 class="page-title">Family Tree</h1>
+    <div class="search" role="search">
+      <input id="ft-search" type="search" placeholder="Search by name" autocomplete="off" spellcheck="false" aria-label="Search by name" aria-controls="ft-results" aria-autocomplete="list" />
+      <ul id="ft-results" class="results" role="listbox" hidden></ul>
+    </div>
+    <div class="zoom-controls" role="group" aria-label="Zoom">
+      <button type="button" id="ft-zoom-in" class="tbtn" aria-label="Zoom in" title="Zoom in">+</button>
+      <button type="button" id="ft-zoom-out" class="tbtn" aria-label="Zoom out" title="Zoom out">&minus;</button>
+      <button type="button" id="ft-fit" class="tbtn wide" aria-label="Fit tree to screen" title="Fit to screen">Fit</button>
+    </div>
+  </header>
+
+  <main class="stage" id="ft-stage">
+    <svg id="ft-svg" class="tree-svg" role="group" aria-label="Family tree" xmlns="http://www.w3.org/2000/svg">
+      <g id="ft-viewport"></g>
+    </svg>
+
+    <div class="status" id="ft-status" role="status" aria-live="polite">Loading family tree…</div>
+    <div class="chip example-note" id="ft-example" hidden>Example data</div>
+
+    <div class="focus-bar" id="ft-focusbar" hidden>
+      <span id="ft-focus-text"></span>
+      <button type="button" class="tbtn wide" id="ft-focus-clear">Show all</button>
+    </div>
+
+    <div class="legend" id="ft-legend" aria-label="Legend" hidden>
+      <span class="lg"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#56B4E9"/></svg>Male</span>
+      <span class="lg"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#E69F00"/></svg>Female</span>
+      <span class="lg"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0.5 L11.5 6 L6 11.5 L0.5 6 Z" fill="#b4bdd9"/></svg>Unspecified</span>
+      <span class="lg count" id="ft-count"></span>
+    </div>
+
+    <aside class="panel" id="ft-panel" aria-label="Person details" aria-hidden="true">
+      <button type="button" class="panel-close" id="ft-panel-close" aria-label="Close details">&times;</button>
+      <div class="panel-body" id="ft-panel-body"></div>
+    </aside>
+  </main>
+
+  <div class="lightbox" id="ft-lightbox" role="dialog" aria-modal="true" aria-label="Photo" hidden>
+    <button type="button" class="lb-close" id="ft-lb-close" aria-label="Close photo">&times;</button>
+    <button type="button" class="lb-nav prev" id="ft-lb-prev" aria-label="Previous photo">&lsaquo;</button>
+    <figure>
+      <img id="ft-lb-img" alt="" />
+      <figcaption id="ft-lb-cap"></figcaption>
+    </figure>
+    <button type="button" class="lb-nav next" id="ft-lb-next" aria-label="Next photo">&rsaquo;</button>
+  </div>
+
+  <noscript><p class="noscript">JavaScript is required to display the family tree.</p></noscript>
+  <script src="../stars.js"></script>
+</body>
+</html>
