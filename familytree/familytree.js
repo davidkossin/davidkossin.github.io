@@ -1684,14 +1684,80 @@
   var personLines = new Map(); // person id -> [line keys]
   var lineSaved = new Map();   // line key -> Set of expanded units (remember expansion per line)
   function isPlaceholderName(n) { n = str(n); return n === "" || n === "?" || /^\[unknown/i.test(n) || /^\?\s*$/.test(n); }
-  // Front-end display names for family lines, keyed by the root person id (survives data republishes
-  // and renames of placeholder names such as "? Kozuschnick").
-  var LINE_NAME_OVERRIDES = { "unknown-kozuschnick-1760": "Kozuschnick/Kossin" };
-  function lineNameFor(members) {
+  // Front-end surname labels for family lines (ft11), keyed by a root person id of the line (survives
+  // data republishes and renames of placeholder names such as "? Kozuschnick").
+  var LINE_NAME_OVERRIDES = {
+    "moses-yehoshua-horowitz-1700": "Ticktin",
+    "shimshon-ha-cohen-1750": "Ha-Cohen/Cohen",
+    "unknown-kozuschnick-1760": "Kozuschnick/Kossin",
+    "male-eisenberg-rotker-1760": "Eisenberg-Rotker",
+    "dvora-bessie-schulman-1810": "Tursh-Melnik",
+    "clara-tchurz-1830": "Tchurz",
+    "gershon-cohen-1820": "Gershon Cohen",
+    "goldie-rebecca-rifkin-1840": "Dolinsky",
+    "liba-eidinger-1850": "Berger",
+    "aron-benisz-1838": "Benisz",
+    "male-1-zartaisky": "Sartisky",
+    "abraham-hersch-ignacz-fuhrer-1836": "Fuhrer",
+    "unknown-otter": "Otter",
+    "gussie-schmier-1904": "Itzkowitz",
+    "george-ernest-farrington-1873": "Farrington",
+    "elizabeth-albeck-unknown": "Veizer"
+  };
+  function overrideFor(members) {
     for (var i = 0; i < members.length; i++) if (LINE_NAME_OVERRIDES[members[i]]) return LINE_NAME_OVERRIDES[members[i]];
+    return "";
+  }
+  // The couple as the line was named before ft11: root members' names, placeholder names left out.
+  function rootCoupleName(members) {
     var names = members.map(function (m) { return model.people.get(m).name; }).filter(function (n) { return !isPlaceholderName(n); });
     if (!names.length) names = members.map(function (m) { return model.people.get(m).name; });
     return names.join(" & ");
+  }
+  // Meaningless placeholder names ("Unknown", "Unknown spouse", "?") are left out of the small couple text.
+  function isMeaninglessName(n) {
+    n = str(n).replace(/\s+/g, " ").trim();
+    return isPlaceholderName(n) || /^unknown$/i.test(n) || /^unknown (spouse|wife|husband|partner)$/i.test(n) || /^\(?(surname )?unknown\)?$/i.test(n);
+  }
+  function coupleTextFor(members) {
+    return members.map(function (m) { return model.people.get(m).name; }).filter(function (n) { return !isMeaninglessName(n); }).join(" & ");
+  }
+  // Surname of a root person, for roots without an override: last word of the name once bracketed parts
+  // ("(Albeck)", "(1)", "(surname unknown)") and placeholder words ("Unknown", "spouse") are removed.
+  function nameTokens(id) {
+    var n = str(model.people.get(id).name).replace(/\([^)]*\)|\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim();
+    return n.split(" ").filter(function (t) { return !/^(unknown|spouse|wife|husband|girl|boy|child|son|daughter|\?)$/i.test(t) && !/^\d+$/.test(t); });
+  }
+  function surnameOf(id) { var toks = nameTokens(id); return toks.length ? toks[toks.length - 1] : ""; }
+  function givenOf(id) { var toks = nameTokens(id); return toks.length > 1 ? toks[0] : ""; }
+  // Fallback label: the male root's surname, otherwise the female root's, otherwise any root's.
+  function fallbackLabel(members) {
+    var order = ["M", "F", "U"], i, j;
+    for (i = 0; i < order.length; i++) for (j = 0; j < members.length; j++) {
+      if (model.people.get(members[j]).sex !== order[i]) continue;
+      var s = surnameOf(members[j]); if (s) return { label: s, from: members[j] };
+    }
+    return { label: rootCoupleName(members), from: members[0] };
+  }
+  function baseLabelFor(members) {
+    var o = overrideFor(members);
+    if (o) return { label: o, from: null };
+    return fallbackLabel(members);
+  }
+  // Two lines with the same label: add the first name of a root person in parentheses.
+  function disambiguateLabels(lines, Gs) {
+    var groups = new Map();
+    lines.forEach(function (l) { var k = l.name.toLowerCase(); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(l); });
+    groups.forEach(function (ls) {
+      if (ls.length < 2) return;
+      ls.forEach(function (l) {
+        var members = Gs.units[l.root].members, cands = [], sexes = ["M", "F", "U"];
+        sexes.forEach(function (sx) { members.forEach(function (m) { if (model.people.get(m).sex === sx) cands.push(m); }); });
+        var g = "";
+        for (var i = 0; i < cands.length && !g; i++) g = givenOf(cands[i]);
+        if (g) l.name = l.name + " (" + g + ")";
+      });
+    });
   }
   // Lines are computed per scope (a side, or everyone): the structure sc.G and the people in sc.set.
   function computeLines(sc) {
@@ -1729,13 +1795,14 @@
       if (minB != null) span = minB + " \u2013 " + (living ? "present" : (maxD != null ? maxD : "?"));
       else if (living) span = "to present";
       else if (maxD != null) span = "? \u2013 " + maxD;
-      var line = { key: key, root: r, name: lineNameFor(members), people: set, count: set.size, span: span };
+      var line = { key: key, root: r, name: baseLabelFor(members).label, couple: coupleTextFor(members), rootName: rootCoupleName(members), people: set, count: set.size, span: span };
       lines.push(line); byKey.set(key, line);
       set.forEach(function (id) {
         if (!pl.has(id)) pl.set(id, []);
         pl.get(id).push(key);
       });
     });
+    disambiguateLabels(lines, Gs);
     lines.sort(function (a, b) { return b.count - a.count || (a.name < b.name ? -1 : 1); });
     sc.LINES = lines; sc.lineByKey = byKey; sc.personLines = pl;
   }
@@ -2358,7 +2425,8 @@ function pluralRole(r) {
   function lineCard(line, isWhole, sc) {
     var b = h("button", { type: "button", "class": "line-card" + (isWhole ? " whole" : "") });
     b.appendChild(h("span", { "class": "line-name", text: isWhole ? "Whole tree" : line.name }));
-    b.setAttribute("data-search", isWhole ? "Whole tree" : line.name + " " + sc.G.units[line.root].members.map(function (m) { return model.people.get(m).name; }).join(" "));
+    if (!isWhole && line.couple) b.appendChild(h("span", { "class": "line-couple", text: line.couple }));
+    b.setAttribute("data-search", isWhole ? "Whole tree" : line.name + " " + (line.rootName || "") + " " + sc.G.units[line.root].members.map(function (m) { return model.people.get(m).name; }).join(" "));
     var meta = h("span", { "class": "line-meta" });
     meta.appendChild(h("span", { text: fmt(isWhole ? sc.G.ids.length : line.count) + " people" }));
     if (!isWhole && line.span) meta.appendChild(h("span", { text: line.span }));

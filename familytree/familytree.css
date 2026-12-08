@@ -239,7 +239,9 @@ body.familytree-page {
 .line-card:hover { background: #151a38; border-color: rgba(125, 211, 252, 0.7); }
 .line-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .line-card.whole { border-color: rgba(240, 228, 66, 0.55); }
-.line-name { font-size: 1.02rem; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
+.line-name { font-size: 1.4rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.01em; overflow-wrap: anywhere; }
+/* ft11: founding couple under the surname label, small like the count and year range */
+.line-couple { font-size: 0.85rem; line-height: 1.35; color: var(--muted); margin-top: -0.15rem; overflow-wrap: anywhere; }
 .line-meta { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font-size: 0.85rem; color: var(--muted); }
 
 /* ---------- ft4: how are we related ---------- */
