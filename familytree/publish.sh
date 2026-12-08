@@ -8,12 +8,13 @@
 #         and <repo>/familytree/photos/
 # Checks  JSON shape, unique ids, parent/spouse references (dangling refs warn; hard errors abort)
 # Cleans  strips EXIF/metadata from photos, downsizes photos over 1600px (same file name and format)
-# Privacy removes birth.date for every person with living:true from the published copy, and
-#         replaces every full date (day + month + year, any format) in a living person's own bio,
-#         fact text, photo captions and altNames with "[date withheld]" (URL dates stay unless they
-#         are that person's own birth date). A post-build check searches both published files for
-#         every living person's birth date in any format and aborts if it is in that person's own
-#         record; hits in other records are warnings.
+# Privacy removes birth.date for every person with living:true from the published copy. In a living
+#         person's own bio, fact text, photo captions and altNames, a full date is replaced by
+#         "[date withheld]" only if it matches that person's own source birth date (any format), or if
+#         it sits in an explicit birth context ("born", "B:", "birth", "Birthdate", "DOB" a few words
+#         before it, same clause). Other dates (marriages, events, email attributions) stay.
+#         A post-build check searches both published files for every living person's birth date in
+#         any format and aborts if it is in that person's own record; hits in other records are warnings.
 # Then    git commit + pull --rebase + push. Nothing is committed or pushed if validation fails.
 set -euo pipefail
 
@@ -107,12 +108,12 @@ if errors:
     sys.exit(1)
 
 # ---------- living privacy: full dates in a living person's own bio/facts/captions/altNames ----------
-# Every full date (day + month + year) in a living:true person's own bio, fact text, photo caption
-# and altNames is replaced by "[date withheld]", whatever its format: "13 May 1956", "May 13, 1956",
-# "10th March 2021", "3/20/2004", "10/23/1931", ISO 2004-03-20, 2-digit years (6/10/24) and
-# malformed years of 3 or 5 digits (29 Nov 19344). Year-only and month+year dates stay.
-# Dates inside URLs stay (they are article dates and redacting them would break the link) unless
-# they are that person's own birth date. Deceased people's text is not changed.
+# In a living:true person's own bio, fact text, photo caption and altNames, a full date (day + month
+# + year) is replaced by "[date withheld]" only when it matches that person's own source birth date,
+# in any format ("13 May 1956", "May 13, 1956", "10th March 2021", "3/20/2004", "10/23/1931", ISO
+# 2004-03-20, 2-digit years, malformed years such as 29 Nov 19344), or when it sits in an explicit
+# birth context. All other dates stay. Deceased people's text is not changed (Family Tree's source
+# cleanup already put "[date withheld]" in some deceased bios, and that is kept).
 import re
 REDACTED = "[date withheld]"
 MONTH_NAMES = ["january", "february", "march", "april", "may", "june", "july", "august",
@@ -202,17 +203,35 @@ _URL_RX = re.compile(r"(?:https?://|www\.)\S*", re.I)
 def in_url(t, start, end):
     return any(m.start() <= start and end <= m.end() for m in _URL_RX.finditer(t))
 
+import re
+BIRTH_KW = re.compile(r"(\bborn\b|\bB:|\bbirth(?:date|day)?\b|\bd\.?\s?o\.?\s?b\b\.?|(?<![\w.])b\.(?=\s*(?:\d|" + _MONTHW + r")))", re.I)
+NONBIRTH_KW = re.compile(r"\b(email|e-mail|facebook|fb|post|contributed|married|marriage|divorced|wedding|naturali[sz]\w*|died|death|published|article)\b", re.I)
+BOUND = re.compile(r"[.!?](?=\s|$)|\n|;|\(|\)")
+def birth_context(t, start):
+    """True if a birth keyword sits a few words before position `start`, in the same clause,
+    with no other-event/attribution keyword in between."""
+    before = t[max(0, start - 160):start]
+    cuts = [m.end() for m in BOUND.finditer(before)]
+    clause = before[max(cuts):] if cuts else before
+    kws = list(BIRTH_KW.finditer(clause))
+    if not kws: return False
+    kw = kws[-1]
+    between = clause[kw.end():]
+    if NONBIRTH_KW.search(between): return False
+    if len(re.findall(r"\S+", between)) > 8: return False
+    return True
+
 def redact_full_dates(t, birth=None):
-    """Replace every full date in t with REDACTED. URL dates are kept unless they are `birth`."""
+    """Replace with REDACTED only the full dates in t that match `birth` (the person's own source
+    birth date) or that sit in an explicit birth context. Returns (text, count)."""
     if not isinstance(t, str) or not t:
         return t, 0
     spans = find_full_dates(t)
     n = 0
     for s, e, cands in reversed(spans):
-        if in_url(t, s, e) and not is_own_birth(cands, birth):
-            continue
-        t = t[:s] + REDACTED + t[e:]
-        n += 1
+        if is_own_birth(cands, birth) or birth_context(t, s):
+            t = t[:s] + REDACTED + t[e:]
+            n += 1
     return t, n
 
 # ---------- split: tree.json = index (structure), details.json = bio/facts/photos ----------
@@ -428,8 +447,6 @@ for k, v in pub_details.items():
 full_births = {pid: b for pid, b in living_birth.items() if b}
 verify_fail, verify_warn = [], []
 for owner, where, path, s in owned:
-    if REDACTED in s and owner is not None and owner not in living_birth:
-        verify_fail.append("redaction marker found in a deceased person's record: %s %s%s" % (where, owner, path))
     spans = find_full_dates(s)
     if not spans:
         continue

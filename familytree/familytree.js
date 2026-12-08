@@ -123,6 +123,64 @@
     return "";
   }
 
+  /* ---------- age at death (deceased people only) ---------- */
+  var AGE_MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+  function parseAgeDate(s) {
+    s = str(s).trim();
+    if (!s) return null;
+    var q = "exact";
+    var m = /^(abt\.?|about|circa|c\.|cal\.?|est\.?|bef\.?|before|aft\.?|after)\s+/i.exec(s);
+    if (m) {
+      var w = m[1].toLowerCase().replace(/\.$/, "");
+      q = /^(bef|before)$/.test(w) ? "bef" : /^(aft|after)$/.test(w) ? "aft" : "abt";
+      s = s.slice(m[0].length).trim();
+    }
+    var r = { q: q, year: null, month: null, day: null }, mm;
+    if ((mm = /^(\d{1,2})\s+([A-Za-z]+)\.?,?\s+(\d{3,4})$/.exec(s))) { r.day = +mm[1]; r.month = AGE_MONTHS.indexOf(mm[2].slice(0, 3).toLowerCase()) + 1 || null; r.year = +mm[3]; }
+    else if ((mm = /^([A-Za-z]+)\.?\s+(\d{1,2}),?\s+(\d{3,4})$/.exec(s))) { r.month = AGE_MONTHS.indexOf(mm[1].slice(0, 3).toLowerCase()) + 1 || null; r.day = +mm[2]; r.year = +mm[3]; }
+    else if ((mm = /^([A-Za-z]+)\.?\s+(\d{3,4})$/.exec(s))) { r.month = AGE_MONTHS.indexOf(mm[1].slice(0, 3).toLowerCase()) + 1 || null; r.year = +mm[2]; }
+    else if ((mm = /^(\d{3,4})$/.exec(s))) { r.year = +mm[1]; }
+    else if ((mm = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s))) { r.year = +mm[1]; r.month = +mm[2]; r.day = +mm[3]; }
+    if (!r.year || !r.month) { r.month = r.month || null; r.day = null; }
+    return r.year ? r : null;
+  }
+  function ageAtDeath(p) {
+    if (p.living) return "";
+    var b = parseAgeDate(p.birth.date), d = parseAgeDate(p.death.date);
+    if (!b || !d) return "";
+    var ages;
+    if (b.q === "exact" && d.q === "exact") {
+      var hi = d.year - b.year, lo = hi - 1, rel = 0;   // rel: -1 death before birthday, +1 on/after, 0 unknown
+      if (b.month && d.month) {
+        if (d.month !== b.month) rel = d.month < b.month ? -1 : 1;
+        else if (b.day && d.day) rel = d.day < b.day ? -1 : 1;
+      }
+      ages = rel < 0 ? [lo] : rel > 0 ? [hi] : [lo, hi];
+    } else {
+      // the stated year is taken as the estimate (Abt.) or bound (Bef./Aft.)
+      function yearBounds(x) {
+        if (x.q === "bef") return [-Infinity, x.year - 1];
+        if (x.q === "aft") return [x.year + 1, Infinity];
+        return [x.year, x.year];   // exact, or Abt. taken as the estimate
+      }
+      var bb = yearBounds(b), dd = yearBounds(d);
+      var bLo = bb[0], bHi = bb[1], dLo = dd[0], dHi = dd[1];
+      var maxAge = dHi - bLo, minAge = dLo - bHi - 1;   // -1: the birthday may not have been reached
+      if (!isFinite(minAge) || !isFinite(maxAge)) return "";   // open-ended Bef./Aft. bound
+      ages = [];
+      for (var a = minAge; a <= maxAge; a++) ages.push(a);
+      if (ages.length > 3) return "";   // too uncertain to state an age
+    }
+    ages = ages.filter(function (a, i) { return ages.indexOf(a) === i; });
+    if (!ages.length || ages[0] < 0 || ages[ages.length - 1] > 120) return "";
+    var dash = "\u2013";
+    if (b.q === "exact" && d.q === "exact") {
+      if (ages.length === 1) return "Age " + ages[0];
+      return ages[0] + dash + ages[1];
+    }
+    return "about " + (ages.length === 1 ? ages[0] : ages[0] + dash + ages[ages.length - 1]);
+  }
+
   /* ---------- structure: spouse units, generations, layout parents ---------- */
   var G = null;          // full structure over all people
   var S = null;          // structure for the current scope (all people, or a focus subset)
@@ -548,6 +606,12 @@
     });
   }
 
+  var textMeasureCtx = null;
+  function textWidth(text, font) {
+    if (!textMeasureCtx) textMeasureCtx = document.createElement("canvas").getContext("2d");
+    textMeasureCtx.font = font;
+    return textMeasureCtx.measureText(text).width;
+  }
   function makeNode(id) {
     var p = model.people.get(id), pos = current.pos.get(id);
     var sexWord = p.sex === "M" ? "male" : p.sex === "F" ? "female" : "sex not specified";
@@ -562,6 +626,12 @@
     });
     if (life) {
       var dt = svgEl("text", { "class": "dt", x: 34, y: base + lines.length * 16 + 1 }); dt.textContent = life; g.appendChild(dt);
+      var age = ageAtDeath(p);
+      if (age) {
+        // same line as the years, only when it fits inside the card
+        var withAge = life === "Living" ? age : life + " \u00b7 " + age;
+        if (textWidth(withAge, '11.5px "Outfit", system-ui, sans-serif') <= NODE_W - 34 - 8) dt.textContent = withAge;
+      }
     }
     g.classList.toggle("selected", id === state.selected);
     g.classList.toggle("focus-root", state.mode !== "all" && id === state.focusId);
@@ -929,6 +999,8 @@
     var dl = h("dl", { "class": "kv" });
     eventRow(dl, p.living ? "Birthplace" : "Born", p.birth, p.living);
     if (!p.living) eventRow(dl, "Died", p.death, false);
+    var age = ageAtDeath(p);
+    if (age) { dl.appendChild(h("dt", { text: "Age" })); dl.appendChild(h("dd", { text: age.replace(/^Age /, "") })); }
     if (p.aka.length) { dl.appendChild(h("dt", { text: "Also" })); dl.appendChild(h("dd", { text: p.aka.join(", ") })); }
     if (dl.childNodes.length) panelBody.appendChild(dl);
 
