@@ -18,7 +18,8 @@
 
   var model = null;      // { people: Map, order: [] }
   var current = null;    // current layout
-  var state = { selected: null, mode: "all", focusId: null };
+  var state = { selected: null, mode: "all", focusId: null, line: null, view: "chart", rel: null };
+  // state.line: null = family-line picker (landing), "all" = whole tree, otherwise a family-line key
   var view = { k: 1, x: 0, y: 0 };
   var nodeEls = new Map();
   var anim = 0, touched = false;
@@ -441,13 +442,13 @@
 
     // parent-child edges: one line per child person, from the parent couple
     var edges = [], seen = new Set();
-    function addEdge(ax, ay, cx, cy, secondary) {
+    function addEdge(ax, ay, cx, cy, secondary, fromIds, childId) {
       var busY = Math.max(ay + 10, Math.min(cy - 28, ay + 60));
       if (cy - ay > ROW_H + 1) busY = cy - 28; // multi-row gap: keep the horizontal bus just above the child row
       var d = "M" + r1(ax) + " " + r1(ay) + "V" + r1(busY) + "H" + r1(cx) + "V" + r1(cy);
       var k = d + (secondary ? "s" : "");
       if (seen.has(k)) return; seen.add(k);
-      edges.push({ d: d, secondary: secondary, x1: ax, y1: ay, x2: cx, y2: cy, busY: busY });
+      edges.push({ d: d, secondary: secondary, x1: ax, y1: ay, x2: cx, y2: cy, busY: busY, child: childId, from: fromIds });
     }
     ids.forEach(function (id) {
       var ps = S.P.get(id).filter(function (p) { return pos.has(p); }); if (!ps.length) return;
@@ -459,12 +460,12 @@
         var left = a.x < b.x ? a : b, right = a.x < b.x ? b : a, ax, ay;
         if (Math.abs(a.idx - b.idx) === 1) { ax = (left.x + NODE_W + right.x) / 2; ay = a.y + NODE_H / 2; }
         else { ax = (left.x + right.x + NODE_W) / 2; ay = a.y + NODE_H; }
-        addEdge(ax, ay, cx, cy, a.unit.id !== layoutParent);
+        addEdge(ax, ay, cx, cy, a.unit.id !== layoutParent, [ps[0], ps[1]], id);
         rest = ps.slice(2);
       }
       rest.forEach(function (pp) {
         var q = pos.get(pp);
-        addEdge(q.x + NODE_W / 2, q.y + NODE_H, cx, cy, q.unit.id !== layoutParent);
+        addEdge(q.x + NODE_W / 2, q.y + NODE_H, cx, cy, q.unit.id !== layoutParent, [pp], id);
       });
     });
     var links = [];
@@ -472,7 +473,7 @@
       var u = units[uid];
       for (var i = 0; i + 1 < u.members.length; i++) {
         var a = pos.get(u.members[i]), y = a.y + NODE_H / 2;
-        links.push({ d: "M" + r1(a.x + NODE_W) + " " + y + "H" + r1(a.x + NODE_W + SPOUSE_GAP), x1: a.x + NODE_W, y1: y, x2: a.x + NODE_W + SPOUSE_GAP, y2: y });
+        links.push({ d: "M" + r1(a.x + NODE_W) + " " + y + "H" + r1(a.x + NODE_W + SPOUSE_GAP), x1: a.x + NODE_W, y1: y, x2: a.x + NODE_W + SPOUSE_GAP, y2: y, pair: [u.members[i], u.members[i + 1]] });
       }
       u.members.forEach(function (m, i) {
         S.SP.get(m).forEach(function (o) {
@@ -480,7 +481,7 @@
           if (j > i + 1) {
             var a = pos.get(m), b = pos.get(o), y = a.y + NODE_H;
             var x1 = a.x + NODE_W / 2, x2 = b.x + NODE_W / 2;
-            links.push({ d: "M" + x1 + " " + y + "C" + x1 + " " + (y + 22) + " " + x2 + " " + (y + 22) + " " + x2 + " " + y, x1: Math.min(x1, x2), y1: y, x2: Math.max(x1, x2), y2: y + 22 });
+            links.push({ d: "M" + x1 + " " + y + "C" + x1 + " " + (y + 22) + " " + x2 + " " + (y + 22) + " " + x2 + " " + y, x1: Math.min(x1, x2), y1: y, x2: Math.max(x1, x2), y2: y + 22, pair: [m, o] });
           }
         });
       });
@@ -599,8 +600,8 @@
       if (rendered.has(key)) return;
       var kind = key.charAt(0), i = key.slice(2), el;
       if (kind === "n") { el = makeNode(i); layers.nodes.appendChild(el); nodeEls.set(i, el); }
-      else if (kind === "e") { var e = current.edges[+i]; el = svgEl("path", { "class": "edge" + (e.secondary ? " secondary" : ""), d: e.d }); layers.edges.appendChild(el); }
-      else if (kind === "l") { el = svgEl("path", { "class": "spouse-link", d: current.links[+i].d }); layers.links.appendChild(el); }
+      else if (kind === "e") { var e = current.edges[+i]; el = svgEl("path", { "class": "edge" + (e.secondary ? " secondary" : "") + (relHighlight.edges.has(+i) ? " on-path" : ""), d: e.d }); layers.edges.appendChild(el); }
+      else if (kind === "l") { el = svgEl("path", { "class": "spouse-link" + (relHighlight.links.has(+i) ? " on-path" : ""), d: current.links[+i].d }); layers.links.appendChild(el); }
       else { el = makeCtl(current.ctls[+i]); layers.ctls.appendChild(el); }
       rendered.set(key, el);
     });
@@ -635,6 +636,8 @@
     }
     g.classList.toggle("selected", id === state.selected);
     g.classList.toggle("focus-root", state.mode !== "all" && id === state.focusId);
+    g.classList.toggle("on-path", relHighlight.people.has(id));
+    g.classList.toggle("rel-end", !!state.rel && (id === state.rel[0] || id === state.rel[1]));
     return g;
   }
 
@@ -671,13 +674,18 @@
     nodeEls.forEach(function (g, id) {
       g.classList.toggle("selected", id === state.selected);
       g.classList.toggle("focus-root", state.mode !== "all" && id === state.focusId);
+      g.classList.toggle("on-path", relHighlight.people.has(id));
+      g.classList.toggle("rel-end", !!state.rel && (id === state.rel[0] || id === state.rel[1]));
     });
+    refreshRenderedHighlights();
+    scheduleMinimap();
   }
 
   /* ---------- view transform ---------- */
   var cullPending = false;
   function applyView() {
     viewport.setAttribute("transform", "translate(" + view.x + " " + view.y + ") scale(" + view.k + ")");
+    updateMiniRect();
     if (!cullPending) {
       cullPending = true;
       requestAnimationFrame(function () { cullPending = false; updateVisible(); });
@@ -862,7 +870,14 @@
   window.addEventListener("resize", function () { clearTimeout(resizeT); resizeT = setTimeout(function () { if (!touched) defaultView(); }, 150); });
 
   /* ---------- focus (branch) ---------- */
-  var savedAll = null; // expansion state of the full tree while a focus view is open
+  var savedAll = null; // expansion state of the base scope (whole tree or family line) while a focus view is open
+  function baseStructure() {
+    var set = lineScopeSet(state.line);
+    if (!set) return G;
+    if (!lineStructs.has(state.line)) lineStructs.set(state.line, buildStructure(set));
+    return lineStructs.get(state.line);
+  }
+  var lineStructs = new Map();
   function visibleSetFor(mode, id) {
     var people = model.people;
     if (mode === "all" || !people.has(id)) return new Set(model.order);
@@ -881,7 +896,7 @@
     if (state.mode === "all" && mode !== "all") savedAll = new Set(expanded);
     state.mode = mode; state.focusId = mode === "all" ? null : id;
     if (mode === "all") {
-      S = G;
+      S = baseStructure();
       expanded = savedAll ? new Set(savedAll) : new Set();
       savedAll = null;
     } else {
@@ -909,6 +924,7 @@
   }
   document.getElementById("ft-focus-clear").addEventListener("click", function () {
     var keep = state.selected; setFocus("all"); if (keep && current.pos.has(keep)) centerOn(keep);
+    syncUrl(true);
   });
 
   /* ---------- toolbar expand/collapse all ---------- */
@@ -921,26 +937,41 @@
     touched = true;
     expanded = new Set();
     if (state.mode !== "all") {
-      state.mode = "all"; state.focusId = null; savedAll = null; S = G;
+      state.mode = "all"; state.focusId = null; savedAll = null; S = baseStructure();
       document.getElementById("ft-focusbar").hidden = true;
     }
     current = computeLayout();
     render();
     updateCount();
     defaultView();
+    syncUrl(true);
   });
 
   /* ---------- selection & panel ---------- */
   // Reveal a person (leave a focus view if it excludes them, expand collapsed ancestors), then select and pan.
-  function goToPerson(id, focusPanel) {
-    if (!model.people.has(id)) return;
+  // Leave a focus view / family line / the picker when it does not contain this person.
+  function ensureInScope(id) {
+    if (state.line !== null && S && S.unitOf.has(id) && state.mode === "all") return false;
+    var changed = false;
+    if (state.line === null) { setLine("all", { keepView: true }); changed = true; }
     if (state.mode !== "all" && !S.unitOf.has(id)) {
-      state.mode = "all"; state.focusId = null; S = G;
+      state.mode = "all"; state.focusId = null; S = baseStructure();
       expanded = savedAll ? new Set(savedAll) : new Set(); savedAll = null;
       document.getElementById("ft-focusbar").hidden = true;
-      current = computeLayout();
+      changed = true;
     }
-    if (revealPerson(id) || !current.pos.has(id)) { current = computeLayout(); render(); updateCount(); }
+    if (!S.unitOf.has(id) && state.line !== "all") {
+      // person is outside the chosen family line: show the whole tree
+      setLine("all", { keepView: true });
+      changed = true;
+    }
+    if (changed) current = computeLayout();
+    return changed;
+  }
+  function goToPerson(id, focusPanel) {
+    if (!model.people.has(id)) return;
+    var changed = ensureInScope(id);
+    if (revealPerson(id) || !current.pos.has(id) || changed) { current = computeLayout(); render(); updateCount(); }
     select(id, focusPanel);
   }
   function select(id, focusPanel) {
@@ -951,7 +982,8 @@
     updateClasses();
     buildPanel(p);
     panel.classList.add("open"); panel.setAttribute("aria-hidden", "false");
-    try { history.replaceState(null, "", "#" + encodeURIComponent(id)); } catch (e) {}
+    syncUrl(true);
+    updateCrumbs();
     centerOn(id);
     if (focusPanel) document.getElementById("ft-panel-close").focus({ preventScroll: true });
   }
@@ -959,7 +991,8 @@
     var had = state.selected;
     panel.classList.remove("open"); panel.setAttribute("aria-hidden", "true");
     state.selected = null; updateClasses();
-    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    syncUrl(true);
+    updateCrumbs();
     if (had && nodeEls.get(had)) nodeEls.get(had).focus({ preventScroll: true });
   }
   document.getElementById("ft-panel-close").addEventListener("click", closePanel);
@@ -1074,11 +1107,44 @@
     var acts = h("div", { "class": "focus-actions" });
     [["ancestors", "Ancestors"], ["descendants", "Descendants"], ["both", "Both"], ["all", "Show all"]].forEach(function (m) {
       var b = h("button", { type: "button", "class": "tbtn wide", text: m[1] });
-      b.addEventListener("click", function () { setFocus(m[0], p.id); centerOn(p.id); });
+      b.addEventListener("click", function () { setFocus(m[0], p.id); centerOn(p.id); syncUrl(true); });
       acts.appendChild(b);
     });
     panelBody.appendChild(acts);
+
+    panelBody.appendChild(h("h3", { text: "Share and compare" }));
+    var sacts = h("div", { "class": "focus-actions" });
+    var rel = h("button", { type: "button", "class": "tbtn wide", text: "How are we related?" });
+    rel.addEventListener("click", function () {
+      if (!relPick.a || (relPick.a && relPick.b)) { relPick.a = p.id; relPick.b = null; }
+      else relPick.b = p.id;
+      openRelate(null, null, false);
+      if (relPick.a && relPick.b) computeRelate();
+    });
+    sacts.appendChild(rel);
+    var copy = h("button", { type: "button", "class": "tbtn wide", text: "Copy link" });
+    var copyNote = h("span", { "class": "branch-note copy-note", role: "status" });
+    copy.addEventListener("click", function () { copyLink(copyNote); });
+    sacts.appendChild(copy);
+    sacts.appendChild(copyNote);
+    panelBody.appendChild(sacts);
     panel.scrollTop = 0;
+  }
+  function copyLink(note) {
+    var url = currentUrl();
+    function done(ok) { note.textContent = ok ? "Link copied" : "Copy failed"; setTimeout(function () { note.textContent = ""; }, 2500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(fallbackCopy(url)); });
+    } else done(fallbackCopy(url));
+  }
+  function fallbackCopy(text) {
+    var ta = h("textarea", { readonly: "readonly" });
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    ta.remove();
+    return ok;
   }
   function markerSvg(sex) {
     var s = svgEl("svg", { width: 12, height: 12, viewBox: "0 0 12 12", "aria-hidden": "true" });
@@ -1165,6 +1231,1038 @@
     else if (e.key === "Escape") { searchInput.value = ""; hideResults(); }
   });
 
+  /* ---------- family lines (root ancestor units of the full tree) ---------- */
+  // A family line is a root unit of the full structure (a couple or person with no recorded parents)
+  // together with all of its descendants and the spouses of those descendants.
+  var LINES = [];            // [{ key, root, name, people:Set, count, span }]
+  var lineByKey = new Map();
+  var personLines = new Map(); // person id -> [line keys]
+  var lineSaved = new Map();   // line key -> Set of expanded units (remember expansion per line)
+  function isPlaceholderName(n) { n = str(n); return n === "" || n === "?" || /^\[unknown/i.test(n) || /^\?\s*$/.test(n); }
+  function lineNameFor(members) {
+    var names = members.map(function (m) { return model.people.get(m).name; }).filter(function (n) { return !isPlaceholderName(n); });
+    if (!names.length) names = members.map(function (m) { return model.people.get(m).name; });
+    return names.join(" & ");
+  }
+  function computeLines() {
+    var people = model.people;
+    LINES = []; lineByKey = new Map(); personLines = new Map();
+    G.roots.forEach(function (r) {
+      var members = G.units[r].members;
+      var set = new Set(members), q = members.slice();
+      while (q.length) {
+        var x = q.pop();
+        people.get(x).children.forEach(function (c) { if (!set.has(c)) { set.add(c); q.push(c); } });
+      }
+      Array.from(set).forEach(function (x) { people.get(x).spouses.forEach(function (s) { set.add(s); }); });
+      var key = members.slice().sort()[0];
+      var minB = null, maxD = null, living = false;
+      set.forEach(function (id) {
+        var p = people.get(id);
+        if (p.living) living = true;
+        var b = yearOf(p.birth.date); if (b != null && (minB == null || b < minB)) minB = b;
+        var dd = p.living ? null : yearOf(p.death.date); if (dd != null && (maxD == null || dd > maxD)) maxD = dd;
+      });
+      var span = "";
+      if (minB != null) span = minB + " \u2013 " + (living ? "present" : (maxD != null ? maxD : "?"));
+      else if (living) span = "to present";
+      else if (maxD != null) span = "? \u2013 " + maxD;
+      var line = { key: key, root: r, name: lineNameFor(members), people: set, count: set.size, span: span };
+      LINES.push(line); lineByKey.set(key, line);
+      set.forEach(function (id) {
+        if (!personLines.has(id)) personLines.set(id, []);
+        personLines.get(id).push(key);
+      });
+    });
+    LINES.sort(function (a, b) { return b.count - a.count || (a.name < b.name ? -1 : 1); });
+  }
+  function lineNamesOf(id) {
+    return (personLines.get(id) || []).map(function (k) { return lineByKey.get(k).name; });
+  }
+  function lineScopeSet(key) {
+    if (key === "all" || !lineByKey.has(key)) return null;
+    return lineByKey.get(key).people;
+  }
+  function currentLineName() {
+    if (state.line === "all") return "Whole tree";
+    var l = lineByKey.get(state.line);
+    return l ? l.name : "";
+  }
+
+/* ---------- relationships ("How are we related?") ---------- */
+/* Blood: nearest common ancestor by generation distance. Generation distances (a, b) from A and B to
+   that ancestor give the label: a=0 direct ancestor; a=b=1 sibling; min=1 aunt/uncle; otherwise
+   Nth cousin (N = min-1) M times removed (M = |a-b|). When there is no common ancestor, a path that
+   uses a marriage is described as in-law / step where one of the two people is married into the
+   other's blood family, otherwise "Related by marriage". No path: "No connection found". */
+var ORD = ["zeroth", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth",
+  "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth", "twentieth"];
+var TIMES = ["", "once", "twice", "three times", "four times", "five times", "six times", "seven times", "eight times", "nine times", "ten times"];
+function ordinal(n) {
+  if (ORD[n]) return ORD[n];
+  var s = String(n), t = n % 100, suf = (t >= 11 && t <= 13) ? "th" : ({ 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th");
+  return s + suf;
+}
+function timesWord(n) { return TIMES[n] || (ordinal(n).replace(/th$|st$|nd$|rd$/, "") + " times"); }
+function greats(n) { var s = ""; for (var i = 0; i < n; i++) s += "great-"; return s; }
+function sexWord(sex, m, f, u) { return sex === "M" ? m : sex === "F" ? f : u; }
+
+// Ancestor map: id -> minimal generation distance (person themself = 0).
+function ancestorDists(id) {
+  var people = model.people, dist = new Map([[id, 0]]), q = [id];
+  while (q.length) {
+    var x = q.shift(), d = dist.get(x);
+    people.get(x).parents.forEach(function (p) {
+      if (!dist.has(p) || dist.get(p) > d + 1) { dist.set(p, d + 1); q.push(p); }
+    });
+  }
+  return dist;
+}
+// Blood relation of A to B from generation distances. Returns { up: word for A's role, down: ... } as
+// a function? Simpler: returns a descriptor.
+function bloodDescriptor(a, b, A, B) {
+  // A is `a` generations below the common ancestor, B is `b` below it.
+  var lo = Math.min(a, b), hi = Math.max(a, b);
+  if (lo === 0) {
+    // one is the ancestor of the other; hi = generations between them
+    if (hi === 1) return { kind: "direct", n: 1 };
+    return { kind: "direct", n: hi };
+  }
+  if (a === 1 && b === 1) return { kind: "sibling" };
+  if (lo === 1) return { kind: "avuncular", greats: hi - 2 };
+  return { kind: "cousin", n: lo - 1, removed: hi - lo };
+}
+function directWord(n, sex, older) {
+  // older=true: the ancestor's role (parent, grandparent); older=false: descendant's role (child, grandchild)
+  if (older) {
+    if (n === 1) return sexWord(sex, "father", "mother", "parent");
+    return greats(n - 2) + sexWord(sex, "grandfather", "grandmother", "grandparent");
+  }
+  if (n === 1) return sexWord(sex, "son", "daughter", "child");
+  return greats(n - 2) + sexWord(sex, "grandson", "granddaughter", "grandchild");
+}
+function siblingWord(sex, half) {
+  return (half ? "half-" : "") + sexWord(sex, "brother", "sister", "sibling");
+}
+function avuncularWord(g, sex, older) {
+  if (older) return greats(g) + sexWord(sex, "uncle", "aunt", "aunt or uncle");
+  return greats(g) + sexWord(sex, "nephew", "niece", "niece or nephew");
+}
+function cousinWord(n, removed) {
+  var s = ordinal(n) + " cousin";
+  if (removed === 1) s += " once removed";
+  else if (removed === 2) s += " twice removed";
+  else if (removed > 2) s += " " + timesWord(removed) + " removed";
+  return s;
+}
+
+// Common-ancestor search. Returns list of { c, a, b } candidates: minimal a+b, then minimal max.
+function commonAncestors(A, B) {
+  var dA = ancestorDists(A), dB = ancestorDists(B), out = [];
+  dA.forEach(function (a, c) {
+    if (!dB.has(c)) return;
+    out.push({ c: c, a: a, b: dB.get(c) });
+  });
+  if (!out.length) return { list: [], dA: dA, dB: dB };
+  var best = Infinity;
+  out.forEach(function (o) { best = Math.min(best, o.a + o.b); });
+  var ties = out.filter(function (o) { return o.a + o.b === best; });
+  var bestMax = Infinity;
+  ties.forEach(function (o) { bestMax = Math.min(bestMax, Math.max(o.a, o.b)); });
+  ties = ties.filter(function (o) { return Math.max(o.a, o.b) === bestMax; });
+  return { list: ties, all: out, dA: dA, dB: dB };
+}
+
+// Shortest path A -> B over parent and spouse links (undirected). Returns [{ id, via }] where via is
+// the link type from the previous person ("parent" = previous is parent of this, "child" = previous is
+// child of this, "spouse"). null if none.
+function shortestPath(A, B) {
+  var people = model.people;
+  if (A === B) return [{ id: A, via: null }];
+  var prev = new Map([[A, null]]), q = [A];
+  while (q.length) {
+    var x = q.shift(), p = people.get(x);
+    var nb = [];
+    p.parents.forEach(function (y) { nb.push([y, "parent"]); });
+    p.children.forEach(function (y) { nb.push([y, "child"]); });
+    p.spouses.forEach(function (y) { nb.push([y, "spouse"]); });
+    for (var i = 0; i < nb.length; i++) {
+      var y = nb[i][0];
+      if (prev.has(y)) continue;
+      prev.set(y, { from: x, via: nb[i][1] });
+      if (y === B) {
+        var path = [], cur = B;
+        while (cur != null) { var pr = prev.get(cur); path.push({ id: cur, via: pr ? pr.via : null }); cur = pr ? pr.from : null; }
+        return path.reverse();
+      }
+      q.push(y);
+    }
+  }
+  return null;
+}
+// Blood-only path through a common ancestor: A up to c, then down to B.
+function bloodPath(A, B, c, dA, dB) {
+  var people = model.people;
+  function upPath(x, target) {
+    // shortest chain x -> parent -> ... -> target
+    var prev = new Map([[x, null]]), q = [x];
+    while (q.length) {
+      var y = q.shift();
+      if (y === target) break;
+      var ps = people.get(y).parents;
+      for (var i = 0; i < ps.length; i++) if (!prev.has(ps[i])) { prev.set(ps[i], y); q.push(ps[i]); }
+    }
+    if (!prev.has(target)) return null;
+    var out = [], cur = target;
+    while (cur != null) { out.push(cur); cur = prev.get(cur); }
+    return out.reverse();
+  }
+  var up = upPath(A, c), down = upPath(B, c);
+  if (!up || !down) return null;
+  var ids = up.concat(down.reverse().slice(1));
+  return ids.map(function (id, i) {
+    if (!i) return { id: id, via: null };
+    var prevId = ids[i - 1];
+    return { id: id, via: people.get(id).parents.indexOf(prevId) >= 0 ? "child" : "parent" };
+  });
+}
+
+function sharedParents(A, B) {
+  var pa = model.people.get(A).parents, pb = model.people.get(B).parents;
+  return pa.filter(function (x) { return pb.indexOf(x) >= 0; });
+}
+function isHalfSiblings(A, B) {
+  var pa = model.people.get(A).parents, pb = model.people.get(B).parents, sh = sharedParents(A, B);
+  if (sh.length !== 1) return false;
+  return pa.some(function (x) { return sh.indexOf(x) < 0; }) || pb.some(function (x) { return sh.indexOf(x) < 0; });
+}
+
+// Blood role of X (with distances dx to the ancestor, dy = the other person's distance).
+function bloodRole(dx, dy, sex, half) {
+  var d;
+  if (dx === 0 || dy === 0) return directWord(Math.max(dx, dy), sex, dx === 0);
+  d = bloodDescriptor(dx, dy);
+  if (d.kind === "sibling") return siblingWord(sex, half);
+  if (d.kind === "avuncular") return avuncularWord(d.greats, sex, dx === 1);
+  return cousinWord(d.n, d.removed);
+}
+
+// In-law / step: marriage edges on the shortest path.
+function isSpouse(a, b) { return model.people.get(a).spouses.indexOf(b) >= 0; }
+function isParentOf(par, ch) { return model.people.get(ch).parents.indexOf(par) >= 0; }
+function areSiblings(a, b) { return a !== b && sharedParents(a, b).length > 0; }
+
+// Role of X relative to Y when X is married to a blood relative R of Y (path X -spouse- R ... Y, blood).
+function marriedInRole(X, R, Y) {
+  var sx = model.people.get(X).sex;
+  var ca = commonAncestors(R, Y);
+  if (!ca.list.length) return null;
+  var t = ca.list[0], r = t.a, y = t.b;   // r: generations R below ancestor, y: Y below
+  if (r === 0 && y === 0) return null;
+  if (r === 0) {
+    // R is ancestor of Y
+    if (y === 1) return sexWord(sx, "stepfather", "stepmother", "step-parent");
+    return null;   // spouse of grandparent etc.
+  }
+  if (y === 0) {
+    // R is descendant of Y
+    if (r === 1) return sexWord(sx, "son-in-law", "daughter-in-law", "child-in-law");
+    return null;
+  }
+  if (r === 1 && y === 1) return sexWord(sx, "brother-in-law", "sister-in-law", "sibling-in-law");
+  if (r === 1 && y >= 2) {
+    // R is sibling of Y's ancestor: avuncular
+    return greats(y - 2) + sexWord(sx, "uncle", "aunt", "aunt or uncle") + " by marriage";
+  }
+  if (y === 1 && r >= 2) {
+    return greats(r - 2) + sexWord(sx, "nephew", "niece", "niece or nephew") + " by marriage";
+  }
+  var cd = bloodDescriptor(r, y);
+  return cousinWord(cd.n, cd.removed) + " by marriage";
+}
+// Role of X relative to Y when Y is married to a blood relative R of X (path X ... R -spouse- Y).
+function spouseOfRelativeRole(X, R, Y) {
+  var sx = model.people.get(X).sex;
+  var ca = commonAncestors(X, R);
+  if (!ca.list.length) return null;
+  var t = ca.list[0], x = t.a, r = t.b;
+  if (x === 0 && r === 0) return null;
+  if (x === 0) {
+    // X ancestor of R, R spouse of Y
+    if (r === 1) return sexWord(sx, "father-in-law", "mother-in-law", "parent-in-law");
+    return null;
+  }
+  if (r === 0) {
+    // R ancestor of X
+    if (r === 0 && x === 1) return sexWord(sx, "stepson", "stepdaughter", "stepchild");
+    return null;
+  }
+  if (x === 1 && r === 1) return sexWord(sx, "brother-in-law", "sister-in-law", "sibling-in-law");
+  if (x === 1 && r >= 2) return greats(r - 2) + sexWord(sx, "uncle", "aunt", "aunt or uncle") + " by marriage";
+  if (r === 1 && x >= 2) return greats(x - 2) + sexWord(sx, "nephew", "niece", "niece or nephew") + " by marriage";
+  var cd = bloodDescriptor(x, r);
+  return cousinWord(cd.n, cd.removed) + " by marriage";
+}
+// step-siblings: a parent of A is married to a parent of B (different parents)
+function areStepSiblings(A, B) {
+  var P = model.people, pa = P.get(A).parents, pb = P.get(B).parents;
+  if (sharedParents(A, B).length) return false;
+  for (var i = 0; i < pa.length; i++) for (var j = 0; j < pb.length; j++) {
+    if (pa[i] !== pb[j] && isSpouse(pa[i], pb[j])) return true;
+  }
+  return false;
+}
+
+// Main entry. Returns { kind, label, aRole, bRole, path: [ids], spouseEdges: [[i,j]..] }
+// label: sentence(s). aRole = how A is related to B ("A is the ___ of B").
+function relate(A, B) {
+  var P = model.people;
+  if (!P.has(A) || !P.has(B)) return null;
+  var na = P.get(A).name, nb = P.get(B).name;
+  if (A === B) return { kind: "same", label: "Same person.", aRole: "", bRole: "", path: [A] };
+  var ca = commonAncestors(A, B);
+  if (ca.list.length) {
+    var t = ca.list[0];
+    var half = t.a === 1 && t.b === 1 && isHalfSiblings(A, B);
+    var aRole = bloodRole(t.a, t.b, P.get(A).sex, half);
+    var bRole = bloodRole(t.b, t.a, P.get(B).sex, half);
+    var bp = bloodPath(A, B, t.c, ca.dA, ca.dB) || [];
+    var label;
+    if (aRole === bRole) label = na + " and " + nb + " are " + pluralRole(aRole) + ".";
+    else label = na + " is the " + aRole + " of " + nb + ". " + nb + " is the " + bRole + " of " + na + ".";
+    // other equally close common ancestors with a different label (e.g. pedigree collapse)
+    var others = [];
+    ca.list.slice(1).forEach(function (o) {
+      var r1 = bloodRole(o.a, o.b, P.get(A).sex, false);
+      if (r1 !== aRole && others.indexOf(r1) < 0) others.push(r1);
+    });
+    return { kind: "blood", label: label, aRole: aRole, bRole: bRole, path: bp.map(function (s) { return s.id; }), ancestor: t.c, alt: others };
+  }
+  var sp = shortestPath(A, B);
+  if (!sp) return { kind: "none", label: "No connection found.", aRole: "", bRole: "", path: [] };
+  var ids = sp.map(function (s) { return s.id; });
+  var spouseIdx = [];
+  for (var i = 1; i < sp.length; i++) if (sp[i].via === "spouse") spouseIdx.push(i);
+  var aRole2 = "", bRole2 = "";
+  if (ids.length === 2 && spouseIdx.length === 1) {
+    aRole2 = sexWord(P.get(A).sex, "husband", "wife", "spouse");
+    bRole2 = sexWord(P.get(B).sex, "husband", "wife", "spouse");
+    return { kind: "spouse", aRole: aRole2, bRole: bRole2, path: ids,
+      label: na + " is the " + aRole2 + " of " + nb + ". " + nb + " is the " + bRole2 + " of " + na + "." };
+  } else if (spouseIdx.length === 1) {
+    var k = spouseIdx[0];           // marriage between ids[k-1] and ids[k]
+    if (k === 1) {
+      // A -spouse- R ... B : A married into B's family
+      aRole2 = marriedInRole(A, ids[1], B) || "";
+      bRole2 = spouseOfRelativeRole(B, ids[1], A) || "";
+    } else if (k === ids.length - 1) {
+      bRole2 = marriedInRole(B, ids[k - 1], A) || "";
+      aRole2 = spouseOfRelativeRole(A, ids[k - 1], B) || "";
+    }
+    if (areStepSiblings(A, B)) {
+      aRole2 = "step" + sexWord(P.get(A).sex, "brother", "sister", "sibling");
+      bRole2 = "step" + sexWord(P.get(B).sex, "brother", "sister", "sibling");
+    }
+  } else if (areStepSiblings(A, B)) {
+    aRole2 = "step" + sexWord(P.get(A).sex, "brother", "sister", "sibling");
+    bRole2 = "step" + sexWord(P.get(B).sex, "brother", "sister", "sibling");
+  }
+  var lab;
+  if (aRole2 && bRole2) {
+    lab = aRole2 === bRole2 ? na + " and " + nb + " are " + pluralRole(aRole2) + "." :
+      na + " is the " + aRole2 + " of " + nb + ". " + nb + " is the " + bRole2 + " of " + na + ".";
+    lab += " Related by marriage.";
+  } else lab = "Related by marriage.";
+  return { kind: "marriage", label: lab, aRole: aRole2, bRole: bRole2, path: ids };
+}
+function pluralRole(r) {
+  var m = /^(.*cousin)( (?:once|twice|.+ times) removed)$/.exec(r);
+  if (m) return m[1] + "s" + m[2];
+  if (/by marriage$/.test(r)) return pluralRole(r.replace(/ by marriage$/, "")) + " by marriage";
+  var il = /^(.*?)(brother|sister|sibling|father|mother|parent|son|daughter|child)-in-law$/.exec(r);
+  if (il) return il[1] + ({ brother: "brothers", sister: "sisters", sibling: "siblings", father: "fathers", mother: "mothers", parent: "parents", son: "sons", daughter: "daughters", child: "children" }[il[2]]) + "-in-law";
+  if (/child$/.test(r)) return r.replace(/child$/, "children");
+  if (/(aunt or uncle|niece or nephew)$/.test(r)) return r.replace(/aunt or uncle$/, "aunts or uncles").replace(/niece or nephew$/, "nieces or nephews");
+  return r + "s";
+}
+
+  /* ---------- shareable links (hash state) ---------- */
+  // #line=<key|all>&p=<person>&focus=<ancestors|descendants|both>&f=<focus person>&rel=<a>~<b>&view=list
+  // A bare "#<person id>" (old links) opens the whole tree with that person selected.
+  var applyingUrl = false, lastWrittenHash = null;
+  function parseUrl() {
+    var raw = (location.hash || "").replace(/^#/, "");
+    var out = { line: null, p: null, focus: null, f: null, rel: null, view: "chart", legacy: false };
+    if (!raw) return out;
+    if (raw.indexOf("=") < 0) {
+      var id = raw; try { id = decodeURIComponent(raw); } catch (e) {}
+      if (model.people.has(id)) { out.p = id; out.line = "all"; out.legacy = true; }
+      return out;
+    }
+    var q = new URLSearchParams(raw);
+    var line = q.get("line");
+    if (line === "all" || (line && lineByKey.has(line))) out.line = line;
+    var p = q.get("p"); if (p && model.people.has(p)) out.p = p;
+    var fo = q.get("focus"); if (fo === "ancestors" || fo === "descendants" || fo === "both") out.focus = fo;
+    var f = q.get("f"); if (f && model.people.has(f)) out.f = f;
+    var rel = q.get("rel");
+    if (rel) {
+      var parts = rel.split("~");
+      if (parts.length === 2 && model.people.has(parts[0]) && model.people.has(parts[1])) out.rel = parts;
+    }
+    if (q.get("view") === "list") out.view = "list";
+    if (out.line === null && (out.p || out.focus || out.rel)) out.line = "all";
+    return out;
+  }
+  function stateHash() {
+    var parts = [];
+    if (state.line) parts.push("line=" + encodeURIComponent(state.line));
+    if (state.selected) parts.push("p=" + encodeURIComponent(state.selected));
+    if (state.mode !== "all" && state.focusId) {
+      parts.push("focus=" + state.mode);
+      if (state.focusId !== state.selected) parts.push("f=" + encodeURIComponent(state.focusId));
+    }
+    if (state.rel) parts.push("rel=" + encodeURIComponent(state.rel[0]) + "~" + encodeURIComponent(state.rel[1]));
+    if (state.view === "list") parts.push("view=list");
+    return parts.length ? "#" + parts.join("&") : "";
+  }
+  function syncUrl(push) {
+    if (applyingUrl) return;
+    var h = stateHash();
+    if (h === location.hash || (h === "" && location.hash === "")) { lastWrittenHash = h; return; }
+    var url = location.pathname + location.search + h;
+    try {
+      if (push) history.pushState(null, "", url); else history.replaceState(null, "", url);
+    } catch (e) {}
+    lastWrittenHash = h;
+  }
+  function currentUrl() { return location.origin + location.pathname + location.search + stateHash(); }
+
+  function applyUrlState(u, initial) {
+    if (lastWrittenHash !== null && location.hash === lastWrittenHash && !initial) return;
+    applyingUrl = true;
+    try {
+      // family line / picker
+      if (u.line !== state.line) {
+        if (u.line === null) showPickerLanding();
+        else setLine(u.line, { keepView: false });
+      } else if (u.line === null && initial) {
+        showPickerLanding();
+      }
+      // focus
+      var wantFocus = u.focus && (u.f || u.p) ? u.focus : "all";
+      var wantFocusId = wantFocus === "all" ? null : (u.f || u.p);
+      if (u.line !== null && (wantFocus !== state.mode || wantFocusId !== state.focusId)) {
+        setFocus(wantFocus, wantFocusId);
+      }
+      // selection
+      if (u.p) {
+        if (state.selected !== u.p || !panel.classList.contains("open")) goToPerson(u.p, false);
+      } else if (state.selected) {
+        hidePanelOnly();
+      }
+      // relate
+      if (u.rel) {
+        openRelate(u.rel[0], u.rel[1], true);
+      } else if (state.rel) {
+        closeRelate(true);
+      }
+      // list
+      setListView(u.view === "list", true);
+    } finally {
+      applyingUrl = false;
+    }
+    lastWrittenHash = location.hash;
+    updateCrumbs();
+  }
+  function hidePanelOnly() {
+    panel.classList.remove("open"); panel.setAttribute("aria-hidden", "true");
+    state.selected = null; updateClasses();
+  }
+
+  /* ---------- family line picker ---------- */
+  var pickerEl = document.getElementById("ft-picker"), pickerClose = document.getElementById("ft-picker-close");
+  function fmt(n) { return n.toLocaleString("en-US"); }
+  function lineCard(line, isWhole) {
+    var b = h("button", { type: "button", "class": "line-card" + (isWhole ? " whole" : "") });
+    b.appendChild(h("span", { "class": "line-name", text: isWhole ? "Whole tree" : line.name }));
+    var meta = h("span", { "class": "line-meta" });
+    meta.appendChild(h("span", { text: fmt(isWhole ? model.order.length : line.count) + " people" }));
+    if (!isWhole && line.span) meta.appendChild(h("span", { text: line.span }));
+    if (isWhole) {
+      var spans = LINES.map(function (l) { return l.span; }).filter(Boolean);
+      var yrs = spans.map(function (s) { return parseInt(s, 10); }).filter(function (y) { return isFinite(y); });
+      if (yrs.length) meta.appendChild(h("span", { text: Math.min.apply(null, yrs) + " \u2013 present" }));
+    }
+    b.appendChild(meta);
+    b.addEventListener("click", function () { chooseLine(isWhole ? "all" : line.key); });
+    return b;
+  }
+  function buildLinePicker() {
+    var grid = document.getElementById("ft-line-grid");
+    grid.textContent = "";
+    grid.appendChild(lineCard(null, true));
+    LINES.forEach(function (l) { grid.appendChild(lineCard(l, false)); });
+  }
+  function chooseLine(key) {
+    setLine(key, { keepView: false });
+    syncUrl(true);
+  }
+  // Switch the base scope to a family line ("all" = whole tree). Clears any focus view.
+  function setLine(key, opts) {
+    opts = opts || {};
+    if (state.line && state.line !== key && state.mode === "all") lineSaved.set(state.line, new Set(expanded));
+    state.line = key;
+    state.mode = "all"; state.focusId = null;
+    document.getElementById("ft-focusbar").hidden = true;
+    S = baseStructure();
+    expanded = new Set();
+    savedAll = null;
+    current = computeLayout();
+    render();
+    updateCount();
+    pickerEl.hidden = true;
+    updateLineButton();
+    if (!opts.keepView) { touched = false; defaultView(); }
+    updateCrumbs();
+    drawMinimap();
+  }
+  function showPickerLanding() {
+    state.line = null;
+    if (state.mode !== "all") { state.mode = "all"; state.focusId = null; document.getElementById("ft-focusbar").hidden = true; }
+    S = G; expanded = new Set(); savedAll = null;
+    current = computeLayout();
+    render();
+    updateCount();
+    pickerEl.hidden = false;
+    pickerClose.hidden = true;
+    updateLineButton();
+    updateCrumbs();
+  }
+  function openPickerOverlay() {
+    buildLinePicker();
+    pickerEl.hidden = false;
+    pickerClose.hidden = state.line === null;
+    var first = pickerEl.querySelector(".line-card");
+    if (first) first.focus({ preventScroll: true });
+  }
+  document.getElementById("ft-lines-btn").addEventListener("click", function () {
+    if (!pickerEl.hidden && state.line !== null) { pickerEl.hidden = true; return; }
+    if (state.view === "list") setListView(false, false);
+    openPickerOverlay();
+  });
+  pickerClose.addEventListener("click", function () { pickerEl.hidden = true; });
+  function updateLineButton() {
+    var b = document.getElementById("ft-lines-btn");
+    var nm = currentLineName();
+    b.textContent = nm ? "Family line: " + nm : "Family lines";
+    b.title = "Choose a family line";
+  }
+
+  /* ---------- "How are we related?" UI ---------- */
+  var relateEl = document.getElementById("ft-relate");
+  var relResult = document.getElementById("ft-rel-result");
+  var relPick = { a: null, b: null };
+  var relHighlight = { people: new Set(), edges: new Set(), links: new Set() };
+
+  function personSearchBox(inputId, resultsId, onPick) {
+    var input = document.getElementById(inputId), list = document.getElementById(resultsId);
+    var hits = [], idx = -1;
+    function hide() { list.hidden = true; idx = -1; input.setAttribute("aria-expanded", "false"); }
+    function run() {
+      var q = fold(input.value).split(/\s+/).filter(Boolean);
+      list.textContent = ""; hits = []; idx = -1;
+      if (!q.length) { hide(); return; }
+      model.order.forEach(function (id) {
+        var p = model.people.get(id), hay = fold([p.name].concat(p.aka).join(" "));
+        if (q.every(function (t) { return hay.indexOf(t) >= 0; })) {
+          var nm = fold(p.name);
+          hits.push({ id: id, score: nm.indexOf(q[0]) === 0 ? 0 : (" " + nm).indexOf(" " + q[0]) >= 0 ? 1 : 2 });
+        }
+      });
+      hits.sort(function (a, b) { return a.score - b.score; });
+      hits = hits.slice(0, 10);
+      if (!hits.length) list.appendChild(h("li", { "class": "none", text: "No matches" }));
+      hits.forEach(function (hit, i) {
+        var p = model.people.get(hit.id);
+        var li = h("li", { role: "option", id: resultsId + "-" + i }, [h("span", { text: p.name }), h("span", { "class": "sub", text: lifespan(p) })]);
+        li.addEventListener("mousedown", function (e) { e.preventDefault(); choose(i); });
+        list.appendChild(li);
+      });
+      list.hidden = false; input.setAttribute("aria-expanded", "true");
+    }
+    function mark(i) {
+      var items = list.querySelectorAll("li[role=option]");
+      items.forEach(function (li, j) { li.setAttribute("aria-selected", j === i ? "true" : "false"); });
+      idx = i;
+    }
+    function choose(i) {
+      if (!hits[i]) return;
+      var id = hits[i].id;
+      input.value = model.people.get(id).name; hide();
+      onPick(id);
+    }
+    input.addEventListener("input", function () { onPick(null, true); run(); });
+    input.addEventListener("focus", function () { if (input.value && !input.dataset.picked) run(); });
+    input.addEventListener("blur", function () { setTimeout(hide, 120); });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") { e.preventDefault(); if (hits.length) mark((idx + 1) % hits.length); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); if (hits.length) mark((idx - 1 + hits.length) % hits.length); }
+      else if (e.key === "Enter") { e.preventDefault(); choose(idx >= 0 ? idx : 0); }
+      else if (e.key === "Escape") { hide(); e.stopPropagation(); }
+    });
+    return { input: input, set: function (id) { input.value = id ? model.people.get(id).name : ""; } };
+  }
+  var relBoxA = personSearchBox("ft-rel-a", "ft-rel-a-results", function (id) { relPick.a = id; if (id) computeRelate(); });
+  var relBoxB = personSearchBox("ft-rel-b", "ft-rel-b-results", function (id) { relPick.b = id; if (id) computeRelate(); });
+
+  document.getElementById("ft-rel-swap").addEventListener("click", function () {
+    var t = relPick.a; relPick.a = relPick.b; relPick.b = t;
+    relBoxA.set(relPick.a); relBoxB.set(relPick.b);
+    if (relPick.a && relPick.b) computeRelate();
+  });
+
+  function openRelate(a, b, fromUrl) {
+    relateEl.hidden = false;
+    if (state.view === "list") setListView(false, true);
+    if (!pickerEl.hidden && state.line !== null) pickerEl.hidden = true;
+    relPick.a = a || relPick.a; relPick.b = b || relPick.b;
+    relBoxA.set(relPick.a); relBoxB.set(relPick.b);
+    if (relPick.a && relPick.b) computeRelate(fromUrl);
+    else {
+      relResult.textContent = "";
+      var first = relPick.a ? relBoxB.input : relBoxA.input;
+      if (!fromUrl) first.focus({ preventScroll: true });
+    }
+  }
+  function closeRelate(fromUrl) {
+    relateEl.hidden = true;
+    state.rel = null;
+    clearRelHighlight();
+    if (!fromUrl) syncUrl(true);
+  }
+  document.getElementById("ft-relate-btn").addEventListener("click", function () {
+    if (!relateEl.hidden) { closeRelate(false); return; }
+    openRelate(state.selected && !relPick.a ? state.selected : null, null, false);
+  });
+  document.getElementById("ft-relate-close").addEventListener("click", function () { closeRelate(false); });
+
+  function computeRelate(fromUrl) {
+    var A = relPick.a, B = relPick.b;
+    relResult.textContent = "";
+    if (!A || !B) return;
+    state.rel = [A, B];
+    var r = relate(A, B);
+    var box = h("div", { "class": "rel-answer" });
+    box.appendChild(h("p", { "class": "rel-label-main", text: r.label }));
+    if (r.alt && r.alt.length) box.appendChild(h("p", { "class": "rel-alt", text: "Also: " + r.alt.join(", ") + "." }));
+    if (r.path.length > 1) {
+      var ol = h("ol", { "class": "rel-path" });
+      r.path.forEach(function (id, i) {
+        var li = h("li");
+        if (i) {
+          var via = pathStepKind(r.path[i - 1], id);
+          li.appendChild(h("span", { "class": "rel-via", text: via }));
+        }
+        var btn = h("button", { type: "button", "class": "crumb-btn", text: model.people.get(id).name });
+        btn.addEventListener("click", function () { goToPerson(id, false); });
+        li.appendChild(btn);
+        ol.appendChild(li);
+      });
+      box.appendChild(ol);
+      box.appendChild(h("p", { "class": "rel-alt", text: "\u2191 parent \u00b7 \u2193 child \u00b7 = spouse" }));
+    }
+    if (r.path.length) {
+      var show = h("button", { type: "button", "class": "tbtn wide", text: "Show path on chart" });
+      show.addEventListener("click", function () { showRelPath(); });
+      box.appendChild(show);
+    }
+    relResult.appendChild(box);
+    showRelPath();
+    if (!fromUrl) syncUrl(true);
+  }
+  function pathStepKind(prev, id) {
+    var p = model.people.get(id);
+    if (p.parents.indexOf(prev) >= 0) return "\u2193";          // down to a child
+    if (model.people.get(prev).parents.indexOf(id) >= 0) return "\u2191";   // up to a parent
+    if (p.spouses.indexOf(prev) >= 0) return "=";           // married
+    return "\u2192";
+  }
+  // Make sure every person on the path is laid out: leave focus/line scopes that exclude them, expand branches.
+  function showRelPath() {
+    var r = state.rel; if (!r) return;
+    var res = relate(r[0], r[1]);
+    var ids = res.path.slice();
+    if (state.view === "list") setListView(false, true);
+    var outside = ids.some(function (id) { return !S.unitOf.has(id); });
+    if (outside || state.line === null) {
+      if (state.line === null || ids.some(function (id) { var set = lineScopeSet(state.line); return set && !set.has(id); })) setLine("all", { keepView: true });
+      if (state.mode !== "all" && ids.some(function (id) { return !S.unitOf.has(id); })) {
+        state.mode = "all"; state.focusId = null; S = baseStructure();
+        expanded = savedAll ? new Set(savedAll) : new Set(); savedAll = null;
+        document.getElementById("ft-focusbar").hidden = true;
+      }
+    }
+    ids.forEach(function (id) { revealPerson(id); });
+    current = computeLayout();
+    render();
+    updateCount();
+    setRelHighlight(ids);
+    fitToPeople(ids);
+    updateCrumbs();
+    syncUrl(false);
+  }
+  function fitToPeople(ids) {
+    var x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+    ids.forEach(function (id) {
+      var p = current.pos.get(id); if (!p) return;
+      x1 = Math.min(x1, p.x); y1 = Math.min(y1, p.y); x2 = Math.max(x2, p.x + NODE_W); y2 = Math.max(y2, p.y + NODE_H + 44);
+    });
+    if (!isFinite(x1)) return;
+    var ins = insets(), pad = 50;
+    var r = relateEl.getBoundingClientRect(), st = stage.getBoundingClientRect();
+    var top = Math.max(0, r.bottom - st.top) + 10;
+    var W = stage.clientWidth - ins.r, H = stage.clientHeight - ins.b;
+    var aw = Math.max(80, W - pad * 2), ah = Math.max(80, H - top - pad);
+    var k = clamp(Math.min(aw / (x2 - x1), ah / (y2 - y1), 1), MIN_K, MAX_K);
+    touched = true;
+    animateTo({ k: k, x: pad + (aw - (x2 - x1) * k) / 2 - x1 * k, y: top + (ah - (y2 - y1) * k) / 2 - y1 * k }, 0);
+  }
+  function setRelHighlight(ids) {
+    relHighlight.people = new Set(ids);
+    relHighlight.edges = new Set(); relHighlight.links = new Set();
+    var P = model.people;
+    for (var i = 1; i < ids.length; i++) {
+      var a = ids[i - 1], b = ids[i];
+      var spouse = P.get(b).spouses.indexOf(a) >= 0 && P.get(b).parents.indexOf(a) < 0 && P.get(a).parents.indexOf(b) < 0;
+      current.edges.forEach(function (e, j) {
+        if ((e.child === b && e.from.indexOf(a) >= 0) || (e.child === a && e.from.indexOf(b) >= 0)) relHighlight.edges.add(j);
+      });
+      if (spouse) current.links.forEach(function (l, j) {
+        if (l.pair && ((l.pair[0] === a && l.pair[1] === b) || (l.pair[0] === b && l.pair[1] === a))) relHighlight.links.add(j);
+      });
+    }
+    // spouse pairs that are not adjacent in a unit (chain of spouses) — draw connector overlay
+    updatePathOverlay(ids);
+    updateClasses();
+    refreshRenderedHighlights();
+  }
+  function clearRelHighlight() {
+    relHighlight = { people: new Set(), edges: new Set(), links: new Set() };
+    if (pathOverlay) pathOverlay.textContent = "";
+    updateClasses();
+    refreshRenderedHighlights();
+  }
+  var pathOverlay = null;
+  function updatePathOverlay(ids) {
+    if (!layers) return;
+    if (!pathOverlay || !pathOverlay.parentNode) { pathOverlay = svgEl("g", { "class": "path-overlay" }); layers.ctls.parentNode.insertBefore(pathOverlay, layers.ctls); }
+    pathOverlay.textContent = "";
+    var P = model.people;
+    for (var i = 1; i < ids.length; i++) {
+      var a = ids[i - 1], b = ids[i];
+      var pa = current.pos.get(a), pb = current.pos.get(b);
+      if (!pa || !pb) continue;
+      var spouse = P.get(b).spouses.indexOf(a) >= 0;
+      var covered = false;
+      current.edges.forEach(function (e, j) { if (relHighlight.edges.has(j) && ((e.child === b && e.from.indexOf(a) >= 0) || (e.child === a && e.from.indexOf(b) >= 0))) covered = true; });
+      current.links.forEach(function (l, j) { if (relHighlight.links.has(j) && l.pair && ((l.pair[0] === a && l.pair[1] === b) || (l.pair[0] === b && l.pair[1] === a))) covered = true; });
+      if (covered) continue;
+      // spouses in the same unit but not drawn as a link (e.g. separated by another spouse), or cross-unit links
+      var d;
+      if (spouse && Math.abs(pa.y - pb.y) < 1) {
+        var y = pa.y + NODE_H;
+        var x1 = pa.x + NODE_W / 2, x2 = pb.x + NODE_W / 2;
+        d = "M" + x1 + " " + y + "C" + x1 + " " + (y + 26) + " " + x2 + " " + (y + 26) + " " + x2 + " " + y;
+      } else {
+        var parent = pa.y < pb.y ? pa : pb, child = pa.y < pb.y ? pb : pa;
+        var ax = parent.x + NODE_W / 2, ay = parent.y + NODE_H, cx = child.x + NODE_W / 2, cy = child.y;
+        var busY = cy - 28;
+        d = "M" + ax + " " + ay + "V" + busY + "H" + cx + "V" + cy;
+      }
+      pathOverlay.appendChild(svgEl("path", { "class": "rel-link", d: d }));
+    }
+  }
+  function refreshRenderedHighlights() {
+    rendered.forEach(function (el, key) {
+      var kind = key.charAt(0), i = +key.slice(2);
+      if (kind === "e") el.classList.toggle("on-path", relHighlight.edges.has(i));
+      else if (kind === "l") el.classList.toggle("on-path", relHighlight.links.has(i));
+    });
+  }
+
+  /* ---------- breadcrumb: ancestral path from the family-line root to the selected person ---------- */
+  var crumbsEl = document.getElementById("ft-crumbs");
+  function crumbChain(id) {
+    // layout-parent chain in the full structure, so it is stable across collapsed branches
+    var u = G.unitOf.get(id);
+    if (u == null) return [];
+    var chain = [];
+    while (u != null) { chain.push(u); u = G.units[u].parent; }
+    chain.reverse();
+    // if a family line is chosen and its root unit is on the chain, start there
+    if (state.line && state.line !== "all" && lineByKey.has(state.line)) {
+      var r = lineByKey.get(state.line).root, k = chain.indexOf(r);
+      if (k > 0) chain = chain.slice(k);
+    }
+    return chain;
+  }
+  function unitLabel(uid, preferId) {
+    var members = G.units[uid].members;
+    if (preferId && members.indexOf(preferId) >= 0) return model.people.get(preferId).name;
+    var names = members.map(function (m) { return model.people.get(m).name; }).filter(function (n) { return !isPlaceholderName(n); });
+    if (!names.length) names = members.map(function (m) { return model.people.get(m).name; });
+    return names.join(" & ");
+  }
+  function updateCrumbs() {
+    crumbsEl.textContent = "";
+    var id = state.selected;
+    if (!id || state.line === null || state.view === "list" || !G) { crumbsEl.hidden = true; return; }
+    var chain = crumbChain(id);
+    if (!chain.length) { crumbsEl.hidden = true; return; }
+    var ol = h("ol", { "class": "crumb-list" });
+    chain.forEach(function (uid, i) {
+      var li = h("li");
+      var members = G.units[uid].members;
+      var target = (i === chain.length - 1 && members.indexOf(id) >= 0) ? id : members.filter(function (m) { return !isPlaceholderName(model.people.get(m).name); })[0] || members[0];
+      var label = unitLabel(uid, target);
+      // ancestor crumbs: show the blood ancestors of the selected person in that unit (both parents of a couple)
+      if (i < chain.length - 1) {
+        var anc = ancestorDists(id);
+        var blood = members.filter(function (m) { return anc.has(m); });
+        if (blood.length) {
+          target = blood[0];
+          var bn = blood.map(function (m) { return model.people.get(m).name; }).filter(function (n) { return !isPlaceholderName(n); });
+          if (bn.length) label = bn.join(" & ");
+        }
+      }
+      var b = h("button", { type: "button", "class": "crumb-btn", text: label });
+      if (i === chain.length - 1) b.setAttribute("aria-current", "location");
+      b.addEventListener("click", function () { goToPerson(target, false); });
+      li.appendChild(b);
+      ol.appendChild(li);
+    });
+    crumbsEl.appendChild(ol);
+    crumbsEl.hidden = false;
+  }
+
+  /* ---------- minimap ---------- */
+  var miniEl = document.getElementById("ft-minimap"), miniSvg = document.getElementById("ft-minimap-svg");
+  var miniToggle = document.getElementById("ft-minimap-toggle");
+  var miniT = { s: 1, ox: 0, oy: 0 }, miniRect = null, miniNodes = null, miniPending = false;
+  var MINI_W = 200, MINI_H = 140;
+  function miniCollapsed() { return miniEl.classList.contains("collapsed"); }
+  function setMiniCollapsed(c) {
+    miniEl.classList.toggle("collapsed", c);
+    miniToggle.setAttribute("aria-expanded", c ? "false" : "true");
+    if (!c) drawMinimap();
+  }
+  miniToggle.addEventListener("click", function () { setMiniCollapsed(!miniCollapsed()); });
+  if (isMobile()) { miniEl.classList.add("collapsed"); miniToggle.setAttribute("aria-expanded", "false"); }
+  function drawMinimap() {
+    if (!current || miniCollapsed() || state.line === null || state.view === "list") { miniEl.hidden = state.line === null || state.view === "list"; return; }
+    miniEl.hidden = false;
+    var bd = current.bounds;
+    var bw = Math.max(1, bd.maxX - bd.minX), bh = Math.max(1, bd.maxY - bd.minY);
+    var pad = 6;
+    var s = Math.min((MINI_W - pad * 2) / bw, (MINI_H - pad * 2) / bh);
+    miniT = { s: s, ox: pad + ((MINI_W - pad * 2) - bw * s) / 2 - bd.minX * s, oy: pad + ((MINI_H - pad * 2) - bh * s) / 2 - bd.minY * s };
+    miniSvg.setAttribute("viewBox", "0 0 " + MINI_W + " " + MINI_H);
+    miniSvg.textContent = "";
+    miniNodes = svgEl("g");
+    current.pos.forEach(function (p, id) {
+      var person = model.people.get(id);
+      var r = svgEl("rect", {
+        x: r1(p.x * s + miniT.ox), y: r1(p.y * s + miniT.oy),
+        width: Math.max(1.2, r1(NODE_W * s)), height: Math.max(1, r1(NODE_H * s)),
+        fill: SEX_COLOR[person.sex], opacity: 0.75
+      });
+      if (relHighlight.people.has(id)) { r.setAttribute("fill", "#F0E442"); r.setAttribute("opacity", 1); }
+      else if (id === state.selected) { r.setAttribute("stroke", "#ffffff"); r.setAttribute("stroke-width", 1.5); }
+      miniNodes.appendChild(r);
+    });
+    miniSvg.appendChild(miniNodes);
+    miniRect = svgEl("rect", { "class": "mini-view", x: 0, y: 0, width: 0, height: 0 });
+    miniSvg.appendChild(miniRect);
+    updateMiniRect();
+  }
+  function updateMiniRect() {
+    if (!miniRect || !miniRect.parentNode) return;
+    var W = stage.clientWidth, H = stage.clientHeight;
+    var wx1 = -view.x / view.k, wy1 = -view.y / view.k, wx2 = (W - view.x) / view.k, wy2 = (H - view.y) / view.k;
+    var x1 = wx1 * miniT.s + miniT.ox, y1 = wy1 * miniT.s + miniT.oy, x2 = wx2 * miniT.s + miniT.ox, y2 = wy2 * miniT.s + miniT.oy;
+    // clip to the minimap area a little
+    miniRect.setAttribute("x", r1(x1)); miniRect.setAttribute("y", r1(y1));
+    miniRect.setAttribute("width", r1(Math.max(2, x2 - x1))); miniRect.setAttribute("height", r1(Math.max(2, y2 - y1)));
+  }
+  function scheduleMinimap() {
+    if (miniPending) return;
+    miniPending = true;
+    requestAnimationFrame(function () { miniPending = false; drawMinimap(); });
+  }
+  var miniDrag = false;
+  function miniMoveTo(e) {
+    var r = miniSvg.getBoundingClientRect();
+    var mx = (e.clientX - r.left) * (MINI_W / r.width), my = (e.clientY - r.top) * (MINI_H / r.height);
+    var wx = (mx - miniT.ox) / miniT.s, wy = (my - miniT.oy) / miniT.s;
+    stop(); touched = true;
+    view.x = stage.clientWidth / 2 - wx * view.k;
+    view.y = stage.clientHeight / 2 - wy * view.k;
+    applyView();
+  }
+  miniSvg.addEventListener("pointerdown", function (e) {
+    miniDrag = true;
+    try { miniSvg.setPointerCapture(e.pointerId); } catch (err) {}
+    miniMoveTo(e);
+    e.preventDefault();
+  });
+  miniSvg.addEventListener("pointermove", function (e) { if (miniDrag) miniMoveTo(e); });
+  miniSvg.addEventListener("pointerup", function () { miniDrag = false; });
+  miniSvg.addEventListener("pointercancel", function () { miniDrag = false; });
+
+  /* ---------- list view (virtualized table) ---------- */
+  var listEl = document.getElementById("ft-list"), listScroll = document.getElementById("ft-list-scroll");
+  var listRows = document.getElementById("ft-list-rows"), listSpacer = document.getElementById("ft-list-spacer");
+  var listHead = document.getElementById("ft-list-head");
+  var LIST_ROW_H = 40;
+  var listData = [];   // row records
+  var listShown = [];  // filtered + sorted indexes into listData
+  var listSort = { col: "name", dir: 1 };
+  var LIST_COLS = [
+    { key: "name", label: "Name" }, { key: "born", label: "Born" }, { key: "died", label: "Died" },
+    { key: "age", label: "Age" }, { key: "birthplace", label: "Birthplace" }, { key: "lines", label: "Family line" }
+  ];
+  function buildListData() {
+    listData = model.order.slice().sort(function (a, b) {
+      // unnamed ("?") people go last in the default name order
+      var ua = isPlaceholderName(model.people.get(a).name) ? 1 : 0, ub = isPlaceholderName(model.people.get(b).name) ? 1 : 0;
+      if (ua !== ub) return ua - ub;
+      var x = fold(model.people.get(a).name), y = fold(model.people.get(b).name);
+      return x < y ? -1 : x > y ? 1 : 0;
+    }).map(function (id) {
+      var p = model.people.get(id);
+      var age = p.living ? "" : ageAtDeath(p).replace(/^Age /, "");
+      var born = p.living ? "" : p.birth.date;
+      var died = p.living ? "" : p.death.date;
+      var lines = lineNamesOf(id);
+      return {
+        id: id, name: p.name, born: born, died: died, age: age, birthplace: p.birth.place, lines: lines.join(", "),
+        bornY: yearOf(born), diedY: yearOf(died), ageN: (function () { var m = /\d+/.exec(age); return m ? +m[0] : null; })(),
+        hay: fold([p.name].concat(p.aka).join(" ")), lineKeys: personLines.get(id) || [], living: p.living
+      };
+    });
+  }
+  function buildListControls() {
+    buildListData();
+    var sel = document.getElementById("ft-list-line");
+    sel.textContent = "";
+    sel.appendChild(h("option", { value: "", text: "All family lines" }));
+    LINES.forEach(function (l) { sel.appendChild(h("option", { value: l.key, text: l.name + " (" + fmt(l.count) + ")" })); });
+    listHead.textContent = "";
+    LIST_COLS.forEach(function (c) {
+      var b = h("button", { type: "button", "class": "lcol lcol-" + c.key, "data-col": c.key }, [h("span", { text: c.label })]);
+      b.addEventListener("click", function () {
+        if (listSort.col === c.key) listSort.dir = -listSort.dir; else listSort = { col: c.key, dir: 1 };
+        applyListFilter();
+      });
+      listHead.appendChild(b);
+    });
+    document.getElementById("ft-list-q").addEventListener("input", applyListFilter);
+    sel.addEventListener("change", applyListFilter);
+    listScroll.addEventListener("scroll", renderListRows);
+  }
+  function cmpNullable(a, b) {
+    if (a == null && b == null) return 0;
+    if (a == null) return 1;   // unknown last
+    if (b == null) return -1;
+    return a - b;
+  }
+  function applyListFilter() {
+    var q = fold(document.getElementById("ft-list-q").value).split(/\s+/).filter(Boolean);
+    var lk = document.getElementById("ft-list-line").value;
+    listShown = [];
+    listData.forEach(function (r, i) {
+      if (lk && r.lineKeys.indexOf(lk) < 0) return;
+      if (q.length && !q.every(function (t) { return r.hay.indexOf(t) >= 0; })) return;
+      listShown.push(i);
+    });
+    var col = listSort.col, dir = listSort.dir;
+    listShown.sort(function (ia, ib) {
+      var a = listData[ia], b = listData[ib], c = 0;
+      if (col === "born") c = cmpNullable(a.bornY, b.bornY);
+      else if (col === "died") c = cmpNullable(a.diedY, b.diedY);
+      else if (col === "age") c = cmpNullable(a.ageN, b.ageN);
+      else { var x = fold(a[col]), y = fold(b[col]); if (!x && y) return 1; if (x && !y) return -1; c = x < y ? -1 : x > y ? 1 : 0; }
+      if (c === 0) {
+        var ua = isPlaceholderName(a.name) ? 1 : 0, ub = isPlaceholderName(b.name) ? 1 : 0;
+        if (ua !== ub) return ua - ub;   // unnamed ("?") people last
+        var n1 = fold(a.name), n2 = fold(b.name); return n1 < n2 ? -1 : n1 > n2 ? 1 : 0;
+      }
+      return c * dir;
+    });
+    listHead.querySelectorAll(".lcol").forEach(function (b) {
+      var on = b.getAttribute("data-col") === col;
+      b.classList.toggle("sorted", on);
+      b.setAttribute("aria-sort", on ? (dir > 0 ? "ascending" : "descending") : "none");
+    });
+    listSpacer.style.height = (listShown.length * LIST_ROW_H) + "px";
+    document.getElementById("ft-list-count").textContent = fmt(listShown.length) + " of " + fmt(listData.length) + " people";
+    renderListRows();
+  }
+  function renderListRows() {
+    var top = listScroll.scrollTop, vh = listScroll.clientHeight || 600;
+    var headH = listHead.offsetHeight || 0;
+    var start = Math.max(0, Math.floor((top - headH) / LIST_ROW_H) - 6);
+    var end = Math.min(listShown.length, Math.ceil((top - headH + vh) / LIST_ROW_H) + 6);
+    listRows.style.transform = "translateY(" + (start * LIST_ROW_H) + "px)";
+    listRows.textContent = "";
+    for (var i = start; i < end; i++) {
+      var r = listData[listShown[i]];
+      var row = h("div", { "class": "lrow", role: "row", tabindex: "0", "data-id": r.id });
+      LIST_COLS.forEach(function (c) {
+        var v = r[c.key];
+        if (c.key === "died" && r.living) v = "";
+        var cell = h("span", { "class": "lcol lcol-" + c.key, role: "cell", text: v });
+        if (c.key === "name" && r.living) cell.appendChild(h("span", { "class": "living-tag", text: "Living" }));
+        row.appendChild(cell);
+      });
+      (function (id) {
+        row.addEventListener("click", function () { openFromList(id); });
+        row.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFromList(id); } });
+      })(r.id);
+      listRows.appendChild(row);
+    }
+  }
+  function openFromList(id) {
+    setListView(false, true);
+    goToPerson(id, false);
+  }
+  function setListView(on, fromUrl) {
+    on = !!on;
+    if (on && state.line === null) {
+      // list from the landing picker: list everyone (whole tree)
+      state.line = "all";
+      pickerEl.hidden = true;
+      updateLineButton();
+    }
+    state.view = on ? "list" : "chart";
+    listEl.hidden = !on;
+    var b = document.getElementById("ft-list-btn");
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.textContent = on ? "Chart view" : "List view";
+    if (on) {
+      var sel = document.getElementById("ft-list-line");
+      if (state.line && state.line !== "all" && !sel.dataset.touched) sel.value = state.line;
+      applyListFilter();
+    }
+    miniEl.hidden = on || state.line === null;
+    updateCrumbs();
+    if (!on) scheduleMinimap();
+    if (!fromUrl) syncUrl(true);
+  }
+  document.getElementById("ft-list-btn").addEventListener("click", function () { setListView(state.view !== "list", false); });
+  document.getElementById("ft-list-line").addEventListener("change", function () { this.dataset.touched = "1"; });
+
   /* ---------- load ---------- */
   function setStatus(msg) { statusEl.textContent = msg || ""; statusEl.hidden = !msg; }
   function getJSON(url) {
@@ -1229,17 +2327,17 @@
       render();
       updateCount();
       defaultView();
-      var hash = decodeURIComponent((location.hash || "").slice(1));
-      if (hash && model.people.has(hash)) goToPerson(hash, false);
+      computeLines();
+      buildLinePicker();
+      buildListControls();
+      applyUrlState(parseUrl(), true);
     }).catch(function (e) {
       console.error("load error", e && e.stack || e);
       setStatus("Family tree data could not be loaded.");
     });
   }
-  window.addEventListener("hashchange", function () {
-    if (!model || !G) return;
-    var id = decodeURIComponent((location.hash || "").slice(1));
-    if (id && model.people.has(id) && id !== state.selected) goToPerson(id, false);
-  });
+  window.__ftRelate = function (a, b) { var r = relate(a, b); return r && { kind: r.kind, label: r.label, path: r.path.map(function (id) { return model.people.get(id).name; }) }; };
+  window.addEventListener("popstate", function () { if (model && G) applyUrlState(parseUrl(), false); });
+  window.addEventListener("hashchange", function () { if (model && G) applyUrlState(parseUrl(), false); });
   load();
 })();

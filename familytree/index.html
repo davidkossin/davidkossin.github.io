@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="familytree.css?v=ft3" />
-  <script src="familytree.js?v=ft3" defer></script>
+  <link rel="stylesheet" href="familytree.css?v=ft4" />
+  <script src="familytree.js?v=ft4" defer></script>
   <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ed4660d74de24898991981cdb05e73b9"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body class="familytree-page">
@@ -31,6 +31,9 @@
       <button type="button" id="ft-fit" class="tbtn wide" aria-label="Fit tree to screen" title="Fit to screen">Fit</button>
       <button type="button" id="ft-expand-all" class="tbtn wide" title="Expand every branch">Expand all</button>
       <button type="button" id="ft-collapse-all" class="tbtn wide" title="Collapse back to the oldest ancestors">Collapse all</button>
+      <button type="button" id="ft-lines-btn" class="tbtn wide" title="Choose a family line">Family lines</button>
+      <button type="button" id="ft-relate-btn" class="tbtn wide" title="How are two people related?">How are we related?</button>
+      <button type="button" id="ft-list-btn" class="tbtn wide" aria-pressed="false" title="Show everyone in a table">List view</button>
     </div>
   </header>
 
@@ -38,6 +41,8 @@
     <svg id="ft-svg" class="tree-svg" role="group" aria-label="Family tree" xmlns="http://www.w3.org/2000/svg">
       <g id="ft-viewport"></g>
     </svg>
+
+    <nav class="crumbs" id="ft-crumbs" aria-label="Ancestral path" hidden></nav>
 
     <div class="status" id="ft-status" role="status" aria-live="polite">Loading family tree…</div>
     <div class="chip example-note" id="ft-example" hidden>Example data</div>
@@ -54,6 +59,56 @@
       <span class="lg"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#E69F00"/></svg>Female</span>
       <span class="lg"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0.5 L11.5 6 L6 11.5 L0.5 6 Z" fill="#b4bdd9"/></svg>Unspecified</span>
       
+    </div>
+
+    <section class="line-picker" id="ft-picker" aria-labelledby="ft-picker-title" hidden>
+      <div class="picker-inner">
+        <div class="picker-head">
+          <h2 id="ft-picker-title">Choose a family line</h2>
+          <button type="button" class="panel-close picker-close" id="ft-picker-close" aria-label="Close family line list" hidden>&times;</button>
+        </div>
+        <div class="line-grid" id="ft-line-grid"></div>
+      </div>
+    </section>
+
+    <section class="relate" id="ft-relate" aria-labelledby="ft-relate-title" hidden>
+      <div class="relate-head">
+        <h2 id="ft-relate-title">How are we related?</h2>
+        <button type="button" class="icon-close" id="ft-relate-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="relate-inputs">
+        <div class="psearch">
+          <label for="ft-rel-a">First person</label>
+          <input id="ft-rel-a" type="search" autocomplete="off" spellcheck="false" placeholder="Search by name" role="combobox" aria-expanded="false" aria-controls="ft-rel-a-results" />
+          <ul id="ft-rel-a-results" class="results" role="listbox" hidden></ul>
+        </div>
+        <button type="button" class="tbtn" id="ft-rel-swap" aria-label="Swap the two people" title="Swap">&#8646;</button>
+        <div class="psearch">
+          <label for="ft-rel-b">Second person</label>
+          <input id="ft-rel-b" type="search" autocomplete="off" spellcheck="false" placeholder="Search by name" role="combobox" aria-expanded="false" aria-controls="ft-rel-b-results" />
+          <ul id="ft-rel-b-results" class="results" role="listbox" hidden></ul>
+        </div>
+      </div>
+      <div class="relate-result" id="ft-rel-result" aria-live="polite"></div>
+    </section>
+
+    <section class="listview" id="ft-list" aria-label="List of everyone" hidden>
+      <div class="list-tools">
+        <input id="ft-list-q" type="search" placeholder="Filter by name" autocomplete="off" spellcheck="false" aria-label="Filter by name" />
+        <select id="ft-list-line" aria-label="Filter by family line"></select>
+        <span class="list-count" id="ft-list-count" aria-live="polite"></span>
+      </div>
+      <div class="list-scroll" id="ft-list-scroll" tabindex="0">
+        <div class="lrow lhead" role="row" id="ft-list-head"></div>
+        <div class="list-spacer" id="ft-list-spacer">
+          <div class="list-rows" id="ft-list-rows" role="rowgroup"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="minimap" id="ft-minimap">
+      <button type="button" class="minimap-toggle" id="ft-minimap-toggle" aria-expanded="true" aria-controls="ft-minimap-svg">Map</button>
+      <svg id="ft-minimap-svg" class="minimap-svg" aria-label="Overview map of the tree. Click or drag to move the view." role="img"></svg>
     </div>
 
     <aside class="panel" id="ft-panel" aria-label="Person details" aria-hidden="true">
