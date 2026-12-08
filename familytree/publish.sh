@@ -8,7 +8,12 @@
 #         and <repo>/familytree/photos/
 # Checks  JSON shape, unique ids, parent/spouse references (dangling refs warn; hard errors abort)
 # Cleans  strips EXIF/metadata from photos, downsizes photos over 1600px (same file name and format)
-# Privacy removes birth.date for every person with living:true from the published copy
+# Privacy removes birth.date for every person with living:true from the published copy, and
+#         replaces every full date (day + month + year, any format) in a living person's own bio,
+#         fact text, photo captions and altNames with "[date withheld]" (URL dates stay unless they
+#         are that person's own birth date). A post-build check searches both published files for
+#         every living person's birth date in any format and aborts if it is in that person's own
+#         record; hits in other records are warnings.
 # Then    git commit + pull --rebase + push. Nothing is committed or pushed if validation fails.
 set -euo pipefail
 
@@ -101,55 +106,114 @@ if errors:
     for w in warnings: print("  warn:  " + w, file=sys.stderr)
     sys.exit(1)
 
-# ---------- living privacy: birth dates quoted in the person's own bio/facts/captions ----------
-MONTHS = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December"
-def date_variants(dt):
-    dt = dt.strip()
-    core = re.sub(r"^(abt\.?|about|bef\.?|before|aft\.?|after|cal\.?|calculated|est\.?|estimated|circa|c\.?)\s+", "", dt, flags=re.I).strip()
-    out = set()
-    if len(re.sub(r"\D", "", core)) <= 4:
-        return out  # year only: too ambiguous to scrub from free text
-    out.add(core)
-    m = re.match(r"^(\d{1,2})\s+([A-Za-z]+)\.?\s+(\d{4})$", core)
-    if m:
-        d_, mon, y = m.groups()
-        for mm in (mon, mon[:3]):
-            out.add("%s %s %s" % (int(d_), mm, y)); out.add("%s %s %s" % (d_.zfill(2), mm, y))
-    m = re.match(r"^([A-Za-z]+)\.?\s+(\d{1,2}),?\s+(\d{4})$", core)
-    if m:
-        mon, d_, y = m.groups()
-        for mm in (mon, mon[:3]):
-            out.add("%s %s %s" % (mm, int(d_), y)); out.add("%s %s, %s" % (mm, int(d_), y))
-    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", core)
-    if m:
-        y, mo, d_ = m.groups()
-        mons = MONTHS.split("|")
-        mon = mons[int(mo) - 1] if 1 <= int(mo) <= 12 else None
-        if mon:
-            out.add("%d %s %s" % (int(d_), mon, y)); out.add("%s %s %s" % (d_, mon, y))
-    return {v for v in out if len(v) > 4}
-
+# ---------- living privacy: full dates in a living person's own bio/facts/captions/altNames ----------
+# Every full date (day + month + year) in a living:true person's own bio, fact text, photo caption
+# and altNames is replaced by "[date withheld]", whatever its format: "13 May 1956", "May 13, 1956",
+# "10th March 2021", "3/20/2004", "10/23/1931", ISO 2004-03-20, 2-digit years (6/10/24) and
+# malformed years of 3 or 5 digits (29 Nov 19344). Year-only and month+year dates stay.
+# Dates inside URLs stay (they are article dates and redacting them would break the link) unless
+# they are that person's own birth date. Deceased people's text is not changed.
 import re
-scrubbed_people = 0
-living_dates = {}
-for p in src_people_original:
-    if isinstance(p, dict) and (p.get("living") is True or str(p.get("living")).lower() == "true"):
-        b = p.get("birth")
-        dt = b.get("date") if isinstance(b, dict) else b
-        if isinstance(dt, str) and dt.strip():
-            v = date_variants(dt)
-            if v: living_dates[str(p.get("id"))] = v
+REDACTED = "[date withheld]"
+MONTH_NAMES = ["january", "february", "march", "april", "may", "june", "july", "august",
+               "september", "october", "november", "december"]
+MONTH_ABBR = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+_MONTHW = r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"
+_DAY = r"(\d{1,2})(?:st|nd|rd|th)?"
 
-def scrub_text(t, variants):
-    for v in sorted(variants, key=len, reverse=True):
-        t = re.sub(r"(?<![\w])" + re.escape(v) + r"(?![\w])", "", t)
-    return t
+def month_num(s):
+    s = s.lower().rstrip(".")
+    for i, n in enumerate(MONTH_NAMES):
+        if n == s or n[:3] == s or (s == "sept" and i == 8):
+            return i + 1
+    return None
 
-def scrub_obj(o, variants):
-    if isinstance(o, str): return scrub_text(o, variants)
-    if isinstance(o, list): return [scrub_obj(x, variants) for x in o]
-    if isinstance(o, dict): return {k: scrub_obj(v, variants) for k, v in o.items()}
-    return o
+def parse_birth(dt):
+    """-> (day, month, year) for a full birth date, else None (year-only, month+year, empty)."""
+    if not isinstance(dt, str):
+        return None
+    core = re.sub(r"^(abt\.?|about|bef\.?|before|aft\.?|after|cal\.?|calculated|est\.?|estimated|circa|c\.?)\s+", "", dt.strip(), flags=re.I).strip()
+    m = re.match(r"^" + _DAY + r"\.?\s+(" + _MONTHW + r")\.?,?\s+(\d{3,5})$", core, re.I)
+    if m and month_num(m.group(2)):
+        return int(m.group(1)), month_num(m.group(2)), m.group(3)
+    m = re.match(r"^(" + _MONTHW + r")\.?\s+" + _DAY + r",?\s+(\d{3,5})$", core, re.I)
+    if m and month_num(m.group(1)):
+        return int(m.group(2)), month_num(m.group(1)), m.group(3)
+    m = re.match(r"^(\d{4})-(\d{1,2})-(\d{1,2})$", core)
+    if m:
+        return int(m.group(3)), int(m.group(2)), m.group(1)
+    m = re.match(r"^(\d{1,2})/(\d{1,2})/(\d{4})$", core)
+    if m:
+        return int(m.group(2)), int(m.group(1)), m.group(3)
+    return None
+
+_DATE_PATTERNS = [
+    ("dmy", re.compile(r"(?<![\w])" + _DAY + r"\.?\s+(?:of\s+)?(" + _MONTHW + r")\.?(?:\s*,\s*|\s+)(\d{2,5})(?!\d)", re.I)),
+    ("mdy", re.compile(r"(?<![\w])(" + _MONTHW + r")\.?\s+" + _DAY + r"(?:\s*,\s*|\s+)(\d{2,5})(?!\d)", re.I)),
+    ("iso", re.compile(r"(?<!\d)(\d{4})([/.\-])(\d{1,2})\2(\d{1,2})(?!\d)")),
+    ("num", re.compile(r"(?<![\d/.\-])(\d{1,2})([/.\-])(\d{1,2})\2(\d{2,5})(?!\d)")),
+]
+
+def find_full_dates(t):
+    """-> list of (start, end, [(day, month, year_str), ...]) ; numeric dates give both m/d and d/m readings."""
+    spans = []
+    for name, rx in _DATE_PATTERNS:
+        for m in rx.finditer(t):
+            if any(m.start() < e and m.end() > s for s, e, _ in spans):
+                continue
+            g = m.groups(); cands = []
+            if name == "dmy":
+                mo = month_num(g[1])
+                if mo and 1 <= int(g[0]) <= 31:
+                    cands.append((int(g[0]), mo, g[2]))
+            elif name == "mdy":
+                mo = month_num(g[0])
+                if mo and 1 <= int(g[1]) <= 31:
+                    cands.append((int(g[1]), mo, g[2]))
+            elif name == "iso":
+                if 1 <= int(g[2]) <= 12 and 1 <= int(g[3]) <= 31:
+                    cands.append((int(g[3]), int(g[2]), g[0]))
+            elif name == "num":
+                a, b, y = int(g[0]), int(g[2]), g[3]
+                if 1 <= a <= 12 and 1 <= b <= 31:
+                    cands.append((b, a, y))          # m/d/y
+                if 1 <= b <= 12 and 1 <= a <= 31 and a != b:
+                    cands.append((a, b, y))          # d/m/y
+            if cands:
+                spans.append((m.start(), m.end(), cands))
+    spans.sort()
+    return spans
+
+def year_matches(found, birth_year):
+    if found == birth_year:
+        return True
+    if len(found) == 2 and len(birth_year) == 4 and birth_year.endswith(found):
+        return True
+    if abs(len(found) - len(birth_year)) == 1 and (found.startswith(birth_year) or birth_year.startswith(found)):
+        return True   # malformed year such as 19344 for 1934
+    return False
+
+def is_own_birth(cands, birth):
+    if not birth:
+        return False
+    return any(c[0] == birth[0] and c[1] == birth[1] and year_matches(c[2], birth[2]) for c in cands)
+
+_URL_RX = re.compile(r"(?:https?://|www\.)\S*", re.I)
+def in_url(t, start, end):
+    return any(m.start() <= start and end <= m.end() for m in _URL_RX.finditer(t))
+
+def redact_full_dates(t, birth=None):
+    """Replace every full date in t with REDACTED. URL dates are kept unless they are `birth`."""
+    if not isinstance(t, str) or not t:
+        return t, 0
+    spans = find_full_dates(t)
+    n = 0
+    for s, e, cands in reversed(spans):
+        if in_url(t, s, e) and not is_own_birth(cands, birth):
+            continue
+        t = t[:s] + REDACTED + t[e:]
+        n += 1
+    return t, n
 
 # ---------- split: tree.json = index (structure), details.json = bio/facts/photos ----------
 # The page draws the tree from the index and loads details.json in the background (or when a
@@ -191,14 +255,78 @@ def dump_min(obj, path):
         json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
 
-for pid, variants in living_dates.items():
-    changed = False
-    for coll in (index_people_by_id, detail_people):
-        if pid in coll:
-            before = json.dumps(coll[pid], ensure_ascii=False)
-            coll[pid] = scrub_obj(coll[pid], variants)
-            if json.dumps(coll[pid], ensure_ascii=False) != before: changed = True
-    if changed: scrubbed_people += 1
+# living people and their source birth dates (before stripping)
+def is_living(p):
+    return isinstance(p, dict) and (p.get("living") is True or str(p.get("living")).lower() == "true")
+
+living_birth = {}   # id -> (day, month, year) or None
+for p in src_people_original:
+    if is_living(p):
+        b = p.get("birth")
+        living_birth[str(p.get("id"))] = parse_birth(b.get("date") if isinstance(b, dict) else b)
+
+redacted_people, redacted_dates = set(), 0
+redacted_sources = 0
+
+def redact_source_ref(f, birth):
+    """Fact/photo source: shared source strings stay unless they contain this person's own birth date.
+    In that case the fact gets its own redacted copy of the source string."""
+    global redacted_sources
+    src_ref = f.get("source")
+    if not isinstance(src_ref, int) or not (0 <= src_ref < len(sources)) or not birth:
+        return f
+    s = sources[src_ref]
+    hits = [sp for sp in find_full_dates(s) if is_own_birth(sp[2], birth)]
+    if not hits:
+        return f
+    for a, b, _ in reversed(hits):
+        s = s[:a] + REDACTED + s[b:]
+    if s not in src_idx:
+        src_idx[s] = len(sources); sources.append(s)
+    f = dict(f); f["source"] = src_idx[s]
+    redacted_sources += 1
+    return f
+
+for pid, birth in living_birth.items():
+    n_person = 0
+    ip = index_people_by_id.get(pid)
+    if ip is not None and isinstance(ip.get("altNames"), list):
+        alts = []
+        for a in ip["altNames"]:
+            if isinstance(a, str):
+                a, n = redact_full_dates(a, birth); n_person += n
+            alts.append(a)
+        ip["altNames"] = alts
+    dp = detail_people.get(pid)
+    if dp is not None:
+        if isinstance(dp.get("bio"), str):
+            dp["bio"], n = redact_full_dates(dp["bio"], birth); n_person += n
+        if isinstance(dp.get("facts"), list):
+            fs = []
+            for f in dp["facts"]:
+                if isinstance(f, dict):
+                    f = dict(f)
+                    if isinstance(f.get("text"), str):
+                        f["text"], n = redact_full_dates(f["text"], birth); n_person += n
+                    before = redacted_sources
+                    f = redact_source_ref(f, birth)
+                    n_person += redacted_sources - before
+                fs.append(f)
+            dp["facts"] = fs
+        if isinstance(dp.get("photos"), list):
+            phs = []
+            for ph in dp["photos"]:
+                if isinstance(ph, dict):
+                    ph = dict(ph)
+                    if isinstance(ph.get("caption"), str):
+                        ph["caption"], n = redact_full_dates(ph["caption"], birth); n_person += n
+                    before = redacted_sources
+                    ph = redact_source_ref(ph, birth)
+                    n_person += redacted_sources - before
+                phs.append(ph)
+            dp["photos"] = phs
+    if n_person:
+        redacted_people.add(pid); redacted_dates += n_person
 index["people"] = [index_people_by_id.get(str(p.get("id")), p) for p in index_people]
 dump_min(index, os.path.join(stage, "tree.json"))
 dump_min(details, os.path.join(stage, "details.json"))
@@ -262,7 +390,75 @@ if os.path.isdir(psrc):
 total = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(pstage) for f in fs)
 print("Validated %d people; %d photos (%d downsized, %d metadata-stripped), %.1f MiB" % (len(people), count, resized, cleaned, total / 1048576.0))
 if stripped: print("Removed birth dates for %d living people from the published copy." % stripped)
-if scrubbed_people: print("Removed %d living people's birth dates from their own bio, facts or photo captions." % scrubbed_people)
+if redacted_people: print("Redacted %d full dates in the bio, facts, photo captions or altNames of %d living people." % (redacted_dates, len(redacted_people)))
+# ---------- post-build privacy verification ----------
+# For every living person with a full source birth date, look for that date in every string of the
+# published tree.json and details.json, in any format the date finder knows (day/month/year in any
+# order, month names and abbreviations, ordinals, zero-padded or not, / - . separators, ISO,
+# 2-digit years, malformed 3- or 5-digit years). A hit in that person's own record fails the build
+# (nothing is copied, committed or pushed). A hit in another record is reported as a warning.
+def _strings(o, path=""):
+    if isinstance(o, str):
+        yield path, o
+    elif isinstance(o, list):
+        for i, x in enumerate(o):
+            yield from _strings(x, "%s[%d]" % (path, i))
+    elif isinstance(o, dict):
+        for k, x in o.items():
+            yield from _strings(x, "%s.%s" % (path, k))
+
+pub_index = json.load(open(os.path.join(stage, "tree.json"), encoding="utf-8"))
+pub_details = json.load(open(os.path.join(stage, "details.json"), encoding="utf-8"))
+owned = []   # (owner, where, path, text)
+for p in pub_index.get("people", []):
+    for path, s in _strings(p):
+        owned.append((str(p.get("id")), "tree.json", path, s))
+for k, v in pub_index.items():
+    if k != "people":
+        for path, s in _strings(v, "." + k):
+            owned.append((None, "tree.json", path, s))
+for pid, r in (pub_details.get("people") or {}).items():
+    for path, s in _strings(r):
+        owned.append((str(pid), "details.json", path, s))
+for k, v in pub_details.items():
+    if k != "people":
+        for path, s in _strings(v, "." + k):
+            owned.append((None, "details.json", path, s))
+
+full_births = {pid: b for pid, b in living_birth.items() if b}
+verify_fail, verify_warn = [], []
+for owner, where, path, s in owned:
+    if REDACTED in s and owner is not None and owner not in living_birth:
+        verify_fail.append("redaction marker found in a deceased person's record: %s %s%s" % (where, owner, path))
+    spans = find_full_dates(s)
+    if not spans:
+        continue
+    for pid, birth in full_births.items():
+        for a, b, cands in spans:
+            if is_own_birth(cands, birth):
+                snippet = s[max(0, a - 40):b + 15].replace("\n", " ")
+                hit = "%s birth %02d/%02d/%s found in %s %s%s: ...%s..." % (
+                    pid, birth[1], birth[0], birth[2], where, ("record " + owner) if owner else "(shared/meta)", path, snippet)
+                (verify_fail if owner == pid else verify_warn).append(hit)
+
+# living birth.date fields must be empty in the index
+for p in pub_index.get("people", []):
+    if str(p.get("id")) in living_birth:
+        b = p.get("birth")
+        dt = b.get("date") if isinstance(b, dict) else b
+        if isinstance(dt, str) and dt.strip():
+            verify_fail.append("living person %s still has birth.date %r in tree.json" % (p.get("id"), dt))
+
+for w in verify_warn:
+    print("  warn:  privacy: " + w)
+if verify_fail:
+    print("Privacy verification FAILED (%d problem%s):" % (len(verify_fail), "" if len(verify_fail) == 1 else "s"), file=sys.stderr)
+    for e in verify_fail:
+        print("  ERROR: " + e, file=sys.stderr)
+    sys.exit(1)
+print("Privacy verification passed: 0 living birth dates in the living people's own records (%d living people checked, %d with a full birth date; %d hits in other records reported as warnings)." % (
+    len(living_birth), len(full_births), len(verify_warn)))
+
 if total > 80 * 1048576: print("  warn:  photos exceed 80 MiB; consider smaller images (GitHub Pages limit is 1 GB total)")
 for w in warnings: print("  warn:  " + w)
 PY
