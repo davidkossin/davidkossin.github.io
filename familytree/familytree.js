@@ -45,6 +45,7 @@
   function fold(s) { return str(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function isMobile() { return window.matchMedia("(max-width: 720px)").matches; }
+  function isPhone() { return window.matchMedia("(max-width: 600px)").matches; }
 
   /* ---------- data normalisation (privacy is enforced here) ---------- */
   function eventOf(v) {
@@ -617,7 +618,7 @@
       if (overlaps(v, e.x1, e.y1, e.x2, e.y2)) want.add("l:" + i);
     });
     current.ctls.forEach(function (c, i) {
-      if (overlaps(v, c.cx - 90, c.y, c.cx + 90, c.y + 44)) want.add("c:" + i);
+      if (overlaps(v, c.cx - 120, c.y, c.cx + 120, c.y + (isPhone() ? 70 : 44))) want.add("c:" + i);
     });
     rendered.forEach(function (el, key) {
       if (!want.has(key)) {
@@ -684,12 +685,13 @@
     return g;
   }
 
-  var CTL_H = 24, CTL_TOP = 12;
+  function ctlMetrics() { return isPhone() ? { h: 44, top: 10 } : { h: 24, top: 12 }; }
   function ctlButton(p, x) {
+    var M = ctlMetrics();
     var g = svgEl("g", { "class": "ctl " + p.cls, "data-unit": p.unit, "data-action": p.action, tabindex: "0", role: "button", "aria-label": p.aria });
     var t = svgEl("title"); t.textContent = p.aria; g.appendChild(t);
-    g.appendChild(svgEl("rect", { "class": "cbg", x: x, y: CTL_TOP, width: p.w, height: CTL_H, rx: CTL_H / 2, ry: CTL_H / 2 }));
-    var tx = svgEl("text", { x: x + p.w / 2, y: CTL_TOP + CTL_H / 2 + 4.5 });
+    g.appendChild(svgEl("rect", { "class": "cbg", x: x, y: M.top, width: p.w, height: M.h, rx: M.h / 2, ry: M.h / 2 }));
+    var tx = svgEl("text", { x: x + p.w / 2, y: M.top + M.h / 2 + 5 });
     if (p.sign) {
       var sg = svgEl("tspan", { "class": "sign" }); sg.textContent = p.sign; tx.appendChild(sg);
       if (p.label) { var lb = svgEl("tspan", { dx: 4 }); lb.textContent = p.label; tx.appendChild(lb); }
@@ -700,15 +702,16 @@
   function makeCtl(c) {
     var g = svgEl("g", { "class": "ctl-group", transform: "translate(" + r1(c.cx) + " " + c.y + ")" });
     var parts = [];
+    var phone = isPhone();
     if (c.hidden > 0) {
       var lbl = c.hidden.toLocaleString("en-US");
-      parts.push({ cls: "plus", sign: "+", label: lbl, w: 32 + lbl.length * 7.5, action: "expand", unit: c.unit, aria: "Expand one generation (" + lbl + " hidden)" });
-      parts.push({ cls: "all", sign: "", label: "all", w: 36, action: "expand-all", unit: c.unit, aria: "Expand whole branch" });
+      parts.push({ cls: "plus", sign: "+", label: lbl, w: (phone ? 44 : 32) + lbl.length * 7.5, action: "expand", unit: c.unit, aria: "Expand one generation (" + lbl + " hidden)" });
+      parts.push({ cls: "all", sign: "", label: "all", w: phone ? 44 : 36, action: "expand-all", unit: c.unit, aria: "Expand whole branch" });
     }
-    if (c.expanded) parts.push({ cls: "minus", sign: "\u2212", label: "", w: 28, action: "collapse", unit: c.unit, aria: "Collapse branch" });
+    if (c.expanded) parts.push({ cls: "minus", sign: "\u2212", label: "", w: phone ? 44 : 28, action: "collapse", unit: c.unit, aria: "Collapse branch" });
     var gap = 6, total = parts.reduce(function (s, p) { return s + p.w; }, 0) + gap * (parts.length - 1);
     var x = -total / 2;
-    g.appendChild(svgEl("line", { "class": "stem", x1: 0, y1: 0, x2: 0, y2: CTL_TOP }));
+    g.appendChild(svgEl("line", { "class": "stem", x1: 0, y1: 0, x2: 0, y2: ctlMetrics().top }));
     parts.forEach(function (p) { g.appendChild(ctlButton(p, x)); x += p.w + gap; });
     return g;
   }
@@ -750,7 +753,14 @@
   }
   function insets() {
     var open = panel.classList.contains("open"), r = 0, b = 0;
-    if (open) { if (isMobile()) b = stage.clientHeight * 0.55; else r = Math.min(400, stage.clientWidth); }
+    if (open) {
+      if (isPhone()) b = Math.max(80, panel.getBoundingClientRect().height);
+      else if (isMobile()) b = stage.clientHeight * 0.55;
+      else r = Math.min(400, stage.clientWidth);
+    }
+    if (isPhone() && relateEl && !relateEl.hidden) {
+      b = Math.max(b, relateEl.getBoundingClientRect().height);
+    }
     return { r: r, b: b };
   }
   function fitTarget() {
@@ -782,18 +792,22 @@
     var pos = current && current.pos.get(id); if (!pos) return;
     var ins = insets(), W = stage.clientWidth - ins.r, H = stage.clientHeight - ins.b;
     var k = clamp(Math.max(view.k, 0.85), MIN_K, 1.4);
-    animateTo({ k: k, x: W / 2 - (pos.x + NODE_W / 2) * k, y: H / 2 - (pos.y + NODE_H / 2) * k }, dur == null ? 700 : dur);
+    animateTo({ k: k, x: W / 2 - (pos.x + NODE_W / 2) * k, y: H / 2 - (pos.y + NODE_H / 2) * k }, dur == null ? (isPhone() ? 280 : 700) : dur);
   }
 
   /* pointer interaction */
   var pointers = new Map(), drag = null, pinch = null, suppressClick = false;
+  var lastTap = { t: 0, x: 0, y: 0 };
+  function panSlop(onNode) { return isPhone() ? (onNode ? 18 : 14) : 5; }
   svg.addEventListener("pointerdown", function (e) {
     if (e.button != null && e.button > 0) return;
     if (pointers.size === 0) suppressClick = false;
     stop(); touched = true;
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pointers.size === 1) drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, vx: view.x, vy: view.y, moved: false };
-    else if (pointers.size === 2) { drag = null; startPinch(); }
+    if (pointers.size === 1) {
+      var onNode = !!(e.target.closest && (e.target.closest(".node") || e.target.closest(".ctl")));
+      drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, vx: view.x, vy: view.y, moved: false, onNode: onNode };
+    } else if (pointers.size === 2) { drag = null; startPinch(); }
   });
   svg.addEventListener("pointermove", function (e) {
     if (!pointers.has(e.pointerId)) return;
@@ -801,7 +815,7 @@
     if (pinch && pointers.size >= 2) { doPinch(); return; }
     if (drag && drag.id === e.pointerId) {
       var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
-      if (!drag.moved && Math.hypot(dx, dy) > 5) {
+      if (!drag.moved && Math.hypot(dx, dy) > panSlop(drag.onNode)) {
         drag.moved = true; suppressClick = true; svg.classList.add("dragging");
         try { svg.setPointerCapture(e.pointerId); } catch (err) {}
       }
@@ -837,6 +851,16 @@
   }, { passive: false });
   svg.addEventListener("click", function (e) {
     if (suppressClick) { suppressClick = false; return; }
+    if (isPhone()) {
+      var now = performance.now();
+      if (now - lastTap.t < 350 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 36) {
+        lastTap.t = 0;
+        var br = svg.getBoundingClientRect();
+        zoomAt(1.6, e.clientX - br.left, e.clientY - br.top, reduceMotion ? 0 : 280);
+        return;
+      }
+      lastTap = { t: now, x: e.clientX, y: e.clientY };
+    }
     var c = e.target.closest && e.target.closest(".ctl");
     if (c) { handleCtl(+c.getAttribute("data-unit"), c.getAttribute("data-action"), e.shiftKey); return; }
     var g = e.target.closest && e.target.closest(".node");
@@ -909,8 +933,21 @@
   document.getElementById("ft-zoom-in").addEventListener("click", function () { var c = stageCenter(); zoomAt(1.4, c[0], c[1], 350); });
   document.getElementById("ft-zoom-out").addEventListener("click", function () { var c = stageCenter(); zoomAt(1 / 1.4, c[0], c[1], 350); });
   document.getElementById("ft-fit").addEventListener("click", function () { fit(); });
-  var resizeT = 0;
-  window.addEventListener("resize", function () { clearTimeout(resizeT); resizeT = setTimeout(function () { if (!touched) defaultView(); }, 150); });
+  var resizeT = 0, wasPhone = isPhone();
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeT);
+    resizeT = setTimeout(function () {
+      var nowPhone = isPhone();
+      if (nowPhone !== wasPhone) {
+        wasPhone = nowPhone;
+        if (current) { render(); updateCount(); }
+        if (state.view === "list") applyListFilter();
+        refreshMenu();
+      }
+      adjustSheetsForKeyboard();
+      if (!touched) defaultView();
+    }, 150);
+  });
 
   /* ---------- focus (branch) ---------- */
   var savedAll = null; // expansion state of the base scope (whole tree or family line) while a focus view is open
@@ -1025,9 +1062,11 @@
     updateClasses();
     buildPanel(p);
     panel.classList.add("open"); panel.setAttribute("aria-hidden", "false");
+    if (isPhone()) { setSheetHeight(panel, 0.5); closeMenu(); }
     syncUrl(true);
     updateCrumbs();
     centerOn(id);
+    refreshMenu();
     if (focusPanel) document.getElementById("ft-panel-close").focus({ preventScroll: true });
   }
   function closePanel() {
@@ -1037,8 +1076,141 @@
     syncUrl(true);
     updateCrumbs();
     if (had && nodeEls.get(had)) nodeEls.get(had).focus({ preventScroll: true });
+    refreshMenu();
   }
   document.getElementById("ft-panel-close").addEventListener("click", closePanel);
+
+  /* ---------- ft6: phone bottom sheets and the compact menu ---------- */
+  var menuEl = document.getElementById("ft-menu"), menuBtn = document.getElementById("ft-menu-btn");
+  var menuBody = document.getElementById("ft-menu-body");
+  var SHEET_HALF = 0.5, SHEET_FULL = 0.92;
+  function setSheetHeight(el, frac) {
+    if (!el) return;
+    frac = clamp(frac, 0.28, SHEET_FULL);
+    el.style.setProperty("--sheet-h", (frac * 100).toFixed(1) + "%");
+    el.setAttribute("data-sheet-frac", String(frac));
+  }
+  function sheetFrac(el) { var v = parseFloat(el && el.getAttribute("data-sheet-frac")); return isFinite(v) ? v : SHEET_HALF; }
+  function attachSheetDrag(el, onClose) {
+    var handle = el.querySelector(".sheet-handle");
+    if (!handle) return;
+    var dragS = null;
+    handle.addEventListener("pointerdown", function (e) {
+      if (!isPhone() || (e.button != null && e.button > 0)) return;
+      dragS = { id: e.pointerId, y: e.clientY, start: sheetFrac(el), h: stage.clientHeight || window.innerHeight };
+      try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+      e.preventDefault();
+    });
+    handle.addEventListener("pointermove", function (e) {
+      if (!dragS || e.pointerId !== dragS.id) return;
+      var dy = e.clientY - dragS.y;
+      if (el.classList.contains("menu-sheet")) {
+        el.style.transform = dy > 0 ? "translateY(" + dy + "px)" : "";
+        return;
+      }
+      var frac = dragS.start - dy / dragS.h;
+      setSheetHeight(el, frac);
+    });
+    function end(e) {
+      if (!dragS || (e && e.pointerId !== dragS.id)) return;
+      var frac = sheetFrac(el), start = dragS.start, dy = (e ? e.clientY : 0) - dragS.y;
+      dragS = null;
+      if (el.classList.contains("menu-sheet")) {
+        el.style.transform = "";
+        if (dy > 70) { if (onClose) onClose(); }
+        return;
+      }
+      if (frac < 0.32 || (start <= SHEET_HALF + 0.05 && dy > 80)) {
+        setSheetHeight(el, SHEET_HALF);
+        if (onClose) onClose();
+        return;
+      }
+      setSheetHeight(el, frac >= 0.7 ? SHEET_FULL : SHEET_HALF);
+    }
+    handle.addEventListener("pointerup", end);
+    handle.addEventListener("pointercancel", end);
+  }
+  function visRect() {
+    var vv = window.visualViewport;
+    if (vv) return { x: vv.offsetLeft, y: vv.offsetTop, w: vv.width, h: vv.height };
+    return { x: 0, y: 0, w: window.innerWidth, h: window.innerHeight };
+  }
+  function adjustSheetsForKeyboard() {
+    var inset = 0;
+    if (isPhone()) {
+      var vv = window.visualViewport;
+      if (vv) inset = Math.max(0, window.innerHeight - (vv.offsetTop + vv.height));
+    }
+    document.documentElement.style.setProperty("--kb-inset", inset + "px");
+  }
+  function closeMenu() {
+    if (!menuEl) return;
+    menuEl.hidden = true;
+    if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+  }
+  function openMenu() {
+    if (!isPhone()) return;
+    refreshMenu();
+    menuEl.hidden = false;
+    menuEl.style.transform = "";
+    if (menuBtn) menuBtn.setAttribute("aria-expanded", "true");
+  }
+  function refreshMenu() {
+    if (!menuBody) return;
+    menuBody.textContent = "";
+    function item(id, label, fn) {
+      var b = document.getElementById(id);
+      var copy = h("button", { type: "button", "class": "tbtn wide", text: label || (b ? b.textContent : id) });
+      if (id === "ft-list-btn" && state.view === "list") copy.textContent = "Chart view";
+      copy.addEventListener("click", function () {
+        closeMenu();
+        if (fn) fn();
+        else if (b) b.click();
+      });
+      return copy;
+    }
+    menuBody.appendChild(item("ft-zoom-in", "Zoom in"));
+    menuBody.appendChild(item("ft-zoom-out", "Zoom out"));
+    menuBody.appendChild(item("ft-fit", "Fit to screen"));
+    menuBody.appendChild(item("ft-expand-all", "Expand all"));
+    menuBody.appendChild(item("ft-collapse-all", "Collapse all"));
+    menuBody.appendChild(item("ft-relate-btn", "How are we related?"));
+    menuBody.appendChild(item("ft-list-btn", state.view === "list" ? "Chart view" : "List view"));
+    var mapBtn = h("button", { type: "button", "class": "tbtn wide", text: miniEl && miniEl.classList.contains("phone-open") ? "Hide map" : "Map" });
+    mapBtn.addEventListener("click", function () {
+      closeMenu();
+      if (!miniEl) return;
+      var on = !miniEl.classList.contains("phone-open");
+      miniEl.classList.toggle("phone-open", on);
+      if (on) { setMiniCollapsed(false); drawMinimap(); }
+      else { setMiniCollapsed(true); }
+    });
+    menuBody.appendChild(mapBtn);
+    if (state.selected || state.focusId) {
+      menuBody.appendChild(h("div", { "class": "menu-label", text: "Focus branch" }));
+      var grp = h("div", { "class": "menu-group" });
+      var id = state.selected || state.focusId;
+      [["ancestors", "Ancestors"], ["descendants", "Descendants"], ["both", "Both"], ["all", "Show all"]].forEach(function (m) {
+        var b = h("button", { type: "button", "class": "tbtn wide", text: m[1] });
+        b.addEventListener("click", function () {
+          closeMenu();
+          setFocus(m[0], id);
+          if (id && current.pos.has(id)) centerOn(id);
+          syncUrl(true);
+        });
+        grp.appendChild(b);
+      });
+      menuBody.appendChild(grp);
+    }
+  }
+  if (menuBtn) menuBtn.addEventListener("click", function () {
+    if (!menuEl.hidden) closeMenu(); else openMenu();
+  });
+  if (document.getElementById("ft-menu-close")) document.getElementById("ft-menu-close").addEventListener("click", closeMenu);
+  attachSheetDrag(panel, closePanel);
+  attachSheetDrag(document.getElementById("ft-relate"), function () { closeRelate(false); });
+  attachSheetDrag(menuEl, closeMenu);
+
 
   function eventRow(dl, label, ev, living) {
     var text;
@@ -1242,6 +1414,8 @@
     }
     if (e.key === "Escape") {
       if (!resultsEl.hidden) { hideResults(); }
+      else if (menuEl && !menuEl.hidden) closeMenu();
+      else if (relateEl && !relateEl.hidden) closeRelate(false);
       else if (panel.classList.contains("open")) closePanel();
     }
   });
@@ -1268,7 +1442,8 @@
     var maxH = Math.max(80, Math.min(320, up ? above : below));
     list.style.maxHeight = maxH + "px";
     list.style.width = Math.max(r.width, Math.min(320, vw - 16)) + "px";
-    var left = Math.min(Math.max(8, r.left), vw - parseFloat(list.style.width) - 8);
+    var left0 = vv ? vv.offsetLeft : 0;
+    var left = Math.min(Math.max(left0 + 8, r.left), left0 + vw - parseFloat(list.style.width) - 8);
     list.style.left = left + "px";
     if (up) { list.style.top = "auto"; list.style.bottom = (window.innerHeight - r.top + 4) + "px"; }
     else { list.style.bottom = "auto"; list.style.top = (r.bottom + 4) + "px"; }
@@ -1276,10 +1451,12 @@
   function repositionDropdowns() { floatPairs.forEach(function (p) { positionDropdown(p[0], p[1]); }); }
   window.addEventListener("resize", repositionDropdowns);
   window.addEventListener("scroll", repositionDropdowns, true);
+  function onVisualViewport() { adjustSheetsForKeyboard(); repositionDropdowns(); }
   if (window.visualViewport) {
-    window.visualViewport.addEventListener("resize", repositionDropdowns);
-    window.visualViewport.addEventListener("scroll", repositionDropdowns);
+    window.visualViewport.addEventListener("resize", onVisualViewport);
+    window.visualViewport.addEventListener("scroll", onVisualViewport);
   }
+  adjustSheetsForKeyboard();
 
   /* ---------- search ---------- */
   var hits = [], hitIdx = -1;
@@ -1827,7 +2004,7 @@ function pluralRole(r) {
       // family line / picker
       if (u.line !== state.line) {
         if (u.line === null) showPickerLanding();
-        else setLine(u.line, { keepView: false });
+        else setLine(u.line, { keepView: !!(u.p || u.rel || u.focus), skipStart: !!(u.p || u.rel || u.focus) });
       } else if (u.line === null && initial) {
         showPickerLanding();
       }
@@ -1920,9 +2097,42 @@ function pluralRole(r) {
     updateCount();
     pickerEl.hidden = true;
     updateLineButton();
-    if (!opts.keepView) { touched = false; defaultView(); }
+    if (!opts.keepView) {
+      touched = false;
+      if (isPhone() && !opts.skipStart) phoneStartView();
+      else defaultView();
+    }
     updateCrumbs();
     drawMinimap();
+    refreshMenu();
+  }
+  // On phones, after a line is chosen: show the root and one generation if that still fits at a
+  // readable zoom; otherwise keep the root collapsed so the row stays narrow and readable.
+  function phoneStartView() {
+    if (!S || !S.roots.length) { defaultView(); return; }
+    var readable = 0.7;
+    var roots = S.roots.slice();
+    var expandedNow = false;
+    if (state.line && state.line !== "all") {
+      roots.forEach(function (r) { if (S.units[r].kids.length) { expandOneLevel(r); expandedNow = true; } });
+    }
+    if (expandedNow) {
+      current = computeLayout();
+      var ft = fitTarget();
+      if (ft.k < readable) {
+        expanded = new Set();
+        current = computeLayout();
+        render();
+        updateCount();
+        defaultView();
+        return;
+      }
+      render();
+      updateCount();
+      animateTo(ft, 0);
+      return;
+    }
+    defaultView();
   }
   function showPickerLanding() {
     state.line = null;
@@ -1953,8 +2163,14 @@ function pluralRole(r) {
   function updateLineButton() {
     var b = document.getElementById("ft-lines-btn");
     var nm = currentLineName();
-    b.textContent = nm ? "Family line: " + nm : "Family lines";
+    var full = nm ? "Family line: " + nm : "Family lines";
+    var short = nm ? nm : "Lines";
+    if (short.length > 16) short = short.slice(0, 15) + "\u2026";
+    b.textContent = "";
+    b.appendChild(h("span", { "class": "line-full", text: full }));
+    b.appendChild(h("span", { "class": "line-short", text: short }));
     b.title = "Choose a family line";
+    b.setAttribute("aria-label", full);
   }
 
   /* ---------- "How are we related?" UI ---------- */
@@ -2028,6 +2244,7 @@ function pluralRole(r) {
     if (!pickerEl.hidden && state.line !== null) pickerEl.hidden = true;
     relPick.a = a || relPick.a; relPick.b = b || relPick.b;
     relBoxA.set(relPick.a); relBoxB.set(relPick.b);
+    if (isPhone()) { setSheetHeight(relateEl, SHEET_HALF); closeMenu(); }
     if (relPick.a && relPick.b) computeRelate(fromUrl);
     else {
       relResult.textContent = "";
@@ -2324,7 +2541,7 @@ function pluralRole(r) {
   var listEl = document.getElementById("ft-list"), listScroll = document.getElementById("ft-list-scroll");
   var listRows = document.getElementById("ft-list-rows"), listSpacer = document.getElementById("ft-list-spacer");
   var listHead = document.getElementById("ft-list-head");
-  var LIST_ROW_H = 40;
+  function listRowH() { return isPhone() ? 44 : 40; }
   var listData = [];   // row records
   var listShown = [];  // filtered + sorted indexes into listData
   var listSort = { col: "name", dir: 1 };
@@ -2405,16 +2622,16 @@ function pluralRole(r) {
       b.classList.toggle("sorted", on);
       b.setAttribute("aria-sort", on ? (dir > 0 ? "ascending" : "descending") : "none");
     });
-    listSpacer.style.height = (listShown.length * LIST_ROW_H) + "px";
+    listSpacer.style.height = (listShown.length * listRowH()) + "px";
     document.getElementById("ft-list-count").textContent = fmt(listShown.length) + " of " + fmt(listData.length) + " people";
     renderListRows();
   }
   function renderListRows() {
     var top = listScroll.scrollTop, vh = listScroll.clientHeight || 600;
     var headH = listHead.offsetHeight || 0;
-    var start = Math.max(0, Math.floor((top - headH) / LIST_ROW_H) - 6);
-    var end = Math.min(listShown.length, Math.ceil((top - headH + vh) / LIST_ROW_H) + 6);
-    listRows.style.transform = "translateY(" + (start * LIST_ROW_H) + "px)";
+    var start = Math.max(0, Math.floor((top - headH) / listRowH()) - 6);
+    var end = Math.min(listShown.length, Math.ceil((top - headH + vh) / listRowH()) + 6);
+    listRows.style.transform = "translateY(" + (start * listRowH()) + "px)";
     listRows.textContent = "";
     for (var i = start; i < end; i++) {
       var r = listData[listShown[i]];
@@ -2459,6 +2676,7 @@ function pluralRole(r) {
     updateCrumbs();
     if (!on) scheduleMinimap();
     if (!fromUrl) syncUrl(true);
+    refreshMenu();
   }
   document.getElementById("ft-list-btn").addEventListener("click", function () { setListView(state.view !== "list", false); });
   document.getElementById("ft-list-line").addEventListener("change", function () { this.dataset.touched = "1"; });

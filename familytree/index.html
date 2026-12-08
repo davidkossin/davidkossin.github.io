@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="familytree.css?v=ft5b" />
-  <script src="familytree.js?v=ft5b" defer></script>
+  <link rel="stylesheet" href="familytree.css?v=ft6" />
+  <script src="familytree.js?v=ft6" defer></script>
   <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ed4660d74de24898991981cdb05e73b9"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body class="familytree-page">
@@ -35,6 +35,7 @@
       <button type="button" id="ft-relate-btn" class="tbtn wide" title="How are two people related?">How are we related?</button>
       <button type="button" id="ft-list-btn" class="tbtn wide" aria-pressed="false" title="Show everyone in a table">List view</button>
     </div>
+    <button type="button" id="ft-menu-btn" class="tbtn menu-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="ft-menu" aria-label="More actions">Menu</button>
   </header>
 
   <main class="stage" id="ft-stage">
@@ -73,7 +74,17 @@
       </div>
     </section>
 
+    <div class="menu-sheet" id="ft-menu" role="dialog" aria-labelledby="ft-menu-title" hidden>
+      <div class="sheet-handle" data-sheet="menu" aria-hidden="true"></div>
+      <div class="menu-head">
+        <h2 id="ft-menu-title">Tree actions</h2>
+        <button type="button" class="icon-close" id="ft-menu-close" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="menu-body" id="ft-menu-body"></div>
+    </div>
+
     <section class="relate" id="ft-relate" aria-labelledby="ft-relate-title" hidden>
+      <div class="sheet-handle" data-sheet="relate" aria-hidden="true"></div>
       <div class="relate-head">
         <h2 id="ft-relate-title">How are we related?</h2>
         <button type="button" class="icon-close" id="ft-relate-close" aria-label="Close">&times;</button>
@@ -114,6 +125,7 @@
     </div>
 
     <aside class="panel" id="ft-panel" aria-label="Person details" aria-hidden="true">
+      <div class="sheet-handle" data-sheet="panel" aria-hidden="true"></div>
       <button type="button" class="panel-close" id="ft-panel-close" aria-label="Close details">&times;</button>
       <div class="panel-body" id="ft-panel-body"></div>
     </aside>

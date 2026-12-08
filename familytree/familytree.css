@@ -376,3 +376,126 @@ body.familytree-page {
 .results.floating { position: fixed; z-index: 90; right: auto; overflow-y: auto; overscroll-behavior: contain; }
 .spouse-item { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; max-width: 100%; }
 .spouse-note { font-size: 0.82rem; color: var(--muted); padding-left: 0.55rem; overflow-wrap: anywhere; }
+
+/* ---------- ft6: phone layout (600px and under). Desktop is unchanged. ---------- */
+.menu-btn { display: none; }
+.menu-sheet[hidden] { display: none; }
+.sheet-handle { display: none; }
+#ft-lines-btn .line-short { display: none; }
+
+@media (max-width: 600px) {
+  .familytree-page .topbar {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.55rem;
+    padding-top: max(0.45rem, env(safe-area-inset-top));
+    padding-left: max(0.55rem, env(safe-area-inset-left));
+    padding-right: max(0.55rem, env(safe-area-inset-right));
+  }
+  .page-title { display: none; }
+  .familytree-page .topbar .brand {
+    margin-right: 0;
+    flex: 0 0 auto;
+    font-size: 0;
+    line-height: 0;
+    width: 2.4rem;
+    height: 44px;
+    overflow: hidden;
+    position: relative;
+  }
+  .familytree-page .topbar .brand::after {
+    content: "OIS";
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    line-height: 44px;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .search { order: 0; flex: 1 1 auto; min-width: 0; width: auto; }
+  .search input { min-height: 44px; font-size: 16px; }
+  /* Keep the family-line button in the top bar; hide the rest of the zoom group. */
+  .zoom-controls { display: contents; }
+  .zoom-controls > :not(#ft-lines-btn) { display: none; }
+  .menu-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    flex: 0 0 auto; min-width: 44px; width: 44px; height: 44px; padding: 0;
+    font-size: 0.72rem; letter-spacing: 0.02em;
+  }
+  #ft-lines-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    flex: 0 1 auto; max-width: 7.2rem; min-width: 44px; height: 44px;
+    padding: 0 0.45rem; font-size: 0.78rem; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  #ft-lines-btn .line-full { display: none; }
+  #ft-lines-btn .line-short { display: inline; overflow: hidden; text-overflow: ellipsis; }
+
+  .tbtn, .icon-close, .panel-close, .picker-close, .minimap-toggle, .rel button, .crumb-btn, .line-card {
+    min-height: 44px;
+  }
+  .icon-close, .panel-close, .picker-close { width: 44px; height: 44px; }
+  .picker-q, .list-tools input, .list-tools select, .psearch input { min-height: 44px; font-size: 16px; }
+
+  /* bottom sheets */
+  .sheet-handle {
+    display: block; flex: 0 0 auto; width: 100%; height: 24px; cursor: grab; touch-action: none;
+    background: transparent; position: relative;
+  }
+  .sheet-handle::after {
+    content: ""; position: absolute; left: 50%; top: 10px; width: 40px; height: 4px;
+    margin-left: -20px; border-radius: 4px; background: rgba(232, 236, 255, 0.4);
+  }
+  .panel, .relate, .menu-sheet {
+    position: absolute;
+    left: 0; right: 0; top: auto; bottom: var(--kb-inset, 0px);
+    width: 100%; max-width: none;
+    height: var(--sheet-h, 50%);
+    max-height: calc(100% - env(safe-area-inset-top, 0px) - 3.2rem);
+    border-left: 0; border-right: 0;
+    border-top: 1px solid rgba(232, 236, 255, 0.18);
+    border-radius: 16px 16px 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    background: rgba(8, 10, 24, 0.98);
+  }
+  .panel { transform: translateY(110%); z-index: 15; }
+  .panel.open { transform: none; }
+  .panel-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .panel-close { position: absolute; top: 0.55rem; right: 0.55rem; float: none; margin: 0; }
+  .relate {
+    z-index: 16; max-height: calc(100% - env(safe-area-inset-top, 0px) - 3.2rem);
+  }
+  .relate[hidden] { display: none; }
+  .menu-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+  .menu-head h2 { font-family: "Orbitron", sans-serif; font-weight: 500; font-size: 0.95rem; letter-spacing: 0.06em; }
+  .relate-head, .menu-head { flex: 0 0 auto; padding: 0 0.75rem 0.4rem; margin-bottom: 0; }
+  .relate-inputs { flex: 0 0 auto; padding: 0 0.75rem; grid-template-columns: 1fr; }
+  .relate-result { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 0.75rem 0.75rem; }
+  .menu-sheet { z-index: 21; height: auto; max-height: min(85%, calc(100% - env(safe-area-inset-top, 0px) - 3.2rem)); }
+  .menu-sheet[hidden] { display: none; }
+  .menu-body { display: flex; flex-direction: column; gap: 0.45rem; padding: 0 0.75rem 0.9rem; overflow-y: auto; overscroll-behavior: contain; }
+  .menu-body .tbtn { width: 100%; height: auto; min-height: 44px; justify-content: center; }
+  .menu-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .menu-group .tbtn { flex: 1 1 30%; width: auto; }
+  .menu-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0.35rem 0 0; }
+
+  .minimap { display: none; }
+  .minimap.phone-open { display: block; right: 0.5rem; bottom: calc(var(--sheet-h, 50%) + 0.5rem + var(--kb-inset, 0px)); z-index: 14; }
+  .minimap.phone-open .minimap-svg { display: block; width: 140px; height: 100px; }
+  .focus-bar { top: 0.4rem; max-width: calc(100% - 1rem); }
+  .crumbs { top: 0.35rem; left: 0.4rem; max-width: calc(100% - 0.8rem); padding-right: 0.35rem; }
+  .crumb-btn { min-height: 32px; }
+  .count-bar { bottom: max(0.5rem, env(safe-area-inset-bottom)); right: 0.5rem; }
+  .legend { left: 0.4rem; bottom: max(0.5rem, env(safe-area-inset-bottom)); padding: 0.3rem 0.5rem; }
+  .lrow, .lhead .lcol { height: 44px; }
+  .list-rows .lrow { min-height: 44px; }
+}
+
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  .panel, .panel.open, .relate, .menu-sheet { transition: none; }
+}
