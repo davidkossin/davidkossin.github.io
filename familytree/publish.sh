@@ -237,7 +237,8 @@ def redact_full_dates(t, birth=None):
 # ---------- split: tree.json = index (structure), details.json = bio/facts/photos ----------
 # The page draws the tree from the index and loads details.json in the background (or when a
 # panel opens). Both are minified (no whitespace) so they gzip well on GitHub Pages.
-DETAIL_KEYS = ("bio", "facts", "photos", "lines", "familySources")
+# "lines" (family-line tags) stays in the index: the page filters by side before details.json loads.
+DETAIL_KEYS = ("bio", "facts", "photos", "familySources")
 index = {k: v for k, v in data.items() if k not in ("people", "details")}
 index_people, detail_people, sources, src_idx = [], {}, [], {}
 for p in people:

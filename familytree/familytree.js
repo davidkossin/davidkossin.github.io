@@ -18,7 +18,7 @@
 
   var model = null;      // { people: Map, order: [] }
   var current = null;    // current layout
-  var state = { selected: null, mode: "all", focusId: null, line: null, view: "chart", rel: null, layout: "v" };
+  var state = { selected: null, mode: "all", focusId: null, line: null, view: "chart", rel: null, layout: "v", side: "k", wide: false };
   // state.line: null = family-line picker (landing), "all" = whole tree, otherwise a family-line key
   var view = { k: 1, x: 0, y: 0 };
   var nodeEls = new Map();
@@ -85,6 +85,7 @@
           if (typeof ph !== "object") return { file: str(ph), caption: "", source: "" };
           return { file: str(ph.file), caption: str(ph.caption), source: str(ph.source) };
         }).filter(function (ph) { return ph && ph.file; }),
+        lines: (Array.isArray(r.lines) ? r.lines : []).map(str).filter(Boolean),
         aka: uniq((Array.isArray(r.aka) ? r.aka : (r.aka ? [r.aka] : [])).concat(Array.isArray(r.altNames) ? r.altNames : []).map(str).filter(Boolean))
       };
       // Privacy: a living person's birth date is dropped here and never reaches the DOM.
@@ -1047,6 +1048,8 @@
       q = [id]; while (q.length) { people.get(q.pop()).children.forEach(function (x) { if (!set.has(x)) { set.add(x); q.push(x); } }); }
     }
     Array.from(set).forEach(function (x) { people.get(x).spouses.forEach(function (s) { set.add(s); }); });
+    var sc = SCOPES[curScope];
+    if (sc && sc.set) set.forEach(function (x) { if (!sc.set.has(x)) set.delete(x); });
     return set;
   }
   function setFocus(mode, id) {
@@ -1128,6 +1131,7 @@
   }
   function goToPerson(id, focusPanel) {
     if (!model.people.has(id)) return;
+    if (!state.wide && !inSide(id, state.side)) moveToSide(state.side === "k" ? "f" : "k");
     var changed = ensureInScope(id);
     if (revealPerson(id) || !current.pos.has(id) || changed) { current = computeLayout(); render(); updateCount(); }
     select(id, focusPanel);
@@ -1545,6 +1549,7 @@
     resultsEl.textContent = ""; hits = []; hitIdx = -1;
     if (!model || !q.length) { hideResults(); return; }
     model.order.forEach(function (id) {
+      if (!state.wide && !inSide(id, state.side)) return;
       var p = model.people.get(id), hay = fold([p.name].concat(p.aka).join(" "));
       if (q.every(function (t) { return hay.indexOf(t) >= 0; })) {
         var nm = fold(p.name);
@@ -1673,17 +1678,30 @@
     if (!names.length) names = members.map(function (m) { return model.people.get(m).name; });
     return names.join(" & ");
   }
-  function computeLines() {
-    var people = model.people;
-    LINES = []; lineByKey = new Map(); personLines = new Map();
-    G.roots.forEach(function (r) {
-      var members = G.units[r].members;
+  // Lines are computed per scope (a side, or everyone): the structure sc.G and the people in sc.set.
+  function computeLines(sc) {
+    var people = model.people, Gs = sc.G, inS = function (id) { return !sc.set || sc.set.has(id); };
+    var lines = [], byKey = new Map(), pl = new Map();
+    Gs.roots.forEach(function (r) {
+      var members = Gs.units[r].members;
       var set = new Set(members), q = members.slice();
       while (q.length) {
         var x = q.pop();
-        people.get(x).children.forEach(function (c) { if (!set.has(c)) { set.add(c); q.push(c); } });
+        people.get(x).children.forEach(function (c) { if (inS(c) && !set.has(c)) { set.add(c); q.push(c); } });
       }
-      Array.from(set).forEach(function (x) { people.get(x).spouses.forEach(function (s) { set.add(s); }); });
+      if (sc.key === "f") {
+        // Farrington side: spouses join the line, and so do the children they had with anyone (the chart
+        // draws them under that couple), together with those children's own descendants and spouses
+        var grew = true;
+        while (grew) {
+          grew = false;
+          Array.from(set).forEach(function (x) {
+            var px = people.get(x);
+            px.spouses.forEach(function (s) { if (inS(s) && !set.has(s)) { set.add(s); grew = true; } });
+            px.children.forEach(function (c) { if (inS(c) && !set.has(c)) { set.add(c); grew = true; } });
+          });
+        }
+      } else Array.from(set).forEach(function (x) { people.get(x).spouses.forEach(function (s) { if (inS(s)) set.add(s); }); });
       var key = members.slice().sort()[0];
       var minB = null, maxD = null, living = false;
       set.forEach(function (id) {
@@ -1697,13 +1715,50 @@
       else if (living) span = "to present";
       else if (maxD != null) span = "? \u2013 " + maxD;
       var line = { key: key, root: r, name: lineNameFor(members), people: set, count: set.size, span: span };
-      LINES.push(line); lineByKey.set(key, line);
+      lines.push(line); byKey.set(key, line);
       set.forEach(function (id) {
-        if (!personLines.has(id)) personLines.set(id, []);
-        personLines.get(id).push(key);
+        if (!pl.has(id)) pl.set(id, []);
+        pl.get(id).push(key);
       });
     });
-    LINES.sort(function (a, b) { return b.count - a.count || (a.name < b.name ? -1 : 1); });
+    lines.sort(function (a, b) { return b.count - a.count || (a.name < b.name ? -1 : 1); });
+    sc.LINES = lines; sc.lineByKey = byKey; sc.personLines = pl;
+  }
+
+  /* ---------- family sides (Kossin side / Farrington side) ---------- */
+  // A person is on the Farrington side when their "lines" tag includes Farrington, and on the Kossin
+  // side when they are not tagged Farrington (untagged people count as Kossin) or are also tagged Kossin
+  // (the bridge people appear on both sides).
+  var sideSets = { k: null, f: null }, hasSides = false;
+  var SCOPES = {};      // "k" | "f" | "x" (everyone) -> { set, G, LINES, lineByKey, personLines, lineStructs, lineSaved }
+  var curScope = "k";
+  function buildSides() {
+    var f = new Set(), k = new Set();
+    model.order.forEach(function (id) {
+      var L = model.people.get(id).lines, isF = L.indexOf("Farrington") >= 0, isK = L.indexOf("Kossin") >= 0;
+      if (isF) f.add(id);
+      if (!isF || isK) k.add(id);
+    });
+    hasSides = f.size > 0;
+    sideSets = hasSides ? { k: k, f: f } : { k: null, f: null };
+    SCOPES = {};
+  }
+  function inSide(id, side) { var set = sideSets[side]; return !set || set.has(id); }
+  function scopeFor(key) {
+    if (!SCOPES[key]) {
+      var set = key === "x" ? null : sideSets[key];
+      var sc = { key: key, set: set, G: buildStructure(set), lineStructs: new Map(), lineSaved: new Map() };
+      computeLines(sc);
+      SCOPES[key] = sc;
+    }
+    return SCOPES[key];
+  }
+  function activateScope(key) {
+    var sc = scopeFor(key);
+    curScope = key;
+    G = sc.G; LINES = sc.LINES; lineByKey = sc.lineByKey; personLines = sc.personLines;
+    lineStructs = sc.lineStructs; lineSaved = sc.lineSaved;
+    return sc;
   }
   function lineNamesOf(id) {
     return (personLines.get(id) || []).map(function (k) { return lineByKey.get(k).name; });
@@ -2095,13 +2150,94 @@ function pluralRole(r) {
   layoutBtns.v.addEventListener("click", function () { setLayout("v"); });
   layoutBtns.h.addEventListener("click", function () { setLayout("h"); });
 
+
+  /* ---------- side switch (Kossin side / Farrington side) ---------- */
+  var SIDE_KEY = "ft-side";
+  var sideEl = document.getElementById("ft-side");
+  var sideBtns = { k: document.getElementById("ft-side-k"), f: document.getElementById("ft-side-f") };
+  function storedSide() { try { return localStorage.getItem(SIDE_KEY) === "f" ? "f" : "k"; } catch (e) { return "k"; } }
+  function initialSide() {
+    var m = /(?:^|&)side=([^&]*)/.exec((location.hash || "").replace(/^#/, ""));
+    if (m) return m[1] === "f" ? "f" : "k";
+    return storedSide();
+  }
+  function syncSideButtons() {
+    sideEl.hidden = !hasSides;
+    ["k", "f"].forEach(function (k) {
+      sideBtns[k].setAttribute("aria-pressed", state.side === k ? "true" : "false");
+      sideBtns[k].classList.toggle("active", state.side === k);
+    });
+  }
+  function resetForScope() {
+    state.mode = "all"; state.focusId = null; savedAll = null; expanded = new Set();
+    document.getElementById("ft-focusbar").hidden = true;
+    if (state.rel) { relateEl.hidden = true; state.rel = null; clearRelHighlight(); }
+    if (panel.classList.contains("open") || state.selected) hidePanelOnly();
+  }
+  function refreshSideViews() {
+    buildLinePicker();
+    rebuildListData();
+    refreshMenu();
+  }
+  // Switch sides from the switch (or a shared link): each side opens on its own family-line picker.
+  function setSide(side, opts) {
+    opts = opts || {};
+    side = side === "f" && hasSides ? "f" : "k";
+    var changed = side !== state.side || state.wide;
+    state.side = side; state.wide = false;
+    syncSideButtons();
+    if (!opts.fromUrl) { try { localStorage.setItem(SIDE_KEY, side); } catch (e) {} }
+    if (!changed || !model || !G) return;
+    activateScope(side);
+    resetForScope();
+    refreshSideViews();
+    if (opts.fromUrl) { state.line = "\u0000"; S = G; }
+    else {
+      if (state.view === "list") setLine("all", { keepView: false });
+      else showPickerLanding();
+      syncUrl(false);
+    }
+  }
+  // Moving to the other side because a person (or a whole path) is only there.
+  function moveToSide(side) {
+    state.side = side; state.wide = false;
+    syncSideButtons();
+    activateScope(side);
+    resetForScope();
+    setLine("all", { keepView: true });
+    refreshSideViews();
+  }
+  // A relationship path can cross both sides: show everyone until a side or a family line is chosen.
+  function enterWide() {
+    state.wide = true;
+    activateScope("x");
+    resetForScope();
+    setLine("all", { keepView: true });
+  }
+  function exitWide() {
+    state.wide = false;
+    activateScope(state.side);
+    resetForScope();
+  }
+  function ensureScopeFor(ids) {
+    if (!hasSides || state.wide) return;
+    var rel = state.rel;
+    if (ids.every(function (id) { return inSide(id, state.side); })) return;
+    var other = state.side === "k" ? "f" : "k";
+    var keep = state.rel;
+    if (ids.every(function (id) { return inSide(id, other); })) moveToSide(other); else enterWide();
+    state.rel = keep; if (relateEl.hidden) relateEl.hidden = false;
+  }
+  sideBtns.k.addEventListener("click", function () { setSide("k"); });
+  sideBtns.f.addEventListener("click", function () { setSide("f"); });
+
   /* ---------- shareable links (hash state) ---------- */
-  // #line=<key|all>&p=<person>&focus=<ancestors|descendants|both>&f=<focus person>&rel=<a>~<b>&view=list&layout=h
+  // #line=<key|all>&p=<person>&focus=<ancestors|descendants|both>&f=<focus person>&rel=<a>~<b>&view=list&layout=h&side=f
   // A bare "#<person id>" (old links) opens the whole tree with that person selected.
   var applyingUrl = false, lastWrittenHash = null;
   function parseUrl() {
     var raw = (location.hash || "").replace(/^#/, "");
-    var out = { line: null, p: null, focus: null, f: null, rel: null, view: "chart", layout: null, legacy: false };
+    var out = { line: null, p: null, focus: null, f: null, rel: null, view: "chart", layout: null, side: null, legacy: false };
     if (!raw) return out;
     if (raw.indexOf("=") < 0) {
       var id = raw; try { id = decodeURIComponent(raw); } catch (e) {}
@@ -2109,8 +2245,9 @@ function pluralRole(r) {
       return out;
     }
     var q = new URLSearchParams(raw);
+    if (q.has("side")) out.side = q.get("side") === "f" && hasSides ? "f" : "k";
     var line = q.get("line");
-    if (line === "all" || (line && lineByKey.has(line))) out.line = line;
+    if (line === "all" || (line && scopeFor(out.side || state.side).lineByKey.has(line))) out.line = line;
     var p = q.get("p"); if (p && model.people.has(p)) out.p = p;
     var fo = q.get("focus"); if (fo === "ancestors" || fo === "descendants" || fo === "both") out.focus = fo;
     var f = q.get("f"); if (f && model.people.has(f)) out.f = f;
@@ -2135,6 +2272,7 @@ function pluralRole(r) {
     if (state.rel) parts.push("rel=" + encodeURIComponent(state.rel[0]) + "~" + encodeURIComponent(state.rel[1]));
     if (state.view === "list") parts.push("view=list");
     if (state.layout === "h") parts.push("layout=h");
+    if (state.side === "f") parts.push("side=f");
     return parts.length ? "#" + parts.join("&") : "";
   }
   function syncUrl(push) {
@@ -2155,6 +2293,7 @@ function pluralRole(r) {
     try {
       // layout (an absent value keeps the current layout; the first load falls back to the saved choice)
       if (u.layout && u.layout !== state.layout) setLayout(u.layout, { fromUrl: true });
+      if (u.side && u.side !== state.side) setSide(u.side, { fromUrl: true });
       // family line / picker
       if (u.line !== state.line) {
         if (u.line === null) showPickerLanding();
@@ -2187,7 +2326,7 @@ function pluralRole(r) {
     }
     lastWrittenHash = location.hash;
     updateCrumbs();
-    if (initial && state.layout === "h") syncUrl(false);
+    if ((initial && state.layout === "h") || (state.side === "f") !== /(?:^|&)side=f(?:&|$)/.test((location.hash || "").replace(/^#/, ""))) syncUrl(false);
   }
   function hidePanelOnly() {
     panel.classList.remove("open"); panel.setAttribute("aria-hidden", "true");
@@ -2197,15 +2336,15 @@ function pluralRole(r) {
   /* ---------- family line picker ---------- */
   var pickerEl = document.getElementById("ft-picker"), pickerClose = document.getElementById("ft-picker-close");
   function fmt(n) { return n.toLocaleString("en-US"); }
-  function lineCard(line, isWhole) {
+  function lineCard(line, isWhole, sc) {
     var b = h("button", { type: "button", "class": "line-card" + (isWhole ? " whole" : "") });
     b.appendChild(h("span", { "class": "line-name", text: isWhole ? "Whole tree" : line.name }));
-    b.setAttribute("data-search", isWhole ? "Whole tree" : line.name + " " + G.units[line.root].members.map(function (m) { return model.people.get(m).name; }).join(" "));
+    b.setAttribute("data-search", isWhole ? "Whole tree" : line.name + " " + sc.G.units[line.root].members.map(function (m) { return model.people.get(m).name; }).join(" "));
     var meta = h("span", { "class": "line-meta" });
-    meta.appendChild(h("span", { text: fmt(isWhole ? model.order.length : line.count) + " people" }));
+    meta.appendChild(h("span", { text: fmt(isWhole ? sc.G.ids.length : line.count) + " people" }));
     if (!isWhole && line.span) meta.appendChild(h("span", { text: line.span }));
     if (isWhole) {
-      var spans = LINES.map(function (l) { return l.span; }).filter(Boolean);
+      var spans = sc.LINES.map(function (l) { return l.span; }).filter(Boolean);
       var yrs = spans.map(function (s) { return parseInt(s, 10); }).filter(function (y) { return isFinite(y); });
       if (yrs.length) meta.appendChild(h("span", { text: Math.min.apply(null, yrs) + " \u2013 present" }));
     }
@@ -2216,8 +2355,9 @@ function pluralRole(r) {
   function buildLinePicker() {
     var grid = document.getElementById("ft-line-grid");
     grid.textContent = "";
-    grid.appendChild(lineCard(null, true));
-    LINES.forEach(function (l) { grid.appendChild(lineCard(l, false)); });
+    var sc = scopeFor(state.side);
+    grid.appendChild(lineCard(null, true, sc));
+    sc.LINES.forEach(function (l) { grid.appendChild(lineCard(l, false, sc)); });
     filterLinePicker();
   }
   // Picker search: matches the displayed line name and the names of the root couple (so a renamed
@@ -2234,6 +2374,7 @@ function pluralRole(r) {
     });
   }
   function chooseLine(key) {
+    if (state.wide) exitWide();
     setLine(key, { keepView: false });
     syncUrl(true);
   }
@@ -2466,6 +2607,7 @@ function pluralRole(r) {
     var res = relate(r[0], r[1]);
     var ids = res.path.slice();
     if (state.view === "list") setListView(false, true);
+    ensureScopeFor(ids);
     var outside = ids.some(function (id) { return !S.unitOf.has(id); });
     if (outside || state.line === null) {
       if (state.line === null || ids.some(function (id) { var set = lineScopeSet(state.line); return set && !set.has(id); })) setLine("all", { keepView: true });
@@ -2715,7 +2857,8 @@ function pluralRole(r) {
     { key: "age", label: "Age" }, { key: "birthplace", label: "Birthplace" }, { key: "lines", label: "Family line" }
   ];
   function buildListData() {
-    listData = model.order.slice().sort(function (a, b) {
+    var sc = scopeFor(state.side);
+    listData = model.order.filter(function (id) { return inSide(id, state.side); }).sort(function (a, b) {
       // unnamed ("?") people go last in the default name order
       var ua = isPlaceholderName(model.people.get(a).name) ? 1 : 0, ub = isPlaceholderName(model.people.get(b).name) ? 1 : 0;
       if (ua !== ub) return ua - ub;
@@ -2726,20 +2869,25 @@ function pluralRole(r) {
       var age = p.living ? "" : ageAtDeath(p).replace(/^Age /, "");
       var born = p.living ? "" : p.birth.date;
       var died = p.living ? "" : p.death.date;
-      var lines = lineNamesOf(id);
+      var lines = (sc.personLines.get(id) || []).map(function (k) { return sc.lineByKey.get(k).name; });
       return {
         id: id, name: p.name, born: born, died: died, age: age, birthplace: p.birth.place, lines: lines.join(", "),
         bornY: yearOf(born), diedY: yearOf(died), ageN: (function () { var m = /\d+/.exec(age); return m ? +m[0] : null; })(),
-        hay: fold([p.name].concat(p.aka).join(" ")), lineKeys: personLines.get(id) || [], living: p.living
+        hay: fold([p.name].concat(p.aka).join(" ")), lineKeys: sc.personLines.get(id) || [], living: p.living
       };
     });
   }
-  function buildListControls() {
+  function rebuildListData() {
     buildListData();
     var sel = document.getElementById("ft-list-line");
-    sel.textContent = "";
+    sel.textContent = ""; delete sel.dataset.touched;
     sel.appendChild(h("option", { value: "", text: "All family lines" }));
-    LINES.forEach(function (l) { sel.appendChild(h("option", { value: l.key, text: l.name + " (" + fmt(l.count) + ")" })); });
+    scopeFor(state.side).LINES.forEach(function (l) { sel.appendChild(h("option", { value: l.key, text: l.name + " (" + fmt(l.count) + ")" })); });
+    if (state.view === "list") applyListFilter();
+  }
+  function buildListControls() {
+    var sel = document.getElementById("ft-list-line");
+    rebuildListData();
     listHead.textContent = "";
     LIST_COLS.forEach(function (c) {
       var b = h("button", { type: "button", "class": "lcol lcol-" + c.key, "data-col": c.key }, [h("span", { text: c.label })]);
@@ -2913,14 +3061,16 @@ function pluralRole(r) {
       state.mode = "all";
       state.layout = initialLayout();
       syncLayoutButtons();
-      G = buildStructure(null);
+      buildSides();
+      state.side = hasSides ? initialSide() : "k";
+      syncSideButtons();
+      activateScope(state.side);
       S = G;
       expanded = new Set();
       current = computeLayout();
       render();
       updateCount();
       defaultView();
-      computeLines();
       buildLinePicker();
       buildListControls();
       applyUrlState(parseUrl(), true);
