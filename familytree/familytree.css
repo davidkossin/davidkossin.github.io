@@ -374,3 +374,5 @@ body.familytree-page {
 
 /* ft5: search suggestion lists float above everything (fixed layer) so dialogs can't clip them */
 .results.floating { position: fixed; z-index: 90; right: auto; overflow-y: auto; overscroll-behavior: contain; }
+.spouse-item { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; max-width: 100%; }
+.spouse-note { font-size: 0.82rem; color: var(--muted); padding-left: 0.55rem; overflow-wrap: anywhere; }

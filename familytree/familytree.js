@@ -133,8 +133,8 @@
     var pa = people_ref.get(a), pb = people_ref.get(b);
     [ [pa, b], [pb, a] ].forEach(function (pair) {
       var owner = pair[0], other = pair[1];
-      var e = owner.spouseInfo[other] || (owner.spouseInfo[other] = { status: "", marriage: "", divorce: "", source: "" });
-      ["status", "marriage", "divorce", "source"].forEach(function (k) {
+      var e = owner.spouseInfo[other] || (owner.spouseInfo[other] = { status: "", marriage: "", divorce: "", note: "", source: "" });
+      ["status", "marriage", "divorce", "note", "source"].forEach(function (k) {
         var v = str(info[k]);
         if (k === "status") v = v.toLowerCase();
         if (v && !e[k]) e[k] = v;
@@ -1099,7 +1099,7 @@
     var birthParents = p.parents.filter(function (x) { return p.adoptive.indexOf(x) < 0; });
     var curSp = p.spouses.filter(function (x) { return !isFormerPair(p.id, x); });
     var exSp = p.spouses.filter(function (x) { return isFormerPair(p.id, x); });
-    var kids = relButtons("Parents", birthParents).concat(relButtons("Adoptive parents", p.adoptive), relButtons("Spouses", curSp), formerSpouseButtons(p, exSp), relButtons("Children", p.children));
+    var kids = relButtons("Parents", birthParents).concat(relButtons("Adoptive parents", p.adoptive), spouseButtons("Spouses", p, curSp, false), spouseButtons("Former spouses", p, exSp, true), relButtons("Children", p.children));
     if (kids.length) { panelBody.appendChild(h("h3", { text: "Family" })); kids.forEach(function (k) { panelBody.appendChild(k); }); }
 
     if (p.bio.length) {
@@ -1334,8 +1334,8 @@
     var ex = p.spouses.filter(function (x) { return isFormerPair(p.id, x); });
     if (!ex.length) return "";
     return "\nFormer spouses: " + ex.map(function (x) {
-      var n = marriageNote(p.id, x);
-      return model.people.get(x).name + (n ? " (" + n + ")" : "");
+      var n = marriageNote(p.id, x), note = spouseNoteText(p.id, x);
+      return model.people.get(x).name + (n ? " (" + n + ")" : "") + (note ? " \u2014 " + note : "");
     }).join("; ");
   }
   // A small "broken" mark (two short diagonal slashes) at the middle of a former-spouse link, so the
@@ -1370,6 +1370,28 @@
     if (e.marriage) parts.push("m. " + e.marriage);
     if (e.divorce) parts.push((e.status === "separated" ? "sep. " : "div. ") + e.divorce);
     return parts.join(", ");
+  }
+  function spouseNoteText(a, b) { var e = spouseEntry(a, b); return e ? e.note : ""; }
+  // Spouse list for the panel: names, with "m. X, div. Y" and an optional note under each spouse.
+  function spouseButtons(label, p, ids, former) {
+    var out = [];
+    if (!ids.length) return out;
+    out.push(h("div", { "class": "rel-label", text: label }));
+    out.push(h("div", { "class": "rel" + (former ? " former" : "") }, ids.map(function (id) {
+      var wrap = h("div", { "class": "spouse-item" });
+      var b = h("button", { type: "button" });
+      b.appendChild(document.createTextNode(model.people.get(id).name));
+      var note = marriageNote(p.id, id);
+      var st = spouseStatus(p.id, id);
+      var extra = [former && st === "separated" ? "separated" : "", note].filter(Boolean).join(", ");
+      if (extra) b.appendChild(h("span", { "class": "rel-note", text: " (" + extra + ")" }));
+      b.addEventListener("click", function () { goToPerson(id, false); });
+      wrap.appendChild(b);
+      var n = spouseNoteText(p.id, id);
+      if (n) wrap.appendChild(h("div", { "class": "spouse-note", text: n }));
+      return wrap;
+    })));
+    return out;
   }
 
   /* ---------- family lines (root ancestor units of the full tree) ---------- */

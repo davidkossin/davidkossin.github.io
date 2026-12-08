@@ -277,7 +277,7 @@ index_people_by_id = {str(p.get("id")): p for p in index_people}
 # Keys must be ids of people in spouses[] (dangling keys are dropped with a warning). An entry that is
 # missing or different on the other partner is reported as a warning (the page merges both sides).
 SI_STATUSES = ("married", "divorced", "separated", "widowed", "unknown")
-SI_INDEX_KEYS = ("status", "marriage", "divorce")
+SI_INDEX_KEYS = ("status", "marriage", "divorce", "note")
 src_by_id = {str(p.get("id")): p for p in people if isinstance(p, dict) and p.get("id") is not None}
 si_count = 0
 for pid, p in src_by_id.items():
