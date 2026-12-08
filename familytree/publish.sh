@@ -266,6 +266,70 @@ for p in people:
     if r:
         detail_people[str(p.get("id"))] = r
 index_people_by_id = {str(p.get("id")): p for p in index_people}
+# ---------- spouseInfo (optional; ex-spouses) ----------
+# Source shape, per person, keyed by spouse id:
+#   "spouseInfo": {"<spouseId>": {"status": "married"|"divorced"|"separated"|"widowed"|"unknown",
+#                                 "marriage": "24 Dec 1950", "divorce": "1978", "source": "..."}}
+# Published shape: status, marriage and divorce stay in tree.json (the index, next to spouses);
+# source goes to details.json under the same key:
+#   tree.json    person.spouseInfo = {"<spouseId>": {"status": ..., "marriage": ..., "divorce": ...}}
+#   details.json people[<id>].spouseInfo = {"<spouseId>": {"source": ...}}
+# Keys must be ids of people in spouses[] (dangling keys are dropped with a warning). An entry that is
+# missing or different on the other partner is reported as a warning (the page merges both sides).
+SI_STATUSES = ("married", "divorced", "separated", "widowed", "unknown")
+SI_INDEX_KEYS = ("status", "marriage", "divorce")
+src_by_id = {str(p.get("id")): p for p in people if isinstance(p, dict) and p.get("id") is not None}
+si_count = 0
+for pid, p in src_by_id.items():
+    si = p.get("spouseInfo")
+    ip = index_people_by_id.get(pid)
+    if ip is not None and "spouseInfo" in ip:
+        del ip["spouseInfo"]
+    if si is None:
+        continue
+    if not isinstance(si, dict):
+        warnings.append("%s: spouseInfo must be an object keyed by spouse id (ignored)" % pid); continue
+    spouses = set(refs(p.get("spouses")))
+    idx_si, det_si = {}, {}
+    for sid, info in si.items():
+        sid = str(sid)
+        if sid not in ids:
+            warnings.append("%s: spouseInfo key %r is not a person id (dropped)" % (pid, sid)); continue
+        if sid not in spouses:
+            warnings.append("%s: spouseInfo key %r is not listed in spouses (dropped)" % (pid, sid)); continue
+        if not isinstance(info, dict):
+            warnings.append("%s: spouseInfo[%s] must be an object (ignored)" % (pid, sid)); continue
+        e = {}
+        for k in SI_INDEX_KEYS:
+            v = info.get(k)
+            if isinstance(v, (str, int)) and str(v).strip():
+                e[k] = str(v).strip()
+        if "status" in e and e["status"].lower() not in SI_STATUSES:
+            warnings.append("%s: spouseInfo[%s].status %r is not one of %s (kept)" % (pid, sid, e["status"], ", ".join(SI_STATUSES)))
+        elif "status" in e:
+            e["status"] = e["status"].lower()
+        srcv = info.get("source")
+        if isinstance(srcv, str) and srcv.strip():
+            det_si[sid] = {"source": srcv.strip()}
+        if e:
+            idx_si[sid] = e
+        # symmetry
+        other = src_by_id.get(sid, {}).get("spouseInfo")
+        oinfo = other.get(pid) if isinstance(other, dict) else None
+        if not isinstance(oinfo, dict):
+            warnings.append("%s: spouseInfo[%s] is not symmetric (%s has no entry for %s)" % (pid, sid, sid, pid))
+        else:
+            for k in SI_INDEX_KEYS:
+                a = str(info.get(k) or "").strip().lower(); b = str(oinfo.get(k) or "").strip().lower()
+                if a != b:
+                    warnings.append("%s: spouseInfo[%s].%s %r differs from %s's entry %r" % (pid, sid, k, info.get(k), sid, oinfo.get(k)))
+    if idx_si and ip is not None:
+        ip["spouseInfo"] = idx_si; si_count += 1
+    if det_si:
+        detail_people.setdefault(pid, {})["spouseInfo"] = det_si
+if si_count:
+    print("spouseInfo: carried for %d people." % si_count)
+
 index["details"] = "details.json"
 details = {"sources": sources, "people": detail_people}
 

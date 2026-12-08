@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="familytree.css?v=ft4" />
-  <script src="familytree.js?v=ft4" defer></script>
+  <link rel="stylesheet" href="familytree.css?v=ft5" />
+  <script src="familytree.js?v=ft5" defer></script>
   <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ed4660d74de24898991981cdb05e73b9"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body class="familytree-page">
@@ -67,7 +67,9 @@
           <h2 id="ft-picker-title">Choose a family line</h2>
           <button type="button" class="panel-close picker-close" id="ft-picker-close" aria-label="Close family line list" hidden>&times;</button>
         </div>
+        <input id="ft-picker-q" class="picker-q" type="search" placeholder="Find a family line" autocomplete="off" spellcheck="false" aria-label="Find a family line" aria-controls="ft-line-grid" />
         <div class="line-grid" id="ft-line-grid"></div>
+        
       </div>
     </section>
 

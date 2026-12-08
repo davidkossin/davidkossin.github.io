@@ -358,3 +358,19 @@ body.familytree-page {
   .list-tools input, .list-tools select { flex: 1 1 100%; }
   .list-count { margin-left: 0; }
 }
+
+/* ft5: former (divorced / separated) spouse link: broken/dashed, not colour-only */
+.spouse-link.former { stroke-dasharray: 7 5; }
+.spouse-link.former.on-path { stroke-dasharray: 9 5; }
+.rel.former button { border-style: dashed; }
+.rel-note { color: var(--muted); font-size: 0.8rem; }
+.former-break line { stroke: #c4b5fd; stroke-width: 2.2; }
+.picker-q {
+  width: min(360px, 100%); font: inherit; font-size: 0.95rem; color: var(--text); margin-bottom: 1rem;
+  background: rgba(14, 18, 38, 0.9); border: 1px solid rgba(232, 236, 255, 0.2); border-radius: 8px; padding: 0.5rem 0.75rem;
+}
+.picker-q:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.line-card[hidden] { display: none; }
+
+/* ft5: search suggestion lists float above everything (fixed layer) so dialogs can't clip them */
+.results.floating { position: fixed; z-index: 90; right: auto; overflow-y: auto; overscroll-behavior: contain; }
