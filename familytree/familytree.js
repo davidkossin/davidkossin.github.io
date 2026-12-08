@@ -1345,8 +1345,9 @@
   function photoUrl(f) { return /^https?:\/\//i.test(f) ? f : "photos/" + f.split("/").map(encodeURIComponent).join("/"); }
 
   function buildPanel(p) {
-    if (detailsState === "pending") {
-      loadDetails().then(function () { if (state.selected === p.id) buildPanel(p); });
+    if (detailsState === "pending" || detailsState === "loading") {
+      // details still on the way (background load already started): redraw this panel when they arrive
+      loadDetails().then(function () { if (state.selected === p.id && panel.classList.contains("open")) buildPanel(p); });
     }
     panelBody.textContent = "";
     panelBody.appendChild(h("h2", { text: p.name }));
@@ -3038,7 +3039,7 @@ function pluralRole(r) {
           people_ref = model.people;
           Object.keys(si).forEach(function (sid) {
             sid = str(sid);
-            if (people.has(sid) && p.spouses.indexOf(sid) >= 0 && si[sid] && typeof si[sid] === "object") mergeSpouseInfo(id, sid, si[sid]);
+            if (model.people.has(sid) && p.spouses.indexOf(sid) >= 0 && si[sid] && typeof si[sid] === "object") mergeSpouseInfo(id, sid, si[sid]);
           });
         }
       });

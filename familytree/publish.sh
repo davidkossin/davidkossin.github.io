@@ -331,7 +331,6 @@ for pid, p in src_by_id.items():
 if si_count:
     print("spouseInfo: carried for %d people." % si_count)
 
-index["details"] = "details.json"
 details = {"sources": sources, "people": detail_people}
 
 def dump_min(obj, path):
@@ -412,8 +411,13 @@ for pid, birth in living_birth.items():
     if n_person:
         redacted_people.add(pid); redacted_dates += n_person
 index["people"] = [index_people_by_id.get(str(p.get("id")), p) for p in index_people]
-dump_min(index, os.path.join(stage, "tree.json"))
 dump_min(details, os.path.join(stage, "details.json"))
+# Version the details URL with a short content hash so browsers (details.json: max-age=600) fetch the
+# new file right after a publish instead of a cached copy.
+import hashlib
+_dh = hashlib.sha256(open(os.path.join(stage, "details.json"), "rb").read()).hexdigest()[:10]
+index["details"] = "details.json?v=" + _dh
+dump_min(index, os.path.join(stage, "tree.json"))
 import gzip
 for fn in ("tree.json", "details.json"):
     b = open(os.path.join(stage, fn), "rb").read()
