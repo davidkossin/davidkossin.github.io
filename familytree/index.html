@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="familytree.css?v=ft6" />
-  <script src="familytree.js?v=ft6" defer></script>
+  <link rel="stylesheet" href="familytree.css?v=ft7" />
+  <script src="familytree.js?v=ft7" defer></script>
   <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ed4660d74de24898991981cdb05e73b9"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body class="familytree-page">
@@ -42,6 +42,25 @@
     <svg id="ft-svg" class="tree-svg" role="group" aria-label="Family tree" xmlns="http://www.w3.org/2000/svg">
       <g id="ft-viewport"></g>
     </svg>
+
+    <div class="layout-toggle" id="ft-layout" role="group" aria-label="Tree layout" hidden>
+      <button type="button" id="ft-layout-v" class="lt-btn active" aria-label="Vertical layout" aria-pressed="true" title="Vertical layout">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+          <path class="lt-line" d="M12 8.5V12M6.5 15.5V13.5Q6.5 12 8 12H16Q17.5 12 17.5 13.5V15.5" />
+          <rect class="lt-node" x="8.5" y="3" width="7" height="5.5" rx="2.2" />
+          <rect class="lt-node" x="3" y="15.5" width="7" height="5.5" rx="2.2" />
+          <rect class="lt-node" x="14" y="15.5" width="7" height="5.5" rx="2.2" />
+        </svg>
+      </button>
+      <button type="button" id="ft-layout-h" class="lt-btn" aria-label="Horizontal layout" aria-pressed="false" title="Horizontal layout">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+          <path class="lt-line" d="M8.5 12H12M15.5 6.5H13.5Q12 6.5 12 8V16Q12 17.5 13.5 17.5H15.5" />
+          <rect class="lt-node" x="3" y="9.25" width="5.5" height="5.5" rx="2.2" />
+          <rect class="lt-node" x="15.5" y="3.75" width="5.5" height="5.5" rx="2.2" />
+          <rect class="lt-node" x="15.5" y="14.75" width="5.5" height="5.5" rx="2.2" />
+        </svg>
+      </button>
+    </div>
 
     <nav class="crumbs" id="ft-crumbs" aria-label="Ancestral path" hidden></nav>
 

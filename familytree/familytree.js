@@ -18,7 +18,7 @@
 
   var model = null;      // { people: Map, order: [] }
   var current = null;    // current layout
-  var state = { selected: null, mode: "all", focusId: null, line: null, view: "chart", rel: null };
+  var state = { selected: null, mode: "all", focusId: null, line: null, view: "chart", rel: null, layout: "v" };
   // state.line: null = family-line picker (landing), "all" = whole tree, otherwise a family-line key
   var view = { k: 1, x: 0, y: 0 };
   var nodeEls = new Map();
@@ -380,11 +380,20 @@
   }
 
   /* ---------- layout ---------- */
-  var GROUP_GAP = 96;
-  function uw(u) { return u.members.length * NODE_W + (u.members.length - 1) * SPOUSE_GAP; }
+  // Vertical: generations are rows, oldest at the top. Horizontal: generations are columns, oldest on the
+  // left. Both use the same tree walk in (a, d) terms: "a" runs across a generation, "d" runs from older
+  // to younger. Cards keep the same size and orientation (text stays upright) in both modes.
+  var H_CTL_GAP = 4, H_COL_GAP = 160, H_BUS = 112, H_SPOUSE_GAP = 22, H_SIB_GAP = 26, H_CTL_W = 120;
+  function isHoriz() { return state.layout === "h"; }
 
   function computeLayout() {
     var people = model.people;
+    var HZ = isHoriz();
+    var MA = HZ ? NODE_H : NODE_W, MD = HZ ? NODE_W : NODE_H;
+    var SPG = HZ ? H_SPOUSE_GAP : SPOUSE_GAP, SIBG = HZ ? H_SIB_GAP : SIB_GAP;
+    var DSTEP = HZ ? NODE_W + H_COL_GAP : ROW_H;
+    var DEXT = HZ ? H_CTL_W : 44;          // room after a card for its branch controls
+    function uw(u) { return u.members.length * MA + (u.members.length - 1) * SPG; }
     var shown = shownUnits();
     var units = S.units;
     var kidsOf = new Map();
@@ -392,12 +401,22 @@
       var u = units[uid];
       kidsOf.set(uid, expanded.has(uid) ? u.kids.filter(function (c) { return shown.has(c); }) : []);
     });
+    // number of branch buttons a unit shows (horizontal mode stacks them beside the card)
+    function ctlParts(uid) {
+      var u = units[uid]; if (!u.kids.length) return 0;
+      var isExp = expanded.has(uid), hidden = isExp ? S.subPeople[uid] - shownDescendants(uid) : S.subPeople[uid];
+      return (hidden > 0 ? 2 : 0) + (isExp ? 1 : 0);
+    }
+    function ctlStackH(uid) {
+      var n = ctlParts(uid); if (!n) return 0;
+      return n * ctlMetrics().h + (n - 1) * H_CTL_GAP;
+    }
     var sub = new Map(), kidsW = new Map();
     function measure(uid) {
       var ks = kidsOf.get(uid), kw = 0;
       ks.forEach(function (k) { kw += measure(k); });
-      if (ks.length) kw += (ks.length - 1) * SIB_GAP;
-      var s = Math.max(uw(units[uid]), kw);
+      if (ks.length) kw += (ks.length - 1) * SIBG;
+      var s = Math.max(uw(units[uid]), kw, HZ ? ctlStackH(uid) : 0);
       sub.set(uid, s); kidsW.set(uid, kw); return s;
     }
     var roots = S.roots.filter(function (r) { return shown.has(r); });
@@ -414,30 +433,30 @@
       var u = units[uid], w = uw(u), center, ks = kidsOf.get(uid);
       if (ks.length) {
         var cl = left + (sub.get(uid) - kidsW.get(uid)) / 2, cs = [];
-        ks.forEach(function (k) { place(k, cl); cs.push(units[k].center); cl += sub.get(k) + SIB_GAP; });
+        ks.forEach(function (k) { place(k, cl); cs.push(units[k].center); cl += sub.get(k) + SIBG; });
         center = (cs[0] + cs[cs.length - 1]) / 2;
         center = clamp(center, left + w / 2, left + sub.get(uid) - w / 2);
       } else center = left + sub.get(uid) / 2;
       u.center = center;
-      var x0 = center - w / 2;
-      u.members.forEach(function (m, i) { pos.set(m, { x: x0 + i * (NODE_W + SPOUSE_GAP), y: u.gen * ROW_H, unit: u, idx: i }); });
+      var a0 = center - w / 2;
+      u.members.forEach(function (m, i) { pos.set(m, { a: a0 + i * (MA + SPG), d: u.gen * DSTEP, unit: u, idx: i }); });
     }
-    // Roots are laid out left to right. A root that sits on a lower row (an older couple pushed down
-    // beside later generations of another line) is tucked into the first free horizontal span on its
-    // own row instead of being added to the right, so the default view stays narrow.
+    // Roots are laid out along the across axis. A root that sits in a later generation (an older couple
+    // pushed down beside later generations of another line) is tucked into the first free span in its own
+    // generation instead of being added at the end, so the default view stays compact.
     var cursor = 0, placed = [];
     function rowExtent(uid) {
-      var x1 = Infinity, x2 = -Infinity, y1 = Infinity, y2 = -Infinity;
+      var a1 = Infinity, a2 = -Infinity, d1 = Infinity, d2 = -Infinity;
       (function walk(u) {
-        units[u].members.forEach(function (m) { var p = pos.get(m); x1 = Math.min(x1, p.x); x2 = Math.max(x2, p.x + NODE_W); y1 = Math.min(y1, p.y); y2 = Math.max(y2, p.y + NODE_H + 44); });
+        units[u].members.forEach(function (m) { var p = pos.get(m); a1 = Math.min(a1, p.a); a2 = Math.max(a2, p.a + MA); d1 = Math.min(d1, p.d); d2 = Math.max(d2, p.d + MD + DEXT); });
         kidsOf.get(u).forEach(walk);
       })(uid);
-      return { x1: x1, x2: x2, y1: y1, y2: y2 };
+      return { a1: a1, a2: a2, d1: d1, d2: d2 };
     }
-    function shift(uid, dx) {
+    function shift(uid, da) {
       (function walk(u) {
-        units[u].members.forEach(function (m) { pos.get(m).x += dx; });
-        units[u].center += dx;
+        units[u].members.forEach(function (m) { pos.get(m).a += da; });
+        units[u].center += da;
         kidsOf.get(u).forEach(walk);
       })(uid);
     }
@@ -446,17 +465,16 @@
       place(r, cursor);
       var e = rowExtent(r), target = cursor;
       if (ri) {
-        // find leftmost position >= 0 on free space, scanning candidate starts
         var cands = [0];
-        placed.forEach(function (q) { cands.push(q.x2 + SIB_GAP * 2); });
-        cands.sort(function (a, b) { return a - b; });
+        placed.forEach(function (q) { cands.push(q.a2 + SIBG * 2); });
+        cands.sort(function (x, y) { return x - y; });
         for (var i = 0; i < cands.length; i++) {
           var c = cands[i], ok = true;
           for (var j = 0; j < placed.length; j++) {
             var q = placed[j];
-            var vOverlap = !(e.y2 + 10 < q.y1 || e.y1 > q.y2 + 10);
-            var hOverlap = !(c + (e.x2 - e.x1) + SIB_GAP * 2 <= q.x1 || c >= q.x2 + SIB_GAP * 2);
-            if (vOverlap && hOverlap) { ok = false; break; }
+            var dOverlap = !(e.d2 + 10 < q.d1 || e.d1 > q.d2 + 10);
+            var aOverlap = !(c + (e.a2 - e.a1) + SIBG * 2 <= q.a1 || c >= q.a2 + SIBG * 2);
+            if (dOverlap && aOverlap) { ok = false; break; }
           }
           if (ok) { target = c; break; }
         }
@@ -464,7 +482,11 @@
       }
       e = rowExtent(r);
       placed.push(e);
-      cursor = Math.max(cursor, e.x2 + SIB_GAP * 2);
+      cursor = Math.max(cursor, e.a2 + SIBG * 2);
+    });
+    // convert to page coordinates
+    pos.forEach(function (p) {
+      if (HZ) { p.x = p.d; p.y = p.a; } else { p.x = p.a; p.y = p.d; }
     });
 
     var ids = [];
@@ -480,6 +502,15 @@
       if (seen.has(k)) return; seen.add(k);
       edges.push({ d: d, secondary: secondary, x1: ax, y1: ay, x2: cx, y2: cy, busY: busY, child: childId, from: fromIds });
     }
+    // horizontal: (ax, ay) is where the line leaves the parent(s), pr the parent's right edge, (cx, cy) the child's left-middle
+    function addEdgeH(ax, ay, pr, cx, cy, secondary, fromIds, childId) {
+      var busX = pr + H_BUS;
+      if (cx - pr > H_COL_GAP + 1) busX = cx - 28;   // skips a generation: keep the bus just before the child
+      var d = "M" + r1(ax) + " " + r1(ay) + "H" + r1(busX) + "V" + r1(cy) + "H" + r1(cx);
+      var k = d + (secondary ? "s" : "");
+      if (seen.has(k)) return; seen.add(k);
+      edges.push({ d: d, secondary: secondary, x1: ax, y1: ay, x2: cx, y2: cy, busX: busX, child: childId, from: fromIds });
+    }
     ids.forEach(function (id) {
       var ps = S.P.get(id).filter(function (p) { return pos.has(p); }); if (!ps.length) return;
       var c = pos.get(id), cx = c.x + NODE_W / 2, cy = c.y;
@@ -487,31 +518,50 @@
       var rest = ps.slice();
       if (ps.length >= 2 && pos.get(ps[0]).unit === pos.get(ps[1]).unit) {
         var a = pos.get(ps[0]), b = pos.get(ps[1]);
-        var left = a.x < b.x ? a : b, right = a.x < b.x ? b : a, ax, ay;
-        if (Math.abs(a.idx - b.idx) === 1) { ax = (left.x + NODE_W + right.x) / 2; ay = a.y + NODE_H / 2; }
-        else { ax = (left.x + right.x + NODE_W) / 2; ay = a.y + NODE_H; }
-        addEdge(ax, ay, cx, cy, a.unit.id !== layoutParent, [ps[0], ps[1]], id);
+        if (HZ) {
+          var top = a.y < b.y ? a : b, bot = a.y < b.y ? b : a, hx, hy;
+          if (Math.abs(a.idx - b.idx) === 1) { hx = top.x + NODE_W / 2; hy = (top.y + NODE_H + bot.y) / 2; }
+          else { hx = top.x + NODE_W; hy = (top.y + bot.y + NODE_H) / 2; }
+          addEdgeH(hx, hy, top.x + NODE_W, c.x, c.y + NODE_H / 2, a.unit.id !== layoutParent, [ps[0], ps[1]], id);
+        } else {
+          var left = a.x < b.x ? a : b, right = a.x < b.x ? b : a, ax, ay;
+          if (Math.abs(a.idx - b.idx) === 1) { ax = (left.x + NODE_W + right.x) / 2; ay = a.y + NODE_H / 2; }
+          else { ax = (left.x + right.x + NODE_W) / 2; ay = a.y + NODE_H; }
+          addEdge(ax, ay, cx, cy, a.unit.id !== layoutParent, [ps[0], ps[1]], id);
+        }
         rest = ps.slice(2);
       }
       rest.forEach(function (pp) {
         var q = pos.get(pp);
-        addEdge(q.x + NODE_W / 2, q.y + NODE_H, cx, cy, q.unit.id !== layoutParent, [pp], id);
+        if (HZ) addEdgeH(q.x + NODE_W, q.y + NODE_H / 2, q.x + NODE_W, c.x, c.y + NODE_H / 2, q.unit.id !== layoutParent, [pp], id);
+        else addEdge(q.x + NODE_W / 2, q.y + NODE_H, cx, cy, q.unit.id !== layoutParent, [pp], id);
       });
     });
     var links = [];
     shown.forEach(function (uid) {
       var u = units[uid];
       for (var i = 0; i + 1 < u.members.length; i++) {
-        var a = pos.get(u.members[i]), y = a.y + NODE_H / 2;
-        links.push({ d: "M" + r1(a.x + NODE_W) + " " + y + "H" + r1(a.x + NODE_W + SPOUSE_GAP), x1: a.x + NODE_W, y1: y, x2: a.x + NODE_W + SPOUSE_GAP, y2: y, pair: [u.members[i], u.members[i + 1]] });
+        var a = pos.get(u.members[i]), b = pos.get(u.members[i + 1]);
+        if (HZ) {
+          var lx = r1(a.x + NODE_W / 2), ly1 = a.y + NODE_H, ly2 = b.y;
+          links.push({ d: "M" + lx + " " + ly1 + "V" + ly2, x1: lx, y1: ly1, x2: lx, y2: ly2, vert: true, pair: [u.members[i], u.members[i + 1]] });
+        } else {
+          var y = a.y + NODE_H / 2;
+          links.push({ d: "M" + r1(a.x + NODE_W) + " " + y + "H" + r1(a.x + NODE_W + SPOUSE_GAP), x1: a.x + NODE_W, y1: y, x2: a.x + NODE_W + SPOUSE_GAP, y2: y, pair: [u.members[i], u.members[i + 1]] });
+        }
       }
       u.members.forEach(function (m, i) {
         S.SP.get(m).forEach(function (o) {
           var j = u.members.indexOf(o);
           if (j > i + 1) {
-            var a = pos.get(m), b = pos.get(o), y = a.y + NODE_H;
-            var x1 = a.x + NODE_W / 2, x2 = b.x + NODE_W / 2;
-            links.push({ d: "M" + x1 + " " + y + "C" + x1 + " " + (y + 22) + " " + x2 + " " + (y + 22) + " " + x2 + " " + y, x1: Math.min(x1, x2), y1: y, x2: Math.max(x1, x2), y2: y + 22, pair: [m, o] });
+            var a = pos.get(m), b = pos.get(o);
+            if (HZ) {
+              var rx = a.x + NODE_W, y1 = a.y + NODE_H / 2, y2 = b.y + NODE_H / 2;
+              links.push({ d: "M" + rx + " " + y1 + "C" + (rx + 22) + " " + y1 + " " + (rx + 22) + " " + y2 + " " + rx + " " + y2, x1: rx, y1: Math.min(y1, y2), x2: rx + 22, y2: Math.max(y1, y2), curveH: true, pair: [m, o] });
+            } else {
+              var yb = a.y + NODE_H, xa = a.x + NODE_W / 2, xb = b.x + NODE_W / 2;
+              links.push({ d: "M" + xa + " " + yb + "C" + xa + " " + (yb + 22) + " " + xb + " " + (yb + 22) + " " + xb + " " + yb, x1: Math.min(xa, xb), y1: yb, x2: Math.max(xa, xb), y2: yb + 22, pair: [m, o] });
+            }
           }
         });
       });
@@ -525,18 +575,26 @@
       var total = S.subPeople[uid];
       var isExp = expanded.has(uid);
       var hidden = isExp ? total - shownDescendants(uid) : total;
-      var x0 = Infinity, x1 = -Infinity, y = 0;
-      u.members.forEach(function (m) { var p = pos.get(m); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x + NODE_W); y = p.y; });
-      ctls.push({ unit: uid, cx: (x0 + x1) / 2, y: y + NODE_H, expanded: isExp, hidden: hidden, total: total });
+      var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      u.members.forEach(function (m) { var p = pos.get(m); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x + NODE_W); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y + NODE_H); });
+      if (HZ) {
+        var cyy = (y0 + y1) / 2, sh = ctlStackH(uid);
+        ctls.push({ unit: uid, horiz: true, cx: x1, y: cyy, expanded: isExp, hidden: hidden, total: total, bb: { x1: x1, y1: cyy - sh / 2 - 2, x2: x1 + H_CTL_W, y2: cyy + sh / 2 + 2 } });
+      } else {
+        ctls.push({ unit: uid, cx: (x0 + x1) / 2, y: y0 + NODE_H, expanded: isExp, hidden: hidden, total: total });
+      }
     });
 
     var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
     pos.forEach(function (p) {
       minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x + NODE_W);
-      minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y + NODE_H + 44);
+      minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y + NODE_H + (HZ ? 0 : 44));
+    });
+    if (HZ) ctls.forEach(function (c) {
+      maxX = Math.max(maxX, c.bb.x2 - 20); minY = Math.min(minY, c.bb.y1); maxY = Math.max(maxY, c.bb.y2);
     });
     var shownPeople = ids.length;
-    return { ids: ids, pos: pos, edges: edges, links: links, ctls: ctls, shownUnits: shown, bounds: { minX: minX, maxX: maxX, minY: minY, maxY: maxY }, shownPeople: shownPeople };
+    return { ids: ids, pos: pos, edges: edges, links: links, ctls: ctls, shownUnits: shown, bounds: { minX: minX, maxX: maxX, minY: minY, maxY: maxY }, shownPeople: shownPeople, horiz: HZ };
   }
   function r1(v) { return Math.round(v * 10) / 10; }
 
@@ -618,7 +676,8 @@
       if (overlaps(v, e.x1, e.y1, e.x2, e.y2)) want.add("l:" + i);
     });
     current.ctls.forEach(function (c, i) {
-      if (overlaps(v, c.cx - 120, c.y, c.cx + 120, c.y + (isPhone() ? 70 : 44))) want.add("c:" + i);
+      var hit = c.bb ? overlaps(v, c.bb.x1, c.bb.y1, c.bb.x2, c.bb.y2) : overlaps(v, c.cx - 120, c.y, c.cx + 120, c.y + (isPhone() ? 70 : 44));
+      if (hit) want.add("c:" + i);
     });
     rendered.forEach(function (el, key) {
       if (!want.has(key)) {
@@ -686,12 +745,13 @@
   }
 
   function ctlMetrics() { return isPhone() ? { h: 44, top: 10 } : { h: 24, top: 12 }; }
-  function ctlButton(p, x) {
+  function ctlButton(p, x, y) {
     var M = ctlMetrics();
+    if (y == null) y = M.top;
     var g = svgEl("g", { "class": "ctl " + p.cls, "data-unit": p.unit, "data-action": p.action, tabindex: "0", role: "button", "aria-label": p.aria });
     var t = svgEl("title"); t.textContent = p.aria; g.appendChild(t);
-    g.appendChild(svgEl("rect", { "class": "cbg", x: x, y: M.top, width: p.w, height: M.h, rx: M.h / 2, ry: M.h / 2 }));
-    var tx = svgEl("text", { x: x + p.w / 2, y: M.top + M.h / 2 + 5 });
+    g.appendChild(svgEl("rect", { "class": "cbg", x: x, y: y, width: p.w, height: M.h, rx: M.h / 2, ry: M.h / 2 }));
+    var tx = svgEl("text", { x: x + p.w / 2, y: y + M.h / 2 + 5 });
     if (p.sign) {
       var sg = svgEl("tspan", { "class": "sign" }); sg.textContent = p.sign; tx.appendChild(sg);
       if (p.label) { var lb = svgEl("tspan", { dx: 4 }); lb.textContent = p.label; tx.appendChild(lb); }
@@ -709,6 +769,13 @@
       parts.push({ cls: "all", sign: "", label: "all", w: phone ? 44 : 36, action: "expand-all", unit: c.unit, aria: "Expand whole branch" });
     }
     if (c.expanded) parts.push({ cls: "minus", sign: "\u2212", label: "", w: phone ? 44 : 28, action: "collapse", unit: c.unit, aria: "Collapse branch" });
+    if (c.horiz) {
+      // horizontal layout: the buttons stack in a column just right of the card
+      var M = ctlMetrics(), stack = parts.length * M.h + (parts.length - 1) * H_CTL_GAP, yy = -stack / 2;
+      g.appendChild(svgEl("line", { "class": "stem", x1: 0, y1: 0, x2: M.top, y2: 0 }));
+      parts.forEach(function (p) { g.appendChild(ctlButton(p, M.top, yy)); yy += M.h + H_CTL_GAP; });
+      return g;
+    }
     var gap = 6, total = parts.reduce(function (s, p) { return s + p.w; }, 0) + gap * (parts.length - 1);
     var x = -total / 2;
     g.appendChild(svgEl("line", { "class": "stem", x1: 0, y1: 0, x2: 0, y2: ctlMetrics().top }));
@@ -766,10 +833,11 @@
   function fitTarget() {
     if (!current || !current.pos.size) return { k: 1, x: 0, y: 0 };
     var W = stage.clientWidth, H = stage.clientHeight, ins = insets(), pad = 40, bd = current.bounds;
-    var aw = Math.max(80, W - ins.r - pad * 2), ah = Math.max(80, H - ins.b - pad * 2);
+    var padT = isPhone() ? 64 : 60;   // clear of the layout toggle in the top-left corner
+    var aw = Math.max(80, W - ins.r - pad * 2), ah = Math.max(80, H - ins.b - padT - pad);
     var bw = bd.maxX - bd.minX, bh = bd.maxY - bd.minY;
     var k = clamp(Math.min(aw / bw, ah / bh, 1), MIN_K, MAX_K);
-    return { k: k, x: pad + (aw - bw * k) / 2 - bd.minX * k, y: pad + (ah - bh * k) / 2 - bd.minY * k };
+    return { k: k, x: pad + (aw - bw * k) / 2 - bd.minX * k, y: padT + (ah - bh * k) / 2 - bd.minY * k };
   }
   function fit(dur) { touched = true; animateTo(fitTarget(), dur == null ? 700 : dur); }
   // Default view: the whole (collapsed) top level when it fits at a readable size; otherwise the
@@ -781,6 +849,15 @@
     var bd = current.bounds, ins = insets();
     var W = stage.clientWidth - ins.r;
     var k = isMobile() ? 0.62 : 0.85;
+    if (current.horiz) {
+      // oldest column at the left edge, centred vertically on that column
+      var y1 = Infinity, y2 = -Infinity;
+      current.pos.forEach(function (p) { if (p.x <= bd.minX + 1) { y1 = Math.min(y1, p.y); y2 = Math.max(y2, p.y + NODE_H); } });
+      if (!isFinite(y1)) { y1 = bd.minY; y2 = bd.maxY; }
+      var Hh = stage.clientHeight - ins.b;
+      animateTo({ k: k, x: 40 - bd.minX * k, y: Math.max(64 - y1 * k, Hh / 2 - ((y1 + y2) / 2) * k) }, 0);
+      return;
+    }
     animateTo({ k: k, x: W / 2 - ((bd.minX + bd.maxX) / 2) * k, y: 36 - bd.minY * k }, 0);
   }
   function zoomAt(factor, cx, cy, dur) {
@@ -940,7 +1017,8 @@
       var nowPhone = isPhone();
       if (nowPhone !== wasPhone) {
         wasPhone = nowPhone;
-        if (current) { render(); updateCount(); }
+        if (current && current.horiz) current = computeLayout();
+        if (current) { render(); updateCount(); if (state.rel) setRelHighlight(relate(state.rel[0], state.rel[1]).path); }
         if (state.view === "list") applyListFilter();
         refreshMenu();
       }
@@ -1519,8 +1597,15 @@
   // break is visible even on the short 28px gap between adjacent spouses and at small zoom.
   function formerBreakMark(lk) {
     var mx = (lk.x1 + lk.x2) / 2, my = (lk.y1 + lk.y2) / 2;
-    if (/C/.test(lk.d)) my = lk.y2;   // curved link under the row: lowest point of the curve
     var g = svgEl("g", { "class": "former-break" });
+    if (lk.vert || lk.curveH) {
+      if (lk.curveH) mx = lk.x1 + 16.5;   // farthest point of the curve beside the cards
+      [-4, 4].forEach(function (dy) {
+        g.appendChild(svgEl("line", { x1: mx - 7, y1: my + dy + 3, x2: mx + 7, y2: my + dy - 3 }));
+      });
+      return g;
+    }
+    if (/C/.test(lk.d)) my = lk.y2;   // curved link under the row: lowest point of the curve
     [-4, 4].forEach(function (dx) {
       g.appendChild(svgEl("line", { x1: mx + dx - 3, y1: my + 7, x2: mx + dx + 3, y2: my - 7 }));
     });
@@ -1945,13 +2030,78 @@ function pluralRole(r) {
   return r + "s";
 }
 
+
+  /* ---------- layout toggle (vertical / horizontal) ---------- */
+  var LAYOUT_KEY = "ft-layout";
+  var layoutEl = document.getElementById("ft-layout");
+  var layoutBtns = { v: document.getElementById("ft-layout-v"), h: document.getElementById("ft-layout-h") };
+  function storedLayout() { try { return localStorage.getItem(LAYOUT_KEY) === "h" ? "h" : "v"; } catch (e) { return "v"; } }
+  function initialLayout() {
+    var m = /(?:^|&)layout=([^&]*)/.exec((location.hash || "").replace(/^#/, ""));
+    if (m) return m[1] === "h" ? "h" : "v";
+    return storedLayout();
+  }
+  function syncLayoutButtons() {
+    ["v", "h"].forEach(function (k) {
+      layoutBtns[k].setAttribute("aria-pressed", state.layout === k ? "true" : "false");
+      layoutBtns[k].classList.toggle("active", state.layout === k);
+    });
+  }
+  function updateLayoutToggle() {
+    layoutEl.hidden = state.view === "list" || state.line === null;
+  }
+  // the person nearest the middle of the screen (or the selected one), so the same part of the tree stays in view
+  function layoutAnchorPerson() {
+    if (!current) return null;
+    if (state.selected && current.pos.has(state.selected)) return state.selected;
+    var cx = (stage.clientWidth / 2 - view.x) / view.k, cy = (stage.clientHeight / 2 - view.y) / view.k, best = null, bd = Infinity;
+    current.pos.forEach(function (p, id) {
+      var d = Math.hypot(p.x + NODE_W / 2 - cx, p.y + NODE_H / 2 - cy);
+      if (d < bd) { bd = d; best = id; }
+    });
+    return best;
+  }
+  function setLayout(l, opts) {
+    opts = opts || {};
+    l = l === "h" ? "h" : "v";
+    var changed = l !== state.layout;
+    state.layout = l;
+    syncLayoutButtons();
+    if (!opts.fromUrl) { try { localStorage.setItem(LAYOUT_KEY, l); } catch (e) {} }
+    if (!changed) return;
+    if (current && S) {
+      var keep = layoutAnchorPerson(), k0 = view.k;
+      if (state.rel && state.view !== "list" && !opts.fromUrl) {
+        showRelPath();
+      } else {
+        current = computeLayout();
+        render();
+        updateCount();
+        if (state.rel) setRelHighlight(relate(state.rel[0], state.rel[1]).path);
+        if (!touched || !keep) defaultView();
+        else {
+          var p = current.pos.get(keep);
+          if (p) {
+            var W = stage.clientWidth - insets().r, H = stage.clientHeight - insets().b;
+            animateTo({ k: k0, x: W / 2 - (p.x + NODE_W / 2) * k0, y: H / 2 - (p.y + NODE_H / 2) * k0 }, 0);
+          }
+        }
+        updateClasses();
+      }
+      drawMinimap();
+    }
+    if (!opts.fromUrl) syncUrl(false);
+  }
+  layoutBtns.v.addEventListener("click", function () { setLayout("v"); });
+  layoutBtns.h.addEventListener("click", function () { setLayout("h"); });
+
   /* ---------- shareable links (hash state) ---------- */
-  // #line=<key|all>&p=<person>&focus=<ancestors|descendants|both>&f=<focus person>&rel=<a>~<b>&view=list
+  // #line=<key|all>&p=<person>&focus=<ancestors|descendants|both>&f=<focus person>&rel=<a>~<b>&view=list&layout=h
   // A bare "#<person id>" (old links) opens the whole tree with that person selected.
   var applyingUrl = false, lastWrittenHash = null;
   function parseUrl() {
     var raw = (location.hash || "").replace(/^#/, "");
-    var out = { line: null, p: null, focus: null, f: null, rel: null, view: "chart", legacy: false };
+    var out = { line: null, p: null, focus: null, f: null, rel: null, view: "chart", layout: null, legacy: false };
     if (!raw) return out;
     if (raw.indexOf("=") < 0) {
       var id = raw; try { id = decodeURIComponent(raw); } catch (e) {}
@@ -1970,6 +2120,7 @@ function pluralRole(r) {
       if (parts.length === 2 && model.people.has(parts[0]) && model.people.has(parts[1])) out.rel = parts;
     }
     if (q.get("view") === "list") out.view = "list";
+    if (q.has("layout")) out.layout = q.get("layout") === "h" ? "h" : "v";
     if (out.line === null && (out.p || out.focus || out.rel)) out.line = "all";
     return out;
   }
@@ -1983,6 +2134,7 @@ function pluralRole(r) {
     }
     if (state.rel) parts.push("rel=" + encodeURIComponent(state.rel[0]) + "~" + encodeURIComponent(state.rel[1]));
     if (state.view === "list") parts.push("view=list");
+    if (state.layout === "h") parts.push("layout=h");
     return parts.length ? "#" + parts.join("&") : "";
   }
   function syncUrl(push) {
@@ -2001,6 +2153,8 @@ function pluralRole(r) {
     if (lastWrittenHash !== null && location.hash === lastWrittenHash && !initial) return;
     applyingUrl = true;
     try {
+      // layout (an absent value keeps the current layout; the first load falls back to the saved choice)
+      if (u.layout && u.layout !== state.layout) setLayout(u.layout, { fromUrl: true });
       // family line / picker
       if (u.line !== state.line) {
         if (u.line === null) showPickerLanding();
@@ -2033,6 +2187,7 @@ function pluralRole(r) {
     }
     lastWrittenHash = location.hash;
     updateCrumbs();
+    if (initial && state.layout === "h") syncUrl(false);
   }
   function hidePanelOnly() {
     panel.classList.remove("open"); panel.setAttribute("aria-hidden", "true");
@@ -2333,12 +2488,12 @@ function pluralRole(r) {
     var x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
     ids.forEach(function (id) {
       var p = current.pos.get(id); if (!p) return;
-      x1 = Math.min(x1, p.x); y1 = Math.min(y1, p.y); x2 = Math.max(x2, p.x + NODE_W); y2 = Math.max(y2, p.y + NODE_H + 44);
+      x1 = Math.min(x1, p.x); y1 = Math.min(y1, p.y); x2 = Math.max(x2, p.x + NODE_W + (current.horiz ? 40 : 0)); y2 = Math.max(y2, p.y + NODE_H + (current.horiz ? 0 : 44));
     });
     if (!isFinite(x1)) return;
     var ins = insets(), pad = 50;
     var r = relateEl.getBoundingClientRect(), st = stage.getBoundingClientRect();
-    var top = Math.max(0, r.bottom - st.top) + 10;
+    var top = isPhone() ? 64 : Math.max(0, r.bottom - st.top) + 10;   // phone: the dialog is a bottom sheet (already in the insets)
     var W = stage.clientWidth - ins.r, H = stage.clientHeight - ins.b;
     var aw = Math.max(80, W - pad * 2), ah = Math.max(80, H - top - pad);
     var k = clamp(Math.min(aw / (x2 - x1), ah / (y2 - y1), 1), MIN_K, MAX_K);
@@ -2387,7 +2542,16 @@ function pluralRole(r) {
       if (covered) continue;
       // spouses in the same unit but not drawn as a link (e.g. separated by another spouse), or cross-unit links
       var d;
-      if (spouse && Math.abs(pa.y - pb.y) < 1) {
+      if (current.horiz) {
+        if (spouse && Math.abs(pa.x - pb.x) < 1) {
+          var rx = pa.x + NODE_W, ya = pa.y + NODE_H / 2, yb = pb.y + NODE_H / 2;
+          d = "M" + rx + " " + ya + "C" + (rx + 26) + " " + ya + " " + (rx + 26) + " " + yb + " " + rx + " " + yb;
+        } else {
+          var par = pa.x < pb.x ? pa : pb, kid = pa.x < pb.x ? pb : pa;
+          var pr = par.x + NODE_W, busX = kid.x - pr > H_COL_GAP + 1 ? kid.x - 28 : pr + H_BUS;
+          d = "M" + pr + " " + (par.y + NODE_H / 2) + "H" + busX + "V" + (kid.y + NODE_H / 2) + "H" + kid.x;
+        }
+      } else if (spouse && Math.abs(pa.y - pb.y) < 1) {
         var y = pa.y + NODE_H;
         var x1 = pa.x + NODE_W / 2, x2 = pb.x + NODE_W / 2;
         d = "M" + x1 + " " + y + "C" + x1 + " " + (y + 26) + " " + x2 + " " + (y + 26) + " " + x2 + " " + y;
@@ -2432,6 +2596,7 @@ function pluralRole(r) {
     return names.join(" & ");
   }
   function updateCrumbs() {
+    updateLayoutToggle();
     crumbsEl.textContent = "";
     var id = state.selected;
     if (!id || state.line === null || state.view === "list" || !G) { crumbsEl.hidden = true; return; }
@@ -2746,6 +2911,8 @@ function pluralRole(r) {
       setStatus("");
       document.getElementById("ft-legend").hidden = false;
       state.mode = "all";
+      state.layout = initialLayout();
+      syncLayoutButtons();
       G = buildStructure(null);
       S = G;
       expanded = new Set();

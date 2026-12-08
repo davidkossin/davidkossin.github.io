@@ -499,3 +499,38 @@ body.familytree-page {
 @media (max-width: 600px) and (prefers-reduced-motion: reduce) {
   .panel, .panel.open, .relate, .menu-sheet { transition: none; }
 }
+
+/* ---------- ft7: layout toggle (vertical / horizontal) ---------- */
+.layout-toggle {
+  position: absolute; top: 0.6rem; left: 0.75rem; z-index: 8; display: inline-flex;
+  background: rgba(14, 18, 38, 0.94); border: 1px solid rgba(232, 236, 255, 0.24); border-radius: 10px; padding: 2px; gap: 2px;
+}
+.layout-toggle[hidden] { display: none; }
+.lt-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 34px; padding: 0;
+  color: #a9b2d6; background: transparent; border: 1px solid transparent; border-radius: 8px; cursor: pointer;
+  transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}
+.lt-btn:hover { color: var(--text); background: rgba(125, 211, 252, 0.12); }
+.lt-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.lt-btn.active { color: #ffffff; background: rgba(125, 211, 252, 0.22); border-color: rgba(125, 211, 252, 0.85); box-shadow: inset 0 -2px 0 #7dd3fc; }
+.lt-btn .lt-node { fill: currentColor; }
+.lt-btn .lt-line { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.75; }
+.lt-btn.active .lt-node:first-of-type { fill: #7dd3fc; }
+.crumbs { left: calc(0.75rem + 88px + 0.5rem); max-width: calc(100% - 0.75rem - 88px - 0.5rem - 0.75rem); }
+.chip { left: calc(0.75rem + 88px + 0.5rem); }
+.relate { top: calc(0.6rem + 38px + 0.5rem); max-height: calc(100% - 0.6rem - 38px - 1rem); }
+@media (max-width: 720px) {
+  .layout-toggle { top: 0.4rem; left: 0.4rem; }
+  .crumbs { left: calc(0.4rem + 88px + 0.4rem); max-width: calc(100% - 0.4rem - 88px - 0.8rem); }
+  .relate { top: calc(0.4rem + 38px + 0.4rem); left: 0.4rem; }
+  .focus-bar { top: 3.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .lt-btn { transition: none; } }
+@media (max-width: 600px) {
+  .layout-toggle { border-radius: 12px; }
+  .lt-btn { width: 44px; height: 44px; }
+  .crumbs { left: calc(0.4rem + 96px + 0.4rem); max-width: calc(100% - 0.4rem - 96px - 0.8rem); }
+  .focus-bar { top: calc(0.4rem + 48px + 0.4rem); }
+  .relate { top: auto; left: 0; max-height: calc(100% - env(safe-area-inset-top, 0px) - 3.2rem); }
+}
