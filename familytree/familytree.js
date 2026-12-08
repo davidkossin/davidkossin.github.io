@@ -1237,6 +1237,18 @@
     menuEl.style.transform = "";
     if (menuBtn) menuBtn.setAttribute("aria-expanded", "true");
   }
+  function menuSideGroup() {
+    var wrap = h("div", { "class": "menu-side" });
+    wrap.appendChild(h("div", { "class": "menu-label", id: "ft-menu-family-label", text: "Family" }));
+    var seg = h("div", { "class": "side-switch", role: "group", "aria-labelledby": "ft-menu-family-label" });
+    [["k", "Kossin"], ["f", "Farrington"]].forEach(function (x) {
+      var b = h("button", { type: "button", "class": "sd-btn", "data-side": x[0], title: x[1], text: x[1] });
+      seg.appendChild(b);
+    });
+    wrap.appendChild(seg);
+    return wrap;
+  }
+
   function refreshMenu() {
     if (!menuBody) return;
     menuBody.textContent = "";
@@ -1251,6 +1263,7 @@
       });
       return copy;
     }
+    if (hasSides) menuBody.appendChild(menuSideGroup());
     menuBody.appendChild(item("ft-zoom-in", "Zoom in"));
     menuBody.appendChild(item("ft-zoom-out", "Zoom out"));
     menuBody.appendChild(item("ft-fit", "Fit to screen"));
@@ -1258,6 +1271,7 @@
     menuBody.appendChild(item("ft-collapse-all", "Collapse all"));
     menuBody.appendChild(item("ft-relate-btn", "How are we related?"));
     menuBody.appendChild(item("ft-list-btn", state.view === "list" ? "Chart view" : "List view"));
+    syncSideButtons();
     var mapBtn = h("button", { type: "button", "class": "tbtn wide", text: miniEl && miniEl.classList.contains("phone-open") ? "Hide map" : "Map" });
     mapBtn.addEventListener("click", function () {
       closeMenu();
@@ -2153,8 +2167,7 @@ function pluralRole(r) {
 
   /* ---------- side switch (Kossin side / Farrington side) ---------- */
   var SIDE_KEY = "ft-side";
-  var sideEl = document.getElementById("ft-side");
-  var sideBtns = { k: document.getElementById("ft-side-k"), f: document.getElementById("ft-side-f") };
+  var sideDesk = document.getElementById("ft-side-d");
   function storedSide() { try { return localStorage.getItem(SIDE_KEY) === "f" ? "f" : "k"; } catch (e) { return "k"; } }
   function initialSide() {
     var m = /(?:^|&)side=([^&]*)/.exec((location.hash || "").replace(/^#/, ""));
@@ -2162,10 +2175,11 @@ function pluralRole(r) {
     return storedSide();
   }
   function syncSideButtons() {
-    sideEl.hidden = !hasSides;
-    ["k", "f"].forEach(function (k) {
-      sideBtns[k].setAttribute("aria-pressed", state.side === k ? "true" : "false");
-      sideBtns[k].classList.toggle("active", state.side === k);
+    sideDesk.hidden = !hasSides;
+    document.querySelectorAll(".sd-btn[data-side]").forEach(function (b) {
+      var on = b.getAttribute("data-side") === state.side;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.classList.toggle("active", on);
     });
   }
   function resetForScope() {
@@ -2228,9 +2242,13 @@ function pluralRole(r) {
     if (ids.every(function (id) { return inSide(id, other); })) moveToSide(other); else enterWide();
     state.rel = keep; if (relateEl.hidden) relateEl.hidden = false;
   }
-  sideBtns.k.addEventListener("click", function () { setSide("k"); });
-  sideBtns.f.addEventListener("click", function () { setSide("f"); });
-
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".sd-btn[data-side]");
+    if (!b) return;
+    if (menuEl && !menuEl.hidden && menuBody.contains(b)) closeMenu();
+    setSide(b.getAttribute("data-side"));
+  });
+  // phone menu sheet: a "Family" group with the Kossin / Farrington switch
   /* ---------- shareable links (hash state) ---------- */
   // #line=<key|all>&p=<person>&focus=<ancestors|descendants|both>&f=<focus person>&rel=<a>~<b>&view=list&layout=h&side=f
   // A bare "#<person id>" (old links) opens the whole tree with that person selected.
