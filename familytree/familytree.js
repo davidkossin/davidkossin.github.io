@@ -18,7 +18,7 @@
 
   var model = null;      // { people: Map, order: [] }
   var current = null;    // current layout
-  var state = { selected: null, mode: "all", focusId: null, line: null, view: "chart", rel: null, layout: "v", side: "k", wide: false };
+  var state = { selected: null, mode: "all", focusId: null, line: null, view: "chart", rel: null, layout: "h", side: "k", wide: false };
   // state.line: null = family-line picker (landing), "all" = whole tree, otherwise a family-line key
   var view = { k: 1, x: 0, y: 0 };
   var nodeEls = new Map();
@@ -2229,13 +2229,18 @@ function pluralRole(r) {
 
 
   /* ---------- layout toggle (vertical / horizontal) ---------- */
-  var LAYOUT_KEY = "ft-layout";
+  // ft12: renamed from "ft-layout" so a saved "vertical" from when vertical was the default does not stick
+  var LAYOUT_KEY = "ft-layout2";
+  var DEFAULT_LAYOUT = "h";
   var layoutEl = document.getElementById("ft-layout");
   var layoutBtns = { v: document.getElementById("ft-layout-v"), h: document.getElementById("ft-layout-h") };
-  function storedLayout() { try { return localStorage.getItem(LAYOUT_KEY) === "h" ? "h" : "v"; } catch (e) { return "v"; } }
+  function storedLayout() { try { var v = localStorage.getItem(LAYOUT_KEY); return v === "v" || v === "h" ? v : DEFAULT_LAYOUT; } catch (e) { return DEFAULT_LAYOUT; } }
   function initialLayout() {
     var m = /(?:^|&)layout=([^&]*)/.exec((location.hash || "").replace(/^#/, ""));
-    if (m) return m[1] === "h" ? "h" : "v";
+    // ft12: explicit layout=h / layout=v wins; an old shared link (any hash without a layout key) opens
+    // horizontal; a plain visit uses the saved explicit choice, else the horizontal default
+    if (m && (m[1] === "v" || m[1] === "h")) return m[1];
+    if ((location.hash || "").replace(/^#/, "")) return DEFAULT_LAYOUT;
     return storedLayout();
   }
   function syncLayoutButtons() {
@@ -2264,7 +2269,8 @@ function pluralRole(r) {
     var changed = l !== state.layout;
     state.layout = l;
     syncLayoutButtons();
-    if (!opts.fromUrl) { try { localStorage.setItem(LAYOUT_KEY, l); } catch (e) {} }
+    // ft12: only an explicit toggle click is remembered; shared links never change the saved preference
+    if (opts.save) { try { localStorage.setItem(LAYOUT_KEY, l); } catch (e) {} }
     if (!changed) return;
     if (current && S) {
       var keep = layoutAnchorPerson(), k0 = view.k;
@@ -2289,8 +2295,8 @@ function pluralRole(r) {
     }
     if (!opts.fromUrl) syncUrl(false);
   }
-  layoutBtns.v.addEventListener("click", function () { setLayout("v"); });
-  layoutBtns.h.addEventListener("click", function () { setLayout("h"); });
+  layoutBtns.v.addEventListener("click", function () { setLayout("v", { save: true }); });
+  layoutBtns.h.addEventListener("click", function () { setLayout("h", { save: true }); });
 
 
   /* ---------- side switch (Kossin side / Farrington side) ---------- */
@@ -2378,7 +2384,7 @@ function pluralRole(r) {
   });
   // phone menu sheet: a "Family" group with the Kossin / Farrington switch
   /* ---------- shareable links (hash state) ---------- */
-  // #line=<key|all>&p=<person>&focus=<ancestors|descendants|both>&f=<focus person>&rel=<a>~<b>&view=list&layout=h&side=f
+  // #line=<key|all>&p=<person>&focus=<ancestors|descendants|both>&f=<focus person>&rel=<a>~<b>&view=list&layout=<h|v>&side=f
   // A bare "#<person id>" (old links) opens the whole tree with that person selected.
   var applyingUrl = false, lastWrittenHash = null;
   function parseUrl() {
@@ -2417,7 +2423,7 @@ function pluralRole(r) {
     }
     if (state.rel) parts.push("rel=" + encodeURIComponent(state.rel[0]) + "~" + encodeURIComponent(state.rel[1]));
     if (state.view === "list") parts.push("view=list");
-    if (state.layout === "h") parts.push("layout=h");
+    parts.push("layout=" + state.layout);   // ft12: every link the app writes carries its layout
     if (state.side === "f") parts.push("side=f");
     return parts.length ? "#" + parts.join("&") : "";
   }
@@ -2485,7 +2491,7 @@ function pluralRole(r) {
     }
     lastWrittenHash = location.hash;
     updateCrumbs();
-    if ((initial && state.layout === "h") || (state.side === "f") !== /(?:^|&)side=f(?:&|$)/.test((location.hash || "").replace(/^#/, ""))) syncUrl(false);
+    if ((initial && !/(?:^|&)layout=[hv](?:&|$)/.test((location.hash || "").replace(/^#/, ""))) || (state.side === "f") !== /(?:^|&)side=f(?:&|$)/.test((location.hash || "").replace(/^#/, ""))) syncUrl(false);
   }
   function hidePanelOnly() {
     panel.classList.remove("open"); panel.setAttribute("aria-hidden", "true");
