@@ -2443,7 +2443,7 @@ function pluralRole(r) {
       // family line / picker
       if (u.line !== state.line) {
         if (u.line === null) showPickerLanding();
-        else setLine(u.line, { keepView: !!(u.p || u.rel || u.focus), skipStart: !!(u.p || u.rel || u.focus) });
+        else setLine(u.line, { keepView: !!(u.p || u.rel || u.focus), skipStart: !!(u.p || u.rel || u.focus), expandAll: !u.focus });
       } else if (u.line === null && initial) {
         showPickerLanding();
       }
@@ -2467,6 +2467,19 @@ function pluralRole(r) {
       }
       // list
       setListView(u.view === "list", true);
+      // ft12: a shared link that opens a family line or the whole tree (including old "#<person>" links)
+      // shows it fully expanded, unless it carries a focus view (focus= / f=)
+      if (u.line !== null && !u.focus && state.mode === "all" && S) {
+        var before = expanded.size;
+        S.units.forEach(function (un) { if (un.kids.length) expanded.add(un.id); });
+        if (expanded.size !== before) {
+          current = computeLayout();
+          render();
+          updateCount();
+          if (!u.p && !u.rel) animateTo(fitTarget(), 0);
+          else if (u.p && current.pos.has(u.p)) centerOn(u.p);
+        }
+      }
     } finally {
       applyingUrl = false;
     }
@@ -2522,7 +2535,7 @@ function pluralRole(r) {
   }
   function chooseLine(key) {
     if (state.wide) exitWide();
-    setLine(key, { keepView: false });
+    setLine(key, { keepView: false, expandAll: true });
     syncUrl(true);
   }
   // Switch the base scope to a family line ("all" = whole tree). Clears any focus view.
@@ -2535,6 +2548,10 @@ function pluralRole(r) {
     S = baseStructure();
     expanded = new Set();
     savedAll = null;
+    if (opts.expandAll) {
+      // ft12: a chosen family line (or the whole tree) opens fully expanded, as if "Expand all" were pressed
+      S.units.forEach(function (u) { if (u.kids.length) expanded.add(u.id); });
+    }
     current = computeLayout();
     render();
     updateCount();
@@ -2542,7 +2559,8 @@ function pluralRole(r) {
     updateLineButton();
     if (!opts.keepView) {
       touched = false;
-      if (isPhone() && !opts.skipStart) phoneStartView();
+      if (opts.expandAll) animateTo(fitTarget(), 0);   // fit the fully expanded line to the screen
+      else if (isPhone() && !opts.skipStart) phoneStartView();
       else defaultView();
     }
     updateCrumbs();
