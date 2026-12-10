@@ -794,12 +794,13 @@
     var g = svgEl("g", { "class": "node", transform: "translate(" + r1(pos.x) + " " + pos.y + ")", "data-id": id, tabindex: "0", role: "button" });
     var t = svgEl("title"); g.appendChild(t);
     g.appendChild(svgEl("rect", { "class": "card", width: NODE_W, height: NODE_H, rx: 10, ry: 10 }));
+    var possibleTag = null;
     if (p.possible) {
       // ft14: possible (unproven) person: dashed border, slightly muted, small "Possible ancestor" tag
       g.classList.add("possible");
-      var ptag = svgEl("text", { "class": "poss-tag", x: NODE_W - 8, y: 13, "text-anchor": "end" });
-      ptag.textContent = "Possible ancestor";
-      g.appendChild(ptag);
+      possibleTag = svgEl("text", { "class": "poss-tag", x: NODE_W - 8, y: 13, "text-anchor": "end" });
+      possibleTag.textContent = "Possible ancestor";
+      g.appendChild(possibleTag);
     }
     g.appendChild(marker(p.sex, 17, NODE_H / 2));
     var dname = displayName(p), nee = neeText(p);
@@ -826,6 +827,30 @@
         // same line as the years, only when it fits inside the card
         var withAge = life === "Living" ? age : life + " \u00b7 " + age;
         if (textWidth(withAge, '11.5px "Outfit", system-ui, sans-serif') <= NODE_W - 34 - 8) dt.textContent = withAge;
+      }
+    }
+    if (possibleTag) {
+      // ft14b: keep the tag off the name, dates and sex marker. Try top-right, then bottom-right
+      // (below the text block); otherwise put it just above the card, centred.
+      var tagFont = 'italic 9px "Outfit", system-ui, sans-serif';
+      var tagW = textWidth("Possible ancestor", tagFont);
+      var rects = [];
+      g.querySelectorAll("text.nm, text.dt, text.nee").forEach(function (tx) {
+        var w = textWidth(tx.textContent, tx.classList.contains("nm") ? '500 14px "Outfit", system-ui, sans-serif' : (tx.classList.contains("nee") ? 'italic 11px "Outfit", system-ui, sans-serif' : '11.5px "Outfit", system-ui, sans-serif'));
+        var y = +tx.getAttribute("y");
+        var asc = tx.classList.contains("nm") ? 14 : 11;
+        rects.push({ x1: 34, x2: 34 + w, y1: y - asc, y2: y + 3 });
+      });
+      rects.push({ x1: 9, x2: 25, y1: NODE_H / 2 - 8, y2: NODE_H / 2 + 8 });   // sex marker
+      function hits(b) { return rects.some(function (r) { return !(b.x2 + 2 < r.x1 || b.x1 - 2 > r.x2 || b.y2 + 1 < r.y1 || b.y1 - 1 > r.y2); }); }
+      var top = { x1: NODE_W - 8 - tagW, x2: NODE_W - 8, y1: 13 - 8, y2: 13 + 2 };
+      if (!hits(top)) { /* stays top-right */ }
+      else {
+        var bottomText = Math.max.apply(null, rects.map(function (r) { return r.y2; }));
+        var by = bottomText + 9;
+        var bot = { x1: NODE_W - 8 - tagW, x2: NODE_W - 8, y1: by - 8, y2: by + 2 };
+        if (by + 2 <= NODE_H - 2 && !hits(bot)) possibleTag.setAttribute("y", by);
+        else { possibleTag.setAttribute("y", -5); possibleTag.setAttribute("x", NODE_W / 2); possibleTag.setAttribute("text-anchor", "middle"); }   // just above the card
       }
     }
     g.classList.toggle("selected", id === state.selected);
@@ -1453,28 +1478,38 @@
     if (p.possible) tags.appendChild(h("span", { "class": "tag poss-tag-panel", text: "Possible ancestor" }));
     if (tags.childNodes.length) panelBody.appendChild(tags);
 
-    // ft14: "Unproven link" note box for a possible person, or for a child whose parent link is possible
-    var possBoxes = [];
-    if (p.possible) possBoxes.push({ note: p.possibleNote, sources: [] });
-    if (p.parentLinkStatus === "possible") possBoxes.push({ note: p.parentLinkNote, sources: p.parentLinkSources || [], parents: p.parents });
-    possBoxes.forEach(function (bx) {
-      var box = h("div", { "class": "unproven-box" });
-      box.appendChild(h("div", { "class": "unproven-title", text: "Unproven link" }));
-      // the data note may open with "Unproven link." itself; the box already has that heading
-      var note = str(bx.note).replace(/^\s*unproven link\.?\s*/i, "");
-      if (note) box.appendChild(h("p", { text: note }));
-      if (bx.sources && bx.sources.length) {
-        var sl = h("div", { "class": "unproven-sources" });
-        sl.appendChild(document.createTextNode("Sources: "));
-        bx.sources.forEach(function (sx, i) {
-          if (i) sl.appendChild(document.createTextNode("; "));
-          if (isUrl(sx)) sl.appendChild(h("a", { href: sx, target: "_blank", rel: "noopener noreferrer", text: sx }));
-          else sl.appendChild(document.createTextNode(sx));
-        });
-        box.appendChild(sl);
+    // ft14b: "Unproven link" note box only on possible people. A child whose parent link is possible
+    // (e.g. William of Concord) gets no box; its parents row is labelled "Possible parents" instead.
+    // A possible parent's box shows its own possible_note plus the parent_link.note of any child
+    // linked to it by a possible link (when that note exists).
+    if (p.possible) {
+      var notes = [], srcs = [];
+      if (p.possibleNote) notes.push(p.possibleNote);
+      (p.children || []).forEach(function (cid) {
+        var c = model.people.get(cid);
+        if (!c || c.parentLinkStatus !== "possible") return;
+        if (c.parentLinkNote) notes.push(c.parentLinkNote);
+        (c.parentLinkSources || []).forEach(function (sx) { srcs.push(sx); });
+      });
+      notes = uniq(notes.map(function (n) { return str(n).replace(/^\s*unproven link\.?\s*/i, "").trim(); }).filter(Boolean));
+      srcs = uniq(srcs);
+      if (notes.length || srcs.length) {
+        var box = h("div", { "class": "unproven-box" });
+        box.appendChild(h("div", { "class": "unproven-title", text: "Unproven link" }));
+        notes.forEach(function (n) { box.appendChild(h("p", { text: n })); });
+        if (srcs.length) {
+          var sl = h("div", { "class": "unproven-sources" });
+          sl.appendChild(document.createTextNode("Sources: "));
+          srcs.forEach(function (sx, i) {
+            if (i) sl.appendChild(document.createTextNode("; "));
+            if (isUrl(sx)) sl.appendChild(h("a", { href: sx, target: "_blank", rel: "noopener noreferrer", text: sx }));
+            else sl.appendChild(document.createTextNode(sx));
+          });
+          box.appendChild(sl);
+        }
+        panelBody.appendChild(box);
       }
-      panelBody.appendChild(box);
-    });
+    }
 
     var dl = h("dl", { "class": "kv" });
     eventRow(dl, p.living ? "Birthplace" : "Born", p.birth, p.living);
@@ -1506,9 +1541,7 @@
     var curSp = p.spouses.filter(function (x) { return !isFormerPair(p.id, x); });
     var exSp = p.spouses.filter(function (x) { return isFormerPair(p.id, x); });
     var parentBtns = relButtons("Parents", birthParents);
-    if (p.parentLinkStatus === "possible" && parentBtns.length) {
-      parentBtns[0].appendChild(h("span", { "class": "poss-inline", text: "possible" }));
-    }
+    if (p.parentLinkStatus === "possible" && parentBtns.length) parentBtns[0].textContent = "Possible parents";
     var kids = parentBtns.concat(relButtons("Adoptive parents", p.adoptive), spouseButtons("Spouses", p, curSp, false), spouseButtons("Former spouses", p, exSp, true), relButtons("Children", p.children));
     if (kids.length) { panelBody.appendChild(h("h3", { text: "Family" })); kids.forEach(function (k) { panelBody.appendChild(k); }); }
 
@@ -2878,7 +2911,7 @@ function pluralRole(r) {
     var box = h("div", { "class": "rel-answer" });
     box.appendChild(h("p", { "class": "rel-label-main", text: r.label }));
     if (r.alt && r.alt.length) box.appendChild(h("p", { "class": "rel-alt", text: "Also: " + r.alt.join(", ") + "." }));
-    if (pathHasPossibleLink(r.path)) box.appendChild(h("p", { "class": "rel-possible", text: "This relationship depends on a possible, unproven link (dashed on the chart)." }));
+    if (pathHasPossibleLink(r.path)) box.appendChild(h("p", { "class": "rel-possible", text: "This relationship depends on a possible, unproven link (dotted on the chart)." }));
     if (r.path.length > 1) {
       var ol = h("ol", { "class": "rel-path" });
       r.path.forEach(function (id, i) {
