@@ -79,6 +79,22 @@ def refs(v):
     if not isinstance(v, list): return []
     return [str(x.get("id")) if isinstance(x, dict) else str(x) for x in v]
 
+# ---------- ft14: possible (unproven) links ----------
+# possible: true on a person, parent_link {"status": "possible", "note": ..., "sources": ...} on a child
+# whose parent link is unproven. Flags (possible, parent_link.status) stay in the index; notes and
+# sources go to details.json.
+for p in people:
+    if not isinstance(p, dict) or p.get("id") is None: continue
+    pid = str(p["id"])
+    if "possible" in p and not isinstance(p.get("possible"), bool):
+        warnings.append("%s: 'possible' should be true or false (got %r)" % (pid, p.get("possible")))
+    pl = p.get("parent_link")
+    if pl is not None:
+        if not isinstance(pl, dict):
+            warnings.append("%s: parent_link must be an object (ignored)" % pid)
+        elif str(pl.get("status") or "").strip().lower() != "possible":
+            warnings.append("%s: parent_link.status %r is not 'possible'" % (pid, pl.get("status")))
+
 for p in people:
     if not isinstance(p, dict) or p.get("id") is None: continue
     pid = str(p["id"])
@@ -411,6 +427,23 @@ for pid, birth in living_birth.items():
     if n_person:
         redacted_people.add(pid); redacted_dates += n_person
 index["people"] = [index_people_by_id.get(str(p.get("id")), p) for p in index_people]
+# ft14: move possible_note and parent_link note/sources into details.json; index keeps parent_link.status
+_poss_notes = 0
+for ip in index_people:
+    if not isinstance(ip, dict): continue
+    pid = str(ip.get("id"))
+    if "possible_note" in ip:
+        v = ip.pop("possible_note")
+        if v: detail_people.setdefault(pid, {})["possible_note"] = v; _poss_notes += 1
+    pl = ip.get("parent_link")
+    if isinstance(pl, dict):
+        rest = {k: v for k, v in pl.items() if k != "status" and v}
+        ip["parent_link"] = {"status": pl.get("status")}
+        if rest: detail_people.setdefault(pid, {})["parent_link"] = rest; _poss_notes += 1
+    elif pl is not None:
+        del ip["parent_link"]
+if _poss_notes: print("Possible-link notes moved to details.json: %d" % _poss_notes)
+
 
 # ---------- private records (ft13) ----------
 # A person with "private": true publishes as name only: id + name, the structural links

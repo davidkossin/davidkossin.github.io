@@ -91,7 +91,13 @@
         marriedSurnames: (Array.isArray(r.married_surnames) ? r.married_surnames : []).map(str).filter(Boolean),
         knownAs: str(r.known_as),
         nee: str(r.nee) || null,
-        aka: uniq((Array.isArray(r.aka) ? r.aka : (r.aka ? [r.aka] : [])).concat(Array.isArray(r.altNames) ? r.altNames : []).map(str).filter(Boolean))
+        aka: uniq((Array.isArray(r.aka) ? r.aka : (r.aka ? [r.aka] : [])).concat(Array.isArray(r.altNames) ? r.altNames : []).map(str).filter(Boolean)),
+        // ft14: possible (unproven) people and parent links
+        possible: r.possible === true || r.possible === "true",
+        parentLinkStatus: (r.parent_link && typeof r.parent_link === "object") ? str(r.parent_link.status).toLowerCase() : "",
+        possibleNote: str(r.possible_note),
+        parentLinkNote: (r.parent_link && typeof r.parent_link === "object") ? str(r.parent_link.note) : "",
+        parentLinkSources: (r.parent_link && typeof r.parent_link === "object") ? srcList(r.parent_link.sources != null ? r.parent_link.sources : r.parent_link.source) : []
       };
       // Privacy: a living person's birth date is dropped here and never reaches the DOM.
       if (p.living) p.birth.date = "";
@@ -324,8 +330,38 @@
       }
       nc++;
     });
+    // ft14: line roots ignore possible (unproven) parent links, so a possible ancestor does not start a
+    // new line or change an existing line's root (and its key in shared links). A unit whose parents are
+    // all possible is a line root; a possible unit is not, unless it has no proven descendants.
+    var provenParentUnits = units.map(function (u) {
+      return u.parentUnits.filter(function (pu) {
+        return !u.members.some(function (c) {
+          if (!possibleParentLink(c)) return false;
+          return units[pu].members.some(function (pm) { return people.get(c).parents.indexOf(pm) >= 0; });
+        });
+      });
+    });
+    var hasProvenDescendant = units.map(function (u) {
+      var st = u.kids.slice(), seenU = {};
+      while (st.length) {
+        var k = st.pop();
+        if (seenU[k]) continue; seenU[k] = 1;
+        if (!unitPossible(units[k])) return true;
+        units[k].kids.forEach(function (x) { st.push(x); });
+      }
+      return false;
+    });
+    function unitPossible(u) { return u.members.every(function (m) { return people.get(m).possible; }); }
+    var compHasProven = [];
+    units.forEach(function (u) { if (!unitPossible(u)) compHasProven[comp[u.id]] = true; });
+    var lineRoots = units.filter(function (u) {
+      if (provenParentUnits[u.id].length) return false;
+      if (unitPossible(u) && compHasProven[comp[u.id]]) return false;   // ft14: siblings/ancestors that are possible don't start a line
+      return true;
+    }).map(function (u) { return u.id; });
+    lineRoots.sort(cmp);
     // for each person: units that are layout ancestors (chain up) — used to reveal paths
-    return { ids: ids, P: P, SP: SP, units: units, unitOf: unitOf, roots: roots, subPeople: subPeople, comp: comp, ncomp: nc };
+    return { ids: ids, P: P, SP: SP, units: units, unitOf: unitOf, roots: roots, lineRoots: lineRoots, subPeople: subPeople, comp: comp, ncomp: nc };
   }
 
   function unitOfPerson(id) { return S.unitOf.get(id); }
@@ -500,22 +536,27 @@
 
     // parent-child edges: one line per child person, from the parent couple
     var edges = [], seen = new Set();
+    function edgePossible(fromIds, childId) {
+      return possibleParentLink(childId) || fromIds.some(function (f) { var q = people.get(f); return q && q.possible; });
+    }
     function addEdge(ax, ay, cx, cy, secondary, fromIds, childId) {
+      var possible = edgePossible(fromIds, childId);
       var busY = Math.max(ay + 10, Math.min(cy - 28, ay + 60));
       if (cy - ay > ROW_H + 1) busY = cy - 28; // multi-row gap: keep the horizontal bus just above the child row
       var d = "M" + r1(ax) + " " + r1(ay) + "V" + r1(busY) + "H" + r1(cx) + "V" + r1(cy);
-      var k = d + (secondary ? "s" : "");
+      var k = d + (secondary ? "s" : "") + (possible ? "p" : "");
       if (seen.has(k)) return; seen.add(k);
-      edges.push({ d: d, secondary: secondary, x1: ax, y1: ay, x2: cx, y2: cy, busY: busY, child: childId, from: fromIds });
+      edges.push({ d: d, secondary: secondary, possible: possible, x1: ax, y1: ay, x2: cx, y2: cy, busY: busY, child: childId, from: fromIds });
     }
     // horizontal: (ax, ay) is where the line leaves the parent(s), pr the parent's right edge, (cx, cy) the child's left-middle
     function addEdgeH(ax, ay, pr, cx, cy, secondary, fromIds, childId) {
+      var possible = edgePossible(fromIds, childId);
       var busX = pr + H_BUS;
       if (cx - pr > H_COL_GAP + 1) busX = cx - 28;   // skips a generation: keep the bus just before the child
       var d = "M" + r1(ax) + " " + r1(ay) + "H" + r1(busX) + "V" + r1(cy) + "H" + r1(cx);
-      var k = d + (secondary ? "s" : "");
+      var k = d + (secondary ? "s" : "") + (possible ? "p" : "");
       if (seen.has(k)) return; seen.add(k);
-      edges.push({ d: d, secondary: secondary, x1: ax, y1: ay, x2: cx, y2: cy, busX: busX, child: childId, from: fromIds });
+      edges.push({ d: d, secondary: secondary, possible: possible, x1: ax, y1: ay, x2: cx, y2: cy, busX: busX, child: childId, from: fromIds });
     }
     ids.forEach(function (id) {
       var ps = S.P.get(id).filter(function (p) { return pos.has(p); }); if (!ps.length) return;
@@ -719,11 +760,12 @@
       if (rendered.has(key)) return;
       var kind = key.charAt(0), i = key.slice(2), el;
       if (kind === "n") { el = makeNode(i); layers.nodes.appendChild(el); nodeEls.set(i, el); }
-      else if (kind === "e") { var e = current.edges[+i]; el = svgEl("path", { "class": "edge" + (e.secondary ? " secondary" : "") + (relHighlight.edges.has(+i) ? " on-path" : ""), d: e.d }); layers.edges.appendChild(el); }
+      else if (kind === "e") { var e = current.edges[+i]; el = svgEl("path", { "class": "edge" + (e.secondary ? " secondary" : "") + (e.possible ? " possible" : "") + (relHighlight.edges.has(+i) ? " on-path" : ""), d: e.d }); layers.edges.appendChild(el); }
       else if (kind === "l") {
         var lk = current.links[+i];
         var former = !!(lk.pair && isFormerPair(lk.pair[0], lk.pair[1]));
-        var path = svgEl("path", { "class": "spouse-link" + (relHighlight.links.has(+i) ? " on-path" : "") + (former ? " former" : ""), d: lk.d });
+        var possPair = !!(lk.pair && model.people.get(lk.pair[0]) && model.people.get(lk.pair[1]) && model.people.get(lk.pair[0]).possible && model.people.get(lk.pair[1]).possible);
+        var path = svgEl("path", { "class": "spouse-link" + (relHighlight.links.has(+i) ? " on-path" : "") + (former ? " former" : "") + (possPair ? " possible" : ""), d: lk.d });
         el = former ? svgEl("g", { "class": "spouse-link-group" }) : path;
         if (former) el.appendChild(path);
         if (lk.pair && isFormerPair(lk.pair[0], lk.pair[1])) {
@@ -752,10 +794,18 @@
     var g = svgEl("g", { "class": "node", transform: "translate(" + r1(pos.x) + " " + pos.y + ")", "data-id": id, tabindex: "0", role: "button" });
     var t = svgEl("title"); g.appendChild(t);
     g.appendChild(svgEl("rect", { "class": "card", width: NODE_W, height: NODE_H, rx: 10, ry: 10 }));
+    if (p.possible) {
+      // ft14: possible (unproven) person: dashed border, slightly muted, small "Possible ancestor" tag
+      g.classList.add("possible");
+      var ptag = svgEl("text", { "class": "poss-tag", x: NODE_W - 8, y: 13, "text-anchor": "end" });
+      ptag.textContent = "Possible ancestor";
+      g.appendChild(ptag);
+    }
     g.appendChild(marker(p.sex, 17, NODE_H / 2));
     var dname = displayName(p), nee = neeText(p);
     g.setAttribute("aria-label", dname + (nee ? ", " + nee : "") + (lifespan(p) ? ", " + lifespan(p) : ""));
     t.textContent = dname + (nee ? ", " + nee : "") + (lifespan(p) ? " (" + lifespan(p) + ")" : "") + ", " + sexWord + formerHoverText(p);
+    if (p.possible) { g.setAttribute("aria-label", g.getAttribute("aria-label") + ", possible ancestor (unproven link)"); t.textContent += ", possible ancestor (unproven link)"; }
     var lines = wrapName(dname), life = lifespan(p);
     var base = lines.length === 2 ? (life ? 23 : 30) : (life ? 28 : 36);
     var neeY = null, step = 16;
@@ -1035,6 +1085,9 @@
     var total = S.ids.length, shown = current ? current.ids.length : 0;
     el.textContent = shown.toLocaleString("en-US") + " of " + total.toLocaleString("en-US") + " people shown";
     bar.hidden = false;
+    // ft14: legend key for dashed possible links, only when the current view contains possible people
+    var pl = document.getElementById("ft-legend-possible");
+    if (pl) pl.hidden = !(current && current.ids.some(function (id) { var q = model.people.get(id); return q && q.possible; }));
   }
   stage.addEventListener("keydown", function (e) {
     if (e.target.tagName === "INPUT") return;
@@ -1397,7 +1450,31 @@
     var sexWord = p.sex === "M" ? "Male" : p.sex === "F" ? "Female" : "";
     if (sexWord) tags.appendChild(h("span", { "class": "tag" }, [markerSvg(p.sex), document.createTextNode(sexWord)]));
     if (p.living) tags.appendChild(h("span", { "class": "tag", text: "Living" }));
+    if (p.possible) tags.appendChild(h("span", { "class": "tag poss-tag-panel", text: "Possible ancestor" }));
     if (tags.childNodes.length) panelBody.appendChild(tags);
+
+    // ft14: "Unproven link" note box for a possible person, or for a child whose parent link is possible
+    var possBoxes = [];
+    if (p.possible) possBoxes.push({ note: p.possibleNote, sources: [] });
+    if (p.parentLinkStatus === "possible") possBoxes.push({ note: p.parentLinkNote, sources: p.parentLinkSources || [], parents: p.parents });
+    possBoxes.forEach(function (bx) {
+      var box = h("div", { "class": "unproven-box" });
+      box.appendChild(h("div", { "class": "unproven-title", text: "Unproven link" }));
+      // the data note may open with "Unproven link." itself; the box already has that heading
+      var note = str(bx.note).replace(/^\s*unproven link\.?\s*/i, "");
+      if (note) box.appendChild(h("p", { text: note }));
+      if (bx.sources && bx.sources.length) {
+        var sl = h("div", { "class": "unproven-sources" });
+        sl.appendChild(document.createTextNode("Sources: "));
+        bx.sources.forEach(function (sx, i) {
+          if (i) sl.appendChild(document.createTextNode("; "));
+          if (isUrl(sx)) sl.appendChild(h("a", { href: sx, target: "_blank", rel: "noopener noreferrer", text: sx }));
+          else sl.appendChild(document.createTextNode(sx));
+        });
+        box.appendChild(sl);
+      }
+      panelBody.appendChild(box);
+    });
 
     var dl = h("dl", { "class": "kv" });
     eventRow(dl, p.living ? "Birthplace" : "Born", p.birth, p.living);
@@ -1428,7 +1505,11 @@
     var birthParents = p.parents.filter(function (x) { return p.adoptive.indexOf(x) < 0; });
     var curSp = p.spouses.filter(function (x) { return !isFormerPair(p.id, x); });
     var exSp = p.spouses.filter(function (x) { return isFormerPair(p.id, x); });
-    var kids = relButtons("Parents", birthParents).concat(relButtons("Adoptive parents", p.adoptive), spouseButtons("Spouses", p, curSp, false), spouseButtons("Former spouses", p, exSp, true), relButtons("Children", p.children));
+    var parentBtns = relButtons("Parents", birthParents);
+    if (p.parentLinkStatus === "possible" && parentBtns.length) {
+      parentBtns[0].appendChild(h("span", { "class": "poss-inline", text: "possible" }));
+    }
+    var kids = parentBtns.concat(relButtons("Adoptive parents", p.adoptive), spouseButtons("Spouses", p, curSp, false), spouseButtons("Former spouses", p, exSp, true), relButtons("Children", p.children));
     if (kids.length) { panelBody.appendChild(h("h3", { text: "Family" })); kids.forEach(function (k) { panelBody.appendChild(k); }); }
 
     if (p.bio.length) {
@@ -1824,9 +1905,30 @@
   function computeLines(sc) {
     var people = model.people, Gs = sc.G, inS = function (id) { return !sc.set || sc.set.has(id); };
     var lines = [], byKey = new Map(), pl = new Map();
-    Gs.roots.forEach(function (r) {
+    (Gs.lineRoots || Gs.roots).forEach(function (r) {
       var members = Gs.units[r].members;
       var set = new Set(members), q = members.slice();
+      // ft14: possible ancestors above this line root belong to the line too
+      var up = Gs.units[r].parentUnits.slice();
+      while (up.length) {
+        var pu = up.pop();
+        Gs.units[pu].members.forEach(function (m) { if (inS(m) && !set.has(m)) set.add(m); });
+        Gs.units[pu].parentUnits.forEach(function (x) { if (up.indexOf(x) < 0) up.push(x); });
+      }
+      // ft14: possible siblings/relatives below those possible ancestors (e.g. William's possible brothers) join the line
+      Array.from(set).forEach(function (x) {
+        if (!people.get(x).possible) return;
+        var st = [Gs.unitOf.get(x)];
+        while (st.length) {
+          var uu = st.pop(); if (uu == null) continue;
+          Gs.units[uu].kids.forEach(function (k) {
+            var ku = Gs.units[k];
+            if (!ku.members.every(function (m) { return people.get(m).possible; })) return;
+            ku.members.forEach(function (m) { if (inS(m) && !set.has(m)) set.add(m); });
+            st.push(k);
+          });
+        }
+      });
       while (q.length) {
         var x = q.pop();
         people.get(x).children.forEach(function (c) { if (inS(c) && !set.has(c)) { set.add(c); q.push(c); } });
@@ -2776,6 +2878,7 @@ function pluralRole(r) {
     var box = h("div", { "class": "rel-answer" });
     box.appendChild(h("p", { "class": "rel-label-main", text: r.label }));
     if (r.alt && r.alt.length) box.appendChild(h("p", { "class": "rel-alt", text: "Also: " + r.alt.join(", ") + "." }));
+    if (pathHasPossibleLink(r.path)) box.appendChild(h("p", { "class": "rel-possible", text: "This relationship depends on a possible, unproven link (dashed on the chart)." }));
     if (r.path.length > 1) {
       var ol = h("ol", { "class": "rel-path" });
       r.path.forEach(function (id, i) {
@@ -2800,6 +2903,15 @@ function pluralRole(r) {
     relResult.appendChild(box);
     showRelPath();
     if (!fromUrl) syncUrl(true);
+  }
+  // ft14: does a relationship path cross a possible parent-child link?
+  function pathHasPossibleLink(path) {
+    for (var i = 1; i < path.length; i++) {
+      var a = path[i - 1], b = path[i], pa = model.people.get(a), pb = model.people.get(b);
+      if (pb.parents.indexOf(a) >= 0 && possibleParentLink(b)) return true;
+      if (pa.parents.indexOf(b) >= 0 && possibleParentLink(a)) return true;
+    }
+    return false;
   }
   function pathStepKind(prev, id) {
     var p = model.people.get(id);
@@ -3211,6 +3323,16 @@ function pluralRole(r) {
     });
   }
   var detailsState = "none", detailsPromise = null, detailsUrl = "details.json";
+  function srcList(v) {
+    if (v == null) return [];
+    return (Array.isArray(v) ? v : [v]).map(function (x) { return typeof x === "object" && x ? str(x.text || x.source || x.name || x.url) : str(x); }).filter(Boolean);
+  }
+  // ft14: the link from a child to their parents is possible when the child says so, or when a parent is a possible person
+  function possibleParentLink(childId) {
+    var c = model.people.get(childId); if (!c) return false;
+    if (c.parentLinkStatus === "possible") return true;
+    return c.parents.some(function (pp) { var q = model.people.get(pp); return q && q.possible; });
+  }
   function loadDetails() {
     if (detailsPromise) return detailsPromise;
     detailsState = "loading";
@@ -3223,6 +3345,13 @@ function pluralRole(r) {
         p.bio = Array.isArray(r.bio) ? r.bio.map(str).filter(Boolean) : (str(r.bio) ? str(r.bio).split(/\n{2,}/) : []);
         p.facts = normFacts(r.facts, sources);
         p.photos = normPhotos(r.photos);
+        if (r.possible_note) p.possibleNote = str(r.possible_note);
+        if (r.parent_link && typeof r.parent_link === "object") {
+          if (r.parent_link.note) p.parentLinkNote = str(r.parent_link.note);
+          var pls = srcList(r.parent_link.sources != null ? r.parent_link.sources : r.parent_link.source);
+          if (pls.length) p.parentLinkSources = pls;
+          if (r.parent_link.status && !p.parentLinkStatus) p.parentLinkStatus = str(r.parent_link.status).toLowerCase();
+        }
         var si = r.spouseInfo;
         if (si && typeof si === "object" && !Array.isArray(si)) {
           people_ref = model.people;
