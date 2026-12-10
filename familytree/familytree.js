@@ -86,6 +86,11 @@
           return { file: str(ph.file), caption: str(ph.caption), source: str(ph.source) };
         }).filter(function (ph) { return ph && ph.file; }),
         lines: (Array.isArray(r.lines) ? r.lines : []).map(str).filter(Boolean),
+        // ft12: birth / married names (NAMES_SPEC). Older data without them falls back to name.
+        birthName: str(r.birth_name),
+        marriedSurnames: (Array.isArray(r.married_surnames) ? r.married_surnames : []).map(str).filter(Boolean),
+        knownAs: str(r.known_as),
+        nee: str(r.nee) || null,
         aka: uniq((Array.isArray(r.aka) ? r.aka : (r.aka ? [r.aka] : [])).concat(Array.isArray(r.altNames) ? r.altNames : []).map(str).filter(Boolean))
       };
       // Privacy: a living person's birth date is dropped here and never reaches the DOM.
@@ -624,6 +629,30 @@
     return sides[0].reverse().concat([hub], sides[1]);
   }
 
+
+  /* ---------- ft12: birth names and married names ---------- */
+  function displayName(p) { return p.knownAs || p.name; }
+  function normName(s) { return str(s).replace(/\s+/g, " ").trim().toLowerCase(); }
+  function neeText(p) { return p.nee && normName(p.nee) !== normName(displayName(p)) ? "n\u00e9e " + p.nee : ""; }
+  // Given name(s) for the married-name row: known_as without its trailing (latest) married surname.
+  function givenPart(p) {
+    var ka = displayName(p), last = p.marriedSurnames[p.marriedSurnames.length - 1];
+    if (last && normName(ka).endsWith(" " + normName(last))) return ka.slice(0, ka.length - last.length).trim();
+    return ka;
+  }
+  function marriedNameForms(p) { var g = givenPart(p); return p.marriedSurnames.map(function (sn) { return (g ? g + " " : "") + sn; }); }
+  // Strings that a person can be found by: name, alt names, known_as, birth_name, given name(s) + each married surname.
+  // Search / relate result label: known_as, with a small "n\u00e9e X" after it when set.
+  function resultName(p) {
+    var sp = h("span", { "class": "rname", text: displayName(p) });
+    var nee = neeText(p);
+    if (nee) sp.appendChild(h("span", { "class": "nee-inline", text: nee }));
+    return sp;
+  }
+  function searchStrings(p) {
+    return [p.name].concat(p.aka, [p.knownAs, p.birthName], marriedNameForms(p), p.marriedSurnames).filter(Boolean);
+  }
+
   /* ---------- rendering (with offscreen culling) ---------- */
   function wrapName(name) {
     var max = 19, lines = [], rest = name.replace(/\s+/g, " ").trim();
@@ -720,17 +749,28 @@
   function makeNode(id) {
     var p = model.people.get(id), pos = current.pos.get(id);
     var sexWord = p.sex === "M" ? "male" : p.sex === "F" ? "female" : "sex not specified";
-    var g = svgEl("g", { "class": "node", transform: "translate(" + r1(pos.x) + " " + pos.y + ")", "data-id": id, tabindex: "0", role: "button", "aria-label": p.name + (lifespan(p) ? ", " + lifespan(p) : "") });
-    var t = svgEl("title"); t.textContent = p.name + (lifespan(p) ? " (" + lifespan(p) + ")" : "") + ", " + sexWord + formerHoverText(p); g.appendChild(t);
+    var g = svgEl("g", { "class": "node", transform: "translate(" + r1(pos.x) + " " + pos.y + ")", "data-id": id, tabindex: "0", role: "button" });
+    var t = svgEl("title"); g.appendChild(t);
     g.appendChild(svgEl("rect", { "class": "card", width: NODE_W, height: NODE_H, rx: 10, ry: 10 }));
     g.appendChild(marker(p.sex, 17, NODE_H / 2));
-    var lines = wrapName(p.name), life = lifespan(p);
+    var dname = displayName(p), nee = neeText(p);
+    g.setAttribute("aria-label", dname + (nee ? ", " + nee : "") + (lifespan(p) ? ", " + lifespan(p) : ""));
+    t.textContent = dname + (nee ? ", " + nee : "") + (lifespan(p) ? " (" + lifespan(p) + ")" : "") + ", " + sexWord + formerHoverText(p);
+    var lines = wrapName(dname), life = lifespan(p);
     var base = lines.length === 2 ? (life ? 23 : 30) : (life ? 28 : 36);
+    var neeY = null, step = 16;
+    if (nee) {
+      // ft12: one extra small line "n\u00e9e X" between the name and the years; same card size, tighter spacing
+      if (lines.length === 2) { base = life ? 16 : 20; step = 15; neeY = base + 2 * step - 1 + (life ? 0 : 2); }
+      else { base = life ? 20 : 27; neeY = base + 15; }
+    }
     lines.forEach(function (ln, i) {
-      var tx = svgEl("text", { "class": "nm", x: 34, y: base + i * 16 }); tx.textContent = ln; g.appendChild(tx);
+      var tx = svgEl("text", { "class": "nm", x: 34, y: base + i * step }); tx.textContent = ln; g.appendChild(tx);
     });
+    if (nee) { var nt = svgEl("text", { "class": "nee", x: 34, y: neeY }); nt.textContent = nee; g.appendChild(nt); }
     if (life) {
-      var dt = svgEl("text", { "class": "dt", x: 34, y: base + lines.length * 16 + 1 }); dt.textContent = life; g.appendChild(dt);
+      var dtY = nee ? (lines.length === 2 ? neeY + 13 : neeY + 15) : base + lines.length * 16 + 1;
+      var dt = svgEl("text", { "class": "dt", x: 34, y: dtY }); dt.textContent = life; g.appendChild(dt);
       var age = ageAtDeath(p);
       if (age) {
         // same line as the years, only when it fits inside the card
@@ -1076,7 +1116,7 @@
     if (mode === "all") bar.hidden = true;
     else {
       var label = mode === "ancestors" ? "Ancestors of " : mode === "descendants" ? "Descendants of " : "Ancestors and descendants of ";
-      document.getElementById("ft-focus-text").textContent = label + model.people.get(id).name;
+      document.getElementById("ft-focus-text").textContent = label + displayName(model.people.get(id));
       bar.hidden = false;
     }
     if (mode !== "all" && current.pos.has(id)) { view.k = Math.max(view.k, 0.6); centerOn(id, 0); }
@@ -1320,7 +1360,7 @@
     out.push(h("div", { "class": "rel-label", text: "Former spouses" }));
     out.push(h("div", { "class": "rel former" }, ids.map(function (id) {
       var b = h("button", { type: "button" });
-      b.appendChild(document.createTextNode(model.people.get(id).name));
+      b.appendChild(document.createTextNode(displayName(model.people.get(id))));
       var note = marriageNote(p.id, id);
       var st = spouseStatus(p.id, id);
       var extra = [st === "separated" ? "separated" : "", note].filter(Boolean).join(", ");
@@ -1335,7 +1375,7 @@
     if (!ids.length) return out;
     out.push(h("div", { "class": "rel-label", text: label }));
     out.push(h("div", { "class": "rel" }, ids.map(function (id) {
-      var b = h("button", { type: "button", text: model.people.get(id).name });
+      var b = h("button", { type: "button", text: displayName(model.people.get(id)) });
       b.addEventListener("click", function () { goToPerson(id, false); });
       return b;
     })));
@@ -1350,7 +1390,9 @@
       loadDetails().then(function () { if (state.selected === p.id && panel.classList.contains("open")) buildPanel(p); });
     }
     panelBody.textContent = "";
-    panelBody.appendChild(h("h2", { text: p.name }));
+    panelBody.appendChild(h("h2", { text: displayName(p) }));
+    var panelNee = neeText(p);
+    if (panelNee) panelBody.appendChild(h("div", { "class": "panel-nee", text: panelNee }));
     var tags = h("div", { "class": "tags" });
     var sexWord = p.sex === "M" ? "Male" : p.sex === "F" ? "Female" : "";
     if (sexWord) tags.appendChild(h("span", { "class": "tag" }, [markerSvg(p.sex), document.createTextNode(sexWord)]));
@@ -1362,7 +1404,25 @@
     if (!p.living) eventRow(dl, "Died", p.death, false);
     var age = ageAtDeath(p);
     if (age) { dl.appendChild(h("dt", { text: "Age" })); dl.appendChild(h("dd", { text: age.replace(/^Age /, "") })); }
-    if (p.aka.length) { dl.appendChild(h("dt", { text: "Also" })); dl.appendChild(h("dd", { text: p.aka.join(", ") })); }
+    // ft12: birth name and married name(s), only when present and different from the displayed name
+    var shownName = normName(displayName(p)), covered = [shownName];
+    if (p.birthName && normName(p.birthName) !== shownName) {
+      dl.appendChild(h("dt", { text: "Birth name" })); dl.appendChild(h("dd", { text: p.birthName }));
+      covered.push(normName(p.birthName));
+    }
+    var mforms = marriedNameForms(p);
+    if (mforms.length && !(mforms.length === 1 && normName(mforms[0]) === shownName)) {
+      dl.appendChild(h("dt", { text: mforms.length > 1 ? "Married names" : "Married name" }));
+      dl.appendChild(h("dd", { text: mforms.join(", ") }));
+      mforms.forEach(function (m) { covered.push(normName(m)); });
+    }
+    var alsoNames = [], seenAlso = {};
+    p.aka.forEach(function (a) {
+      var k = normName(a);
+      if (!k || covered.indexOf(k) >= 0 || seenAlso[k]) return;
+      seenAlso[k] = 1; alsoNames.push(a);
+    });
+    if (alsoNames.length) { dl.appendChild(h("dt", { text: "Also" })); dl.appendChild(h("dd", { text: alsoNames.join(", ") })); }
     if (dl.childNodes.length) panelBody.appendChild(dl);
 
     var birthParents = p.parents.filter(function (x) { return p.adoptive.indexOf(x) < 0; });
@@ -1565,7 +1625,7 @@
     if (!model || !q.length) { hideResults(); return; }
     model.order.forEach(function (id) {
       if (!state.wide && !inSide(id, state.side)) return;
-      var p = model.people.get(id), hay = fold([p.name].concat(p.aka).join(" "));
+      var p = model.people.get(id), hay = fold(searchStrings(p).join(" "));
       if (q.every(function (t) { return hay.indexOf(t) >= 0; })) {
         var nm = fold(p.name);
         hits.push({ id: id, score: nm.indexOf(q[0]) === 0 ? 0 : (" " + nm).indexOf(" " + q[0]) >= 0 ? 1 : 2 });
@@ -1576,7 +1636,7 @@
     if (!hits.length) resultsEl.appendChild(h("li", { "class": "none", text: "No matches" }));
     hits.forEach(function (hit, i) {
       var p = model.people.get(hit.id);
-      var li = h("li", { role: "option", id: "ft-hit-" + i }, [h("span", { text: p.name }), h("span", { "class": "sub", text: lifespan(p) })]);
+      var li = h("li", { role: "option", id: "ft-hit-" + i }, [resultName(p), h("span", { "class": "sub", text: lifespan(p) })]);
       li.addEventListener("mousedown", function (e) { e.preventDefault(); chooseHit(i); });
       resultsEl.appendChild(li);
     });
@@ -1662,7 +1722,7 @@
     out.push(h("div", { "class": "rel" + (former ? " former" : "") }, ids.map(function (id) {
       var wrap = h("div", { "class": "spouse-item" });
       var b = h("button", { type: "button" });
-      b.appendChild(document.createTextNode(model.people.get(id).name));
+      b.appendChild(document.createTextNode(displayName(model.people.get(id))));
       var note = marriageNote(p.id, id);
       var st = spouseStatus(p.id, id);
       var extra = [former && st === "separated" ? "separated" : "", note].filter(Boolean).join(", ");
@@ -2572,7 +2632,7 @@ function pluralRole(r) {
       list.textContent = ""; hits = []; idx = -1;
       if (!q.length) { hide(); return; }
       model.order.forEach(function (id) {
-        var p = model.people.get(id), hay = fold([p.name].concat(p.aka).join(" "));
+        var p = model.people.get(id), hay = fold(searchStrings(p).join(" "));
         if (q.every(function (t) { return hay.indexOf(t) >= 0; })) {
           var nm = fold(p.name);
           hits.push({ id: id, score: nm.indexOf(q[0]) === 0 ? 0 : (" " + nm).indexOf(" " + q[0]) >= 0 ? 1 : 2 });
@@ -2583,7 +2643,7 @@ function pluralRole(r) {
       if (!hits.length) list.appendChild(h("li", { "class": "none", text: "No matches" }));
       hits.forEach(function (hit, i) {
         var p = model.people.get(hit.id);
-        var li = h("li", { role: "option", id: resultsId + "-" + i }, [h("span", { text: p.name }), h("span", { "class": "sub", text: lifespan(p) })]);
+        var li = h("li", { role: "option", id: resultsId + "-" + i }, [resultName(p), h("span", { "class": "sub", text: lifespan(p) })]);
         li.addEventListener("mousedown", function (e) { e.preventDefault(); choose(i); });
         list.appendChild(li);
       });
@@ -2598,7 +2658,7 @@ function pluralRole(r) {
     function choose(i) {
       if (!hits[i]) return;
       var id = hits[i].id;
-      input.value = model.people.get(id).name; hide();
+      input.value = displayName(model.people.get(id)); hide();
       onPick(id);
     }
     input.addEventListener("input", function () { onPick(null, true); run(); });
@@ -2610,7 +2670,7 @@ function pluralRole(r) {
       else if (e.key === "Enter") { e.preventDefault(); choose(idx >= 0 ? idx : 0); }
       else if (e.key === "Escape") { hide(); e.stopPropagation(); }
     });
-    return { input: input, set: function (id) { input.value = id ? model.people.get(id).name : ""; } };
+    return { input: input, set: function (id) { input.value = id ? displayName(model.people.get(id)) : ""; } };
   }
   var relBoxA = personSearchBox("ft-rel-a", "ft-rel-a-results", function (id) { relPick.a = id; if (id) computeRelate(); });
   var relBoxB = personSearchBox("ft-rel-b", "ft-rel-b-results", function (id) { relPick.b = id; if (id) computeRelate(); });
@@ -2664,7 +2724,7 @@ function pluralRole(r) {
           var via = pathStepKind(r.path[i - 1], id);
           li.appendChild(h("span", { "class": "rel-via", text: via }));
         }
-        var btn = h("button", { type: "button", "class": "crumb-btn", text: model.people.get(id).name });
+        var btn = h("button", { type: "button", "class": "crumb-btn", text: displayName(model.people.get(id)) });
         btn.addEventListener("click", function () { goToPerson(id, false); });
         li.appendChild(btn);
         ol.appendChild(li);
@@ -2819,9 +2879,9 @@ function pluralRole(r) {
   }
   function unitLabel(uid, preferId) {
     var members = G.units[uid].members;
-    if (preferId && members.indexOf(preferId) >= 0) return model.people.get(preferId).name;
-    var names = members.map(function (m) { return model.people.get(m).name; }).filter(function (n) { return !isPlaceholderName(n); });
-    if (!names.length) names = members.map(function (m) { return model.people.get(m).name; });
+    if (preferId && members.indexOf(preferId) >= 0) return displayName(model.people.get(preferId));
+    var names = members.map(function (m) { return displayName(model.people.get(m)); }).filter(function (n) { return !isPlaceholderName(n); });
+    if (!names.length) names = members.map(function (m) { return displayName(model.people.get(m)); });
     return names.join(" & ");
   }
   function updateCrumbs() {
@@ -2843,7 +2903,7 @@ function pluralRole(r) {
         var blood = members.filter(function (m) { return anc.has(m); });
         if (blood.length) {
           target = blood[0];
-          var bn = blood.map(function (m) { return model.people.get(m).name; }).filter(function (n) { return !isPlaceholderName(n); });
+          var bn = blood.map(function (m) { return displayName(model.people.get(m)); }).filter(function (n) { return !isPlaceholderName(n); });
           if (bn.length) label = bn.join(" & ");
         }
       }
@@ -2947,9 +3007,9 @@ function pluralRole(r) {
     var sc = scopeFor(state.side);
     listData = model.order.filter(function (id) { return inSide(id, state.side); }).sort(function (a, b) {
       // unnamed ("?") people go last in the default name order
-      var ua = isPlaceholderName(model.people.get(a).name) ? 1 : 0, ub = isPlaceholderName(model.people.get(b).name) ? 1 : 0;
+      var ua = isPlaceholderName(displayName(model.people.get(a))) ? 1 : 0, ub = isPlaceholderName(displayName(model.people.get(b))) ? 1 : 0;
       if (ua !== ub) return ua - ub;
-      var x = fold(model.people.get(a).name), y = fold(model.people.get(b).name);
+      var x = fold(displayName(model.people.get(a))), y = fold(displayName(model.people.get(b)));
       return x < y ? -1 : x > y ? 1 : 0;
     }).map(function (id) {
       var p = model.people.get(id);
@@ -2958,9 +3018,9 @@ function pluralRole(r) {
       var died = p.living ? "" : p.death.date;
       var lines = (sc.personLines.get(id) || []).map(function (k) { return sc.lineByKey.get(k).name; });
       return {
-        id: id, name: p.name, born: born, died: died, age: age, birthplace: p.birth.place, lines: lines.join(", "),
+        id: id, name: displayName(p), nee: neeText(p), born: born, died: died, age: age, birthplace: p.birth.place, lines: lines.join(", "),
         bornY: yearOf(born), diedY: yearOf(died), ageN: (function () { var m = /\d+/.exec(age); return m ? +m[0] : null; })(),
-        hay: fold([p.name].concat(p.aka).join(" ")), lineKeys: sc.personLines.get(id) || [], living: p.living
+        hay: fold(searchStrings(p).join(" ")), lineKeys: sc.personLines.get(id) || [], living: p.living
       };
     });
   }
@@ -3040,6 +3100,7 @@ function pluralRole(r) {
         var v = r[c.key];
         if (c.key === "died" && r.living) v = "";
         var cell = h("span", { "class": "lcol lcol-" + c.key, role: "cell", text: v });
+        if (c.key === "name" && r.nee) cell.appendChild(h("span", { "class": "nee-inline", text: r.nee }));
         if (c.key === "name" && r.living) cell.appendChild(h("span", { "class": "living-tag", text: "Living" }));
         row.appendChild(cell);
       });
