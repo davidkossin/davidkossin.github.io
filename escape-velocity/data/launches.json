@@ -1,23 +1,23 @@
 {
-  "updated": "2026-12-09T21:24:15Z",
+  "updated": "2026-12-10T10:31:16Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
     {
       "id": "269aaac7-1875-4fd8-88df-dadfdea16c50",
-      "name": "Long March 4B | Unknown Payload",
-      "slug": "long-march-4b-unknown-payload",
-      "net": "2026-12-09T23:25:00Z",
+      "name": "Long March 4B | Yaogan 56-22 to 27",
+      "slug": "long-march-4b-yaogan-56-22-to-27",
+      "net": "2026-12-09T23:27:00Z",
       "window_start": "2026-12-09T23:19:00Z",
       "window_end": "2026-12-09T23:41:00Z",
       "status": {
-        "id": 1,
-        "name": "Go for Launch",
-        "abbrev": "Go"
+        "id": 3,
+        "name": "Launch Successful",
+        "abbrev": "Success"
       },
       "net_precision": {
-        "abbrev": "HR",
-        "name": "Hour"
+        "abbrev": "MIN",
+        "name": "Minute"
       },
       "provider": "China Aerospace Science and Technology Corporation",
       "provider_abbrev": "CASC",
@@ -29,11 +29,11 @@
         "diameter_m": 3.35
       },
       "mission": {
-        "name": "Unknown Payload",
-        "type": "Unknown",
-        "description": "Details TBD.",
-        "orbit": "Unknown",
-        "orbit_abbrev": "N/A"
+        "name": "Yaogan 56-22 to 27",
+        "type": "Government/Top Secret",
+        "description": "6 Chinese military “remote sensing” satellite of unknown purposes.",
+        "orbit": "Low Earth Orbit",
+        "orbit_abbrev": "LEO"
       },
       "pad": {
         "name": "Launch Area 94 (SLS-2 / 603)",
