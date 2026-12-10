@@ -411,6 +411,26 @@ for pid, birth in living_birth.items():
     if n_person:
         redacted_people.add(pid); redacted_dates += n_person
 index["people"] = [index_people_by_id.get(str(p.get("id")), p) for p in index_people]
+
+# ---------- private records (ft13) ----------
+# A person with "private": true publishes as name only: id + name, the structural links
+# (parents, spouses, children) and the family-line tags ("lines", needed so the person stays in
+# their family section). Everything else (sex, dates, places, living flag, alt names, birth/married
+# names, bio, facts, photos, sources, spouseInfo) is removed from both published files, and nothing
+# else in the data may mention the person beyond those structural links.
+PRIVATE_KEEP = ("id", "name", "parents", "spouses", "children", "lines")
+private_ids = {str(p.get("id")) for p in people if isinstance(p, dict) and (p.get("private") is True or str(p.get("private")).lower() == "true")}
+if private_ids:
+    new_index = []
+    for p in index["people"]:
+        if isinstance(p, dict) and str(p.get("id")) in private_ids:
+            p = {k: p[k] for k in PRIVATE_KEEP if k in p}
+        new_index.append(p)
+    index["people"] = new_index
+    for pid in private_ids:
+        detail_people.pop(pid, None)
+    print("Private records published as name only: %d (%s)" % (len(private_ids), ", ".join(sorted(private_ids))))
+
 dump_min(details, os.path.join(stage, "details.json"))
 # Version the details URL with a short content hash so browsers (details.json: max-age=600) fetch the
 # new file right after a publish instead of a cached copy.
@@ -544,6 +564,23 @@ if verify_fail:
     sys.exit(1)
 print("Privacy verification passed: 0 living birth dates in the living people's own records (%d living people checked, %d with a full birth date; %d hits in other records reported as warnings)." % (
     len(living_birth), len(full_births), len(verify_warn)))
+
+# ft13: private records must be name only in the staged output
+if private_ids:
+    priv_fail = []
+    _idx = {str(p.get("id")): p for p in json.load(open(os.path.join(stage, "tree.json"), encoding="utf-8"))["people"]}
+    _det = json.load(open(os.path.join(stage, "details.json"), encoding="utf-8"))["people"]
+    for pid in sorted(private_ids):
+        rec = _idx.get(pid)
+        if rec is None:
+            priv_fail.append("private person %s missing from tree.json" % pid); continue
+        extra = sorted(set(rec) - set(PRIVATE_KEEP))
+        if extra: priv_fail.append("private person %s still has %s in tree.json" % (pid, ", ".join(extra)))
+        if pid in _det: priv_fail.append("private person %s still has details in details.json" % pid)
+    if priv_fail:
+        for m in priv_fail: print("  ERROR: " + m)
+        raise SystemExit("Private-record verification failed; nothing published.")
+    print("Private-record verification passed: %d private record(s) are name + structural links + lines only." % len(private_ids))
 
 if total > 80 * 1048576: print("  warn:  photos exceed 80 MiB; consider smaller images (GitHub Pages limit is 1 GB total)")
 for w in warnings: print("  warn:  " + w)

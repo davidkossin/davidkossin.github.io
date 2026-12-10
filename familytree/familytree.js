@@ -1171,7 +1171,7 @@
   }
   function goToPerson(id, focusPanel) {
     if (!model.people.has(id)) return;
-    if (!state.wide && !inSide(id, state.side)) moveToSide(state.side === "k" ? "f" : "k");
+    if (!state.wide && !inSide(id, state.side)) { var os = otherSideFor([id], true); if (os) moveToSide(os); }
     var changed = ensureInScope(id);
     if (revealPerson(id) || !current.pos.has(id) || changed) { current = computeLayout(); render(); updateCount(); }
     select(id, focusPanel);
@@ -1281,7 +1281,7 @@
     var wrap = h("div", { "class": "menu-side" });
     wrap.appendChild(h("div", { "class": "menu-label", id: "ft-menu-family-label", text: "Family" }));
     var seg = h("div", { "class": "side-switch", role: "group", "aria-labelledby": "ft-menu-family-label" });
-    [["k", "Kossin"], ["f", "Farrington"]].forEach(function (x) {
+    SIDE_LIST.filter(function (x) { return x[0] !== "c" || hasCarney; }).forEach(function (x) {
       var b = h("button", { type: "button", "class": "sd-btn", "data-side": x[0], title: x[1], text: x[1] });
       seg.appendChild(b);
     });
@@ -1762,7 +1762,8 @@
     "unknown-otter": "Otter",
     "gussie-schmier-1904": "Itzkowitz",
     "george-ernest-farrington-1873": "Farrington",
-    "elizabeth-albeck-unknown": "Veizer"
+    "elizabeth-albeck-unknown": "Veizer",
+    "robert-b-carney-iii": "Carney"   // ft13: otherwise the fallback would read "III"
   };
   function overrideFor(members) {
     for (var i = 0; i < members.length; i++) if (LINE_NAME_OVERRIDES[members[i]]) return LINE_NAME_OVERRIDES[members[i]];
@@ -1871,18 +1872,40 @@
   // A person is on the Farrington side when their "lines" tag includes Farrington, and on the Kossin
   // side when they are not tagged Farrington (untagged people count as Kossin) or are also tagged Kossin
   // (the bridge people appear on both sides).
-  var sideSets = { k: null, f: null }, hasSides = false;
+  // ft13: third family, Carney (side=c). People tagged lines: ["Carney"]; if nobody is tagged yet,
+  // Rob (robert-b-carney-iii) is the Carney root. The spouses of Carney people join the Carney side
+  // (Jill, his wife, is a bridge person like the Kossin / Farrington bridges). Kossin and Farrington
+  // membership is unchanged.
+  var sideSets = { k: null, f: null, c: null }, hasSides = false, hasCarney = false;
+  var CARNEY_FALLBACK_ROOT = "robert-b-carney-iii";
+  var SIDE_LIST = [["k", "Kossin"], ["f", "Farrington"], ["c", "Carney"]];
+  function normSide(v) { return v === "f" ? "f" : (v === "c" && hasCarney ? "c" : "k"); }
+  function hashSide() {
+    var m = /(?:^|&)side=([^&]*)/.exec((location.hash || "").replace(/^#/, ""));
+    return m ? m[1] : null;
+  }
   var SCOPES = {};      // "k" | "f" | "x" (everyone) -> { set, G, LINES, lineByKey, personLines, lineStructs, lineSaved }
   var curScope = "k";
   function buildSides() {
     var f = new Set(), k = new Set();
     model.order.forEach(function (id) {
       var L = model.people.get(id).lines, isF = L.indexOf("Farrington") >= 0, isK = L.indexOf("Kossin") >= 0;
+      var isC = L.indexOf("Carney") >= 0;
       if (isF) f.add(id);
-      if (!isF || isK) k.add(id);
+      // ft13: people tagged only Carney belong to the Carney family, not to Kossin
+      if ((!isF || isK) && !(isC && !isF && !isK)) k.add(id);
     });
     hasSides = f.size > 0;
-    sideSets = hasSides ? { k: k, f: f } : { k: null, f: null };
+    var c = new Set();
+    model.order.forEach(function (id) {
+      if (model.people.get(id).lines.indexOf("Carney") >= 0) c.add(id);
+    });
+    if (!c.size && model.people.has(CARNEY_FALLBACK_ROOT)) c.add(CARNEY_FALLBACK_ROOT);
+    Array.from(c).forEach(function (id) {
+      model.people.get(id).spouses.forEach(function (sp) { if (model.people.has(sp)) c.add(sp); });
+    });
+    hasCarney = c.size > 0;
+    sideSets = { k: hasSides ? k : null, f: hasSides ? f : null, c: hasCarney ? c : null };
     SCOPES = {};
   }
   function inSide(id, side) { var set = sideSets[side]; return !set || set.has(id); }
@@ -2302,15 +2325,16 @@ function pluralRole(r) {
   /* ---------- side switch (Kossin side / Farrington side) ---------- */
   var SIDE_KEY = "ft-side";
   var sideDesk = document.getElementById("ft-side-d");
-  function storedSide() { try { return localStorage.getItem(SIDE_KEY) === "f" ? "f" : "k"; } catch (e) { return "k"; } }
+  function storedSide() { try { return normSide(localStorage.getItem(SIDE_KEY)); } catch (e) { return "k"; } }
   function initialSide() {
-    var m = /(?:^|&)side=([^&]*)/.exec((location.hash || "").replace(/^#/, ""));
-    if (m) return m[1] === "f" ? "f" : "k";
+    var m = hashSide();
+    if (m !== null) return normSide(m);
     return storedSide();
   }
   function syncSideButtons() {
-    sideDesk.hidden = !hasSides;
+    sideDesk.hidden = !(hasSides || hasCarney);
     document.querySelectorAll(".sd-btn[data-side]").forEach(function (b) {
+      if (b.getAttribute("data-side") === "c") b.hidden = !hasCarney;
       var on = b.getAttribute("data-side") === state.side;
       b.setAttribute("aria-pressed", on ? "true" : "false");
       b.classList.toggle("active", on);
@@ -2330,7 +2354,7 @@ function pluralRole(r) {
   // Switch sides from the switch (or a shared link): each side opens on its own family-line picker.
   function setSide(side, opts) {
     opts = opts || {};
-    side = side === "f" && hasSides ? "f" : "k";
+    side = normSide(side);
     var changed = side !== state.side || state.wide;
     state.side = side; state.wide = false;
     syncSideButtons();
@@ -2367,13 +2391,25 @@ function pluralRole(r) {
     activateScope(state.side);
     resetForScope();
   }
+  // ft13: the first other side (in Kossin, Farrington, Carney order) that holds all (or, with any=true,
+  // any) of the ids. With two sides this is exactly the old "the other side".
+  function otherSideFor(ids, any) {
+    var order = ["k", "f", "c"];
+    for (var i = 0; i < order.length; i++) {
+      var sd = order[i];
+      if (sd === state.side || !sideSets[sd]) continue;
+      var hit = any ? ids.some(function (id) { return inSide(id, sd); }) : ids.every(function (id) { return inSide(id, sd); });
+      if (hit) return sd;
+    }
+    return null;
+  }
   function ensureScopeFor(ids) {
     if (!hasSides || state.wide) return;
     var rel = state.rel;
     if (ids.every(function (id) { return inSide(id, state.side); })) return;
-    var other = state.side === "k" ? "f" : "k";
+    var other = otherSideFor(ids, false);
     var keep = state.rel;
-    if (ids.every(function (id) { return inSide(id, other); })) moveToSide(other); else enterWide();
+    if (other) moveToSide(other); else enterWide();
     state.rel = keep; if (relateEl.hidden) relateEl.hidden = false;
   }
   document.addEventListener("click", function (e) {
@@ -2397,7 +2433,7 @@ function pluralRole(r) {
       return out;
     }
     var q = new URLSearchParams(raw);
-    if (q.has("side")) out.side = q.get("side") === "f" && hasSides ? "f" : "k";
+    if (q.has("side")) out.side = normSide(q.get("side"));
     var line = q.get("line");
     if (line === "all" || (line && scopeFor(out.side || state.side).lineByKey.has(line))) out.line = line;
     var p = q.get("p"); if (p && model.people.has(p)) out.p = p;
@@ -2424,7 +2460,7 @@ function pluralRole(r) {
     if (state.rel) parts.push("rel=" + encodeURIComponent(state.rel[0]) + "~" + encodeURIComponent(state.rel[1]));
     if (state.view === "list") parts.push("view=list");
     parts.push("layout=" + state.layout);   // ft12: every link the app writes carries its layout
-    if (state.side === "f") parts.push("side=f");
+    if (state.side === "f" || state.side === "c") parts.push("side=" + state.side);
     return parts.length ? "#" + parts.join("&") : "";
   }
   function syncUrl(push) {
@@ -2491,7 +2527,7 @@ function pluralRole(r) {
     }
     lastWrittenHash = location.hash;
     updateCrumbs();
-    if ((initial && !/(?:^|&)layout=[hv](?:&|$)/.test((location.hash || "").replace(/^#/, ""))) || (state.side === "f") !== /(?:^|&)side=f(?:&|$)/.test((location.hash || "").replace(/^#/, ""))) syncUrl(false);
+    if ((initial && !/(?:^|&)layout=[hv](?:&|$)/.test((location.hash || "").replace(/^#/, ""))) || (state.side !== "k") !== /(?:^|&)side=[fc](?:&|$)/.test((location.hash || "").replace(/^#/, "")) || ((state.side !== "k") && hashSide() !== state.side)) syncUrl(false);
   }
   function hidePanelOnly() {
     panel.classList.remove("open"); panel.setAttribute("aria-hidden", "true");
