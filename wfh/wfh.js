@@ -15,6 +15,7 @@
     { id: "car_issue", label: "Car Issue / Maintenance" },
     { id: "migraine", label: "Migraine" },
     { id: "sick", label: "Sick" },
+    { id: "partner_sick", label: "Partner Sick" },
     { id: "airport", label: "Airport Pickup/Drop-off" },
     { id: "none", label: "None: Comes In Every Day" },
     { id: "other", label: "Other" },
