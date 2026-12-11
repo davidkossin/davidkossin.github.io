@@ -19,18 +19,28 @@
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SRC="${FT_SRC:-/workspace/familytree}"
-DRY=0; PUSH=1; MSG=""
+DRY=0; PUSH=1; MSG=""; SUB=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --dry-run) DRY=1; PUSH=0 ;;
     --no-push) PUSH=0 ;;
+    --sub) shift; SUB="${1:-}" ;;
     -m|--message) shift; MSG="${1:-}" ;;
     -h|--help) sed -n '2,12p' "${BASH_SOURCE[0]}"; exit 0 ;;
     *) echo "Unknown option: $1" >&2; exit 2 ;;
   esac
   shift
 done
+
+if [ -n "$SUB" ]; then
+  [[ "$SUB" =~ ^[a-z0-9-]+$ ]] || { echo "Invalid --sub name: $SUB" >&2; exit 2; }
+  SRC="${FT_SRC:-/workspace/familytree/$SUB}"
+  REL="familytree/$SUB"
+else
+  SRC="${FT_SRC:-/workspace/familytree}"
+  REL="familytree"
+fi
+DEST="$REPO/$REL"
 
 command -v python3 >/dev/null || { echo "python3 is required" >&2; exit 1; }
 [ -f "$SRC/tree.json" ] || { echo "Missing $SRC/tree.json" >&2; exit 1; }
@@ -39,7 +49,7 @@ command -v python3 >/dev/null || { echo "python3 is required" >&2; exit 1; }
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 
-python3 - "$SRC" "$STAGE" "$REPO/familytree" <<'PY'
+python3 - "$SRC" "$STAGE" "$DEST" <<'PY'
 import json, os, shutil, sys
 
 src, stage, dest = sys.argv[1:4]
@@ -621,7 +631,6 @@ PY
 
 if [ "$DRY" = 1 ]; then echo "Dry run: validated only; repo not modified."; exit 0; fi
 
-DEST="$REPO/familytree"
 mkdir -p "$DEST/photos"
 cp "$STAGE/tree.json" "$DEST/tree.json"
 cp "$STAGE/details.json" "$DEST/details.json"
@@ -633,17 +642,21 @@ else
 fi
 
 cd "$REPO"
-git add -A familytree/tree.json familytree/details.json familytree/photos
-if git diff --cached --quiet -- familytree/tree.json familytree/details.json familytree/photos; then
+PATHS=("$REL/tree.json" "$REL/details.json")
+if [ -n "$(find "$DEST/photos" -mindepth 1 -print -quit 2>/dev/null)" ] || [ -n "$(git ls-files "$REL/photos")" ]; then
+  PATHS+=("$REL/photos")
+fi
+git add -A "${PATHS[@]}"
+if git diff --cached --quiet -- "${PATHS[@]}"; then
   echo "No changes to publish."; exit 0
 fi
-N="$(python3 -c "import json;print(len(json.load(open('familytree/tree.json'))['people']))")"
-git commit -q -m "${MSG:-familytree: update data ($N people)}" -- familytree/tree.json familytree/details.json familytree/photos
+N="$(python3 -c "import json,sys;print(len(json.load(open(sys.argv[1]))['people']))" "$REL/tree.json")"
+git commit -q -m "${MSG:-$REL: update data ($N people)}" -- "${PATHS[@]}"
 git --no-pager log -1 --oneline
 if [ "$PUSH" = 1 ]; then
   out="$(git pull --rebase --autostash 2>&1)" || { echo "$out"; echo "git pull --rebase failed; not pushed." >&2; exit 1; }
   out="$(git push 2>&1)" || { echo "$out"; echo "git push failed." >&2; exit 1; }
-  echo "Pushed. Live in about a minute: https://dkossin.com/familytree/"
+  echo "Pushed. Live in about a minute: https://dkossin.com/$REL/"
 else
   echo "Committed locally; not pushed (--no-push)."
 fi
