@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T05:59:06Z",
+  "updated": "2026-12-11T23:45:04Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
@@ -53,17 +53,17 @@
       "id": "a2987e9d-6996-4d39-a386-4de61b3f122d",
       "name": "Angara 1.2 | Kosmos (Unknown Payload)",
       "slug": "angara-12-kosmos-unknown-payload",
-      "net": "2026-12-11T06:00:00Z",
+      "net": "2026-12-11T13:30:00Z",
       "window_start": "2026-12-11T06:00:00Z",
       "window_end": "2026-12-11T21:00:00Z",
       "status": {
-        "id": 1,
-        "name": "Go for Launch",
-        "abbrev": "Go"
+        "id": 3,
+        "name": "Launch Successful",
+        "abbrev": "Success"
       },
       "net_precision": {
-        "abbrev": "DAY",
-        "name": "Day"
+        "abbrev": "HR",
+        "name": "Hour"
       },
       "provider": "Russian Space Forces",
       "provider_abbrev": "VKS",
@@ -90,8 +90,8 @@
       "webcasts": [],
       "webcast_live": false,
       "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193449.jpeg",
-        "credit": null
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/angara_1.2_-_ko_image_thumbnail_20261211063000.jpeg",
+        "credit": "Russian Ministry of Defense"
       },
       "probability": null
     },
@@ -103,13 +103,13 @@
       "window_start": "2026-12-11T14:00:00Z",
       "window_end": "2026-12-11T15:20:00Z",
       "status": {
-        "id": 1,
-        "name": "Go for Launch",
-        "abbrev": "Go"
+        "id": 3,
+        "name": "Launch Successful",
+        "abbrev": "Success"
       },
       "net_precision": {
-        "abbrev": "MIN",
-        "name": "Minute"
+        "abbrev": "SEC",
+        "name": "Second"
       },
       "provider": "SpaceX",
       "provider_abbrev": "SpX",
@@ -135,8 +135,8 @@
       "vandenberg": true,
       "webcasts": [
         {
-          "url": "https://www.youtube.com/watch?v=DJYyO35gLOk",
-          "title": "GO! - SpaceX - Falcon 9 - NROL-53 - SLC-4E - Vandenberg Space Force Base, CA - Space Affairs Live",
+          "url": "https://www.youtube.com/watch?v=wTJnX7n0Vss",
+          "title": "SpaceX NROL-53",
           "type": "Unofficial Re-stream"
         },
         {
@@ -161,9 +161,9 @@
       "id": "548df42c-ae26-4cc9-921a-f0042941911a",
       "name": "Electron | BlackSky Gen-3 6",
       "slug": "electron-blacksky-gen-3-6",
-      "net": "2026-12-12T12:45:00Z",
-      "window_start": "2026-12-12T12:45:00Z",
-      "window_end": "2026-12-12T14:35:00Z",
+      "net": "2026-12-13T12:15:00Z",
+      "window_start": "2026-12-13T12:15:00Z",
+      "window_end": "2026-12-13T14:35:00Z",
       "status": {
         "id": 1,
         "name": "Go for Launch",
@@ -246,6 +246,11 @@
           "url": "https://www.youtube.com/watch?v=UBjU6bTe1iw",
           "title": "GO! - SpaceX - Falcon 9 - USSF-321 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
           "type": "Unofficial Re-stream"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=xLMwPl33QMU",
+          "title": "SpaceX Launches Falcon 9 with USSF-321",
+          "type": "Unofficial Webcast"
         },
         {
           "url": "https://x.com/i/broadcasts/2OdEeKlkKOygBk",
@@ -791,52 +796,6 @@
       "webcast_live": false,
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
-        "credit": "SpaceX"
-      },
-      "probability": null
-    },
-    {
-      "id": "56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49",
-      "name": "Falcon 9 Block 5 | NROL-195",
-      "slug": "falcon-9-block-5-nrol-195",
-      "net": "2026-12-31T00:00:00Z",
-      "window_start": "2026-12-31T00:00:00Z",
-      "window_end": "2026-12-31T00:00:00Z",
-      "status": {
-        "id": 2,
-        "name": "To Be Determined",
-        "abbrev": "TBD"
-      },
-      "net_precision": {
-        "abbrev": "M",
-        "name": "Month"
-      },
-      "provider": "SpaceX",
-      "provider_abbrev": "SpX",
-      "vehicle": {
-        "name": "Falcon 9 Block 5",
-        "family": "falcon9",
-        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
-        "length_m": 70.0,
-        "diameter_m": 3.65
-      },
-      "mission": {
-        "name": "NROL-195",
-        "type": "Government/Top Secret",
-        "description": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
-        "orbit": "Low Earth Orbit",
-        "orbit_abbrev": "LEO"
-      },
-      "pad": {
-        "name": "Space Launch Complex 4E",
-        "location": "Vandenberg SFB, CA, USA",
-        "country_code": "US"
-      },
-      "vandenberg": true,
-      "webcasts": [],
-      "webcast_live": false,
-      "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_thumbnail_20241024165957.jpeg",
         "credit": "SpaceX"
       },
       "probability": null
@@ -1419,6 +1378,52 @@
         "name": "Leidos-4",
         "type": null,
         "description": "HASTE | Leidos-4",
+        "orbit": null,
+        "orbit_abbrev": null
+      },
+      "pad": {
+        "name": "Rocket Lab Launch Complex 2 (Launch Area 0 C)",
+        "location": "Wallops Flight Facility, Virginia, USA",
+        "country_code": "US"
+      },
+      "vandenberg": false,
+      "webcasts": [],
+      "webcast_live": false,
+      "image": {
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
+        "credit": null
+      },
+      "probability": null
+    },
+    {
+      "id": "71489c66-8ecd-4610-9847-3620a543fd75",
+      "name": "HASTE | Leidos-5",
+      "slug": "haste-leidos-5",
+      "net": "2026-12-31T00:00:00Z",
+      "window_start": "2026-12-31T00:00:00Z",
+      "window_end": "2026-12-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "name": "To Be Determined",
+        "abbrev": "TBD"
+      },
+      "net_precision": {
+        "abbrev": "Y",
+        "name": "Year"
+      },
+      "provider": "Rocket Lab",
+      "provider_abbrev": "RL",
+      "vehicle": {
+        "name": "Electron",
+        "family": "electron",
+        "description": "Electron is a two-stage orbital expendable launch vehicle (with an optional third stage) developed by the American aerospace company Rocket Lab. Electron is a small-lift launch vehicle designed to launch small satellites and cubesats to sun-synchronous orbit and low earth orbit. The Electron is the first orbital class rocket to use electric-pump-fed engines, powered by the 9 Rutherford engines on the first stage. It is also used as a suborbital testbed (called HASTE) for hypersonics research.",
+        "length_m": 18.0,
+        "diameter_m": 1.2
+      },
+      "mission": {
+        "name": "Leidos-5",
+        "type": null,
+        "description": "HASTE | Leidos-5",
         "orbit": null,
         "orbit_abbrev": null
       },
