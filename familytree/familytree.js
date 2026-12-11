@@ -1934,19 +1934,34 @@
       });
     });
   }
+  // People whose own parents are not in the tree, but whose spouse's parents are, so their couple unit
+  // is not a graph root — list them here so their surname still appears as a family line until their own
+  // parents are added.
+  var EXTRA_LINE_ROOTS = ["robert-morrell-simmons"];
   // Lines are computed per scope (a side, or everyone): the structure sc.G and the people in sc.set.
   function computeLines(sc) {
     var people = model.people, Gs = sc.G, inS = function (id) { return !sc.set || sc.set.has(id); };
     var lines = [], byKey = new Map(), pl = new Map();
-    (Gs.lineRoots || Gs.roots).forEach(function (r) {
+    var rootsList = (Gs.lineRoots || Gs.roots).slice();
+    EXTRA_LINE_ROOTS.forEach(function (id) {
+      if (!people.has(id) || !inS(id)) return;
+      if (people.get(id).parents.some(inS)) return;
+      var u = Gs.unitOf.get(id);
+      if (u != null && rootsList.indexOf(u) < 0) rootsList.push(u);
+    });
+    rootsList.forEach(function (r) {
       var members = Gs.units[r].members;
       var set = new Set(members), q = members.slice();
       // ft14: possible ancestors above this line root belong to the line too
-      var up = Gs.units[r].parentUnits.slice();
+      var up = Gs.units[r].parentUnits.filter(function (pu) {
+        return Gs.units[pu].members.every(function (m) { return people.get(m).possible; });
+      });
       while (up.length) {
         var pu = up.pop();
         Gs.units[pu].members.forEach(function (m) { if (inS(m) && !set.has(m)) set.add(m); });
-        Gs.units[pu].parentUnits.forEach(function (x) { if (up.indexOf(x) < 0) up.push(x); });
+        Gs.units[pu].parentUnits.forEach(function (x) {
+          if (up.indexOf(x) < 0 && Gs.units[x].members.every(function (m) { return people.get(m).possible; })) up.push(x);
+        });
       }
       // ft14: possible siblings/relatives below those possible ancestors (e.g. William's possible brothers) join the line
       Array.from(set).forEach(function (x) {
