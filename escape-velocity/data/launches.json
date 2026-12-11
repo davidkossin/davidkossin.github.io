@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-10T10:31:16Z",
+  "updated": "2026-12-11T05:59:06Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
     {
-      "id": "269aaac7-1875-4fd8-88df-dadfdea16c50",
-      "name": "Long March 4B | Yaogan 56-22 to 27",
-      "slug": "long-march-4b-yaogan-56-22-to-27",
-      "net": "2026-12-09T23:27:00Z",
-      "window_start": "2026-12-09T23:19:00Z",
-      "window_end": "2026-12-09T23:41:00Z",
+      "id": "4fa7ff46-0475-41a1-ab4b-3eeea7386f54",
+      "name": "Long March 4B | Gaofen 7-02",
+      "slug": "long-march-4b-gaofen-7-02",
+      "net": "2026-12-11T03:11:00Z",
+      "window_start": "2026-12-11T03:03:00Z",
+      "window_end": "2026-12-11T03:31:00Z",
       "status": {
         "id": 3,
         "name": "Launch Successful",
@@ -29,15 +29,15 @@
         "diameter_m": 3.35
       },
       "mission": {
-        "name": "Yaogan 56-22 to 27",
-        "type": "Government/Top Secret",
-        "description": "6 Chinese military “remote sensing” satellite of unknown purposes.",
-        "orbit": "Low Earth Orbit",
-        "orbit_abbrev": "LEO"
+        "name": "Gaofen 7-02",
+        "type": "Earth Science",
+        "description": "Gaofen 7-02 is an optical satellite for mapping purposes for the National Administration of Surveying, Mapping, and Geoinformation of China (NASMG). It is similar to the earlier Gaofen 7.",
+        "orbit": "Sun-Synchronous Orbit",
+        "orbit_abbrev": "SSO"
       },
       "pad": {
-        "name": "Launch Area 94 (SLS-2 / 603)",
-        "location": "Jiuquan Satellite Launch Center, People's Republic of China",
+        "name": "Launch Complex 9",
+        "location": "Taiyuan Satellite Launch Center, People's Republic of China",
         "country_code": "CN"
       },
       "vandenberg": false,
@@ -50,12 +50,58 @@
       "probability": null
     },
     {
+      "id": "a2987e9d-6996-4d39-a386-4de61b3f122d",
+      "name": "Angara 1.2 | Kosmos (Unknown Payload)",
+      "slug": "angara-12-kosmos-unknown-payload",
+      "net": "2026-12-11T06:00:00Z",
+      "window_start": "2026-12-11T06:00:00Z",
+      "window_end": "2026-12-11T21:00:00Z",
+      "status": {
+        "id": 1,
+        "name": "Go for Launch",
+        "abbrev": "Go"
+      },
+      "net_precision": {
+        "abbrev": "DAY",
+        "name": "Day"
+      },
+      "provider": "Russian Space Forces",
+      "provider_abbrev": "VKS",
+      "vehicle": {
+        "name": "Angara 1.2",
+        "family": "generic",
+        "description": "The Angara 1.2 is the base launcher for the Angara launch family that uses a modular approach to create multiple launch vehicle configurations for various mission requirements. The Angara 1.2 consists of a standard Universal Rocket Module for the core stage and either a modified Block I Upper Stage or a Briz-KM upper stage.",
+        "length_m": 41.5,
+        "diameter_m": 2.9
+      },
+      "mission": {
+        "name": "Kosmos (Unknown Payload)",
+        "type": "Government/Top Secret",
+        "description": "Classified satellite(s) for the Russian military.",
+        "orbit": "Sun-Synchronous Orbit",
+        "orbit_abbrev": "SSO"
+      },
+      "pad": {
+        "name": "35/1",
+        "location": "Plesetsk Cosmodrome, Russian Federation",
+        "country_code": "RU"
+      },
+      "vandenberg": false,
+      "webcasts": [],
+      "webcast_live": false,
+      "image": {
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193449.jpeg",
+        "credit": null
+      },
+      "probability": null
+    },
+    {
       "id": "8fca9e92-5fe8-405e-8713-a4c9ccff9c95",
       "name": "Falcon 9 Block 5 | NROL-53",
       "slug": "falcon-9-block-5-nrol-53",
-      "net": "2026-12-10T14:00:00Z",
-      "window_start": "2026-12-10T14:00:00Z",
-      "window_end": "2026-12-10T15:20:00Z",
+      "net": "2026-12-11T14:00:00Z",
+      "window_start": "2026-12-11T14:00:00Z",
+      "window_end": "2026-12-11T15:20:00Z",
       "status": {
         "id": 1,
         "name": "Go for Launch",
@@ -89,7 +135,17 @@
       "vandenberg": true,
       "webcasts": [
         {
-          "url": "https://x.com/i/broadcasts/2kEKJMMMkmNnPq",
+          "url": "https://www.youtube.com/watch?v=DJYyO35gLOk",
+          "title": "GO! - SpaceX - Falcon 9 - NROL-53 - SLC-4E - Vandenberg Space Force Base, CA - Space Affairs Live",
+          "type": "Unofficial Re-stream"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=pWOkk3kEZ-c",
+          "title": "Live: SpaceX Falcon 9 rocket launches secret mission for U.S. spy satellite agency from California",
+          "type": "Unofficial Webcast"
+        },
+        {
+          "url": "https://x.com/i/broadcasts/2rJRYjqaenZgAn",
           "title": "NROL-53 Mission",
           "type": "Official Webcast"
         }
@@ -102,58 +158,12 @@
       "probability": null
     },
     {
-      "id": "4fa7ff46-0475-41a1-ab4b-3eeea7386f54",
-      "name": "Long March 4B | Unknown Payload",
-      "slug": "long-march-4b-unknown-payload-2",
-      "net": "2026-12-11T03:10:00Z",
-      "window_start": "2026-12-11T03:03:00Z",
-      "window_end": "2026-12-11T03:31:00Z",
-      "status": {
-        "id": 1,
-        "name": "Go for Launch",
-        "abbrev": "Go"
-      },
-      "net_precision": {
-        "abbrev": "HR",
-        "name": "Hour"
-      },
-      "provider": "China Aerospace Science and Technology Corporation",
-      "provider_abbrev": "CASC",
-      "vehicle": {
-        "name": "Long March 4B",
-        "family": "long-march",
-        "description": "The Long March 4B (Chinese: 长征四号乙火箭), also known as the Chang Zheng 4B, CZ-4B and LM-4B is a Chinese orbital carrier rocket. Launched from Launch Complex 1 at the Taiyuan Satellite Launch Center, it is a 3-stage rocket, used mostly to place satellites into low Earth and sun synchronous orbits.",
-        "length_m": 44.1,
-        "diameter_m": 3.35
-      },
-      "mission": {
-        "name": "Unknown Payload",
-        "type": "Unknown",
-        "description": "Details TBD.",
-        "orbit": "Unknown",
-        "orbit_abbrev": "N/A"
-      },
-      "pad": {
-        "name": "Launch Complex 9",
-        "location": "Taiyuan Satellite Launch Center, People's Republic of China",
-        "country_code": "CN"
-      },
-      "vandenberg": false,
-      "webcasts": [],
-      "webcast_live": false,
-      "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_4b_l_image_thumbnail_20251209044052.jpeg",
-        "credit": "CASC"
-      },
-      "probability": null
-    },
-    {
       "id": "548df42c-ae26-4cc9-921a-f0042941911a",
       "name": "Electron | BlackSky Gen-3 6",
       "slug": "electron-blacksky-gen-3-6",
-      "net": "2026-12-11T13:15:00Z",
-      "window_start": "2026-12-11T13:15:00Z",
-      "window_end": "2026-12-11T14:35:00Z",
+      "net": "2026-12-12T12:45:00Z",
+      "window_start": "2026-12-12T12:45:00Z",
+      "window_end": "2026-12-12T14:35:00Z",
       "status": {
         "id": 1,
         "name": "Go for Launch",
@@ -197,9 +207,9 @@
       "id": "204d06d4-dc38-4551-9f8b-129db30504c5",
       "name": "Falcon 9 Block 5 | USSF-321",
       "slug": "falcon-9-block-5-ussf-321",
-      "net": "2026-12-13T00:20:00Z",
-      "window_start": "2026-12-13T00:20:00Z",
-      "window_end": "2026-12-13T04:20:00Z",
+      "net": "2026-12-14T00:11:00Z",
+      "window_start": "2026-12-14T00:11:00Z",
+      "window_end": "2026-12-14T04:11:00Z",
       "status": {
         "id": 1,
         "name": "Go for Launch",
@@ -232,6 +242,11 @@
       },
       "vandenberg": true,
       "webcasts": [
+        {
+          "url": "https://www.youtube.com/watch?v=UBjU6bTe1iw",
+          "title": "GO! - SpaceX - Falcon 9 - USSF-321 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
+          "type": "Unofficial Re-stream"
+        },
         {
           "url": "https://x.com/i/broadcasts/2OdEeKlkKOygBk",
           "title": "USSF-321 Mission",
@@ -338,12 +353,58 @@
       "probability": null
     },
     {
+      "id": "987c220c-0e1f-41ed-95b4-5980efa8e907",
+      "name": "Kinetica 1 | Unknown Payload",
+      "slug": "kinetica-1-unknown-payload",
+      "net": "2026-12-15T03:15:00Z",
+      "window_start": "2026-12-15T03:11:00Z",
+      "window_end": "2026-12-15T04:26:00Z",
+      "status": {
+        "id": 1,
+        "name": "Go for Launch",
+        "abbrev": "Go"
+      },
+      "net_precision": {
+        "abbrev": "HR",
+        "name": "Hour"
+      },
+      "provider": "CAS Space",
+      "provider_abbrev": "CAS",
+      "vehicle": {
+        "name": "Kinetica 1",
+        "family": "generic",
+        "description": "Kinetica 1 (also known as Lijian-1, Chinese: 力箭一号) is a Chinese solid-propellant light launch vehicle. It is capable of placing about 2 tons into low earth orbit and 1.5 tons into sun-synchronous orbit. It is developed by CAS Space, a subsidiary of the Chinese Academy of Sciences. Kinetica 1 is a light launcher whose first stage seems to be derived from the DF-31 long-range intercontinental ballistic missile. It is 30 m high and has a diameter of 2.65 m, with a liftoff mass of 135 t. It's the largest Chinese solid propellant launcher to date, with four stages with a thrust of 200, 100, 50 and 10 tons respectively. The fairing has a diameter of 3.35 meters.",
+        "length_m": 30.0,
+        "diameter_m": 2.65
+      },
+      "mission": {
+        "name": "Unknown Payload",
+        "type": "Unknown",
+        "description": "Details TBD.",
+        "orbit": "Unknown",
+        "orbit_abbrev": "N/A"
+      },
+      "pad": {
+        "name": "Yellow Sea (launch location 6)",
+        "location": "Haiyang Oriental Spaceport",
+        "country_code": "CN"
+      },
+      "vandenberg": false,
+      "webcasts": [],
+      "webcast_live": false,
+      "image": {
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193659.png",
+        "credit": null
+      },
+      "probability": null
+    },
+    {
       "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
       "name": "Falcon 9 Block 5 | USSF-xxx (\"R-8\")",
       "slug": "falcon-9-block-5-ussf-xxx-r-8",
-      "net": "2026-12-16T02:35:00Z",
-      "window_start": "2026-12-16T02:35:00Z",
-      "window_end": "2026-12-16T06:35:00Z",
+      "net": "2026-12-17T02:21:00Z",
+      "window_start": "2026-12-17T02:21:00Z",
+      "window_end": "2026-12-17T06:21:00Z",
       "status": {
         "id": 8,
         "name": "To Be Confirmed",
@@ -380,52 +441,6 @@
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_thumbnail_20260816171423.jpeg",
         "credit": "SpaceX"
-      },
-      "probability": null
-    },
-    {
-      "id": "987c220c-0e1f-41ed-95b4-5980efa8e907",
-      "name": "Smart Dragon 3 | Unknown Payload",
-      "slug": "smart-dragon-3-unknown-payload",
-      "net": "2026-12-17T02:00:00Z",
-      "window_start": "2026-12-17T02:00:00Z",
-      "window_end": "2026-12-17T06:00:00Z",
-      "status": {
-        "id": 8,
-        "name": "To Be Confirmed",
-        "abbrev": "TBC"
-      },
-      "net_precision": {
-        "abbrev": "HR",
-        "name": "Hour"
-      },
-      "provider": "China Rocket Co. Ltd.",
-      "provider_abbrev": "CHNR",
-      "vehicle": {
-        "name": "Smart Dragon 3",
-        "family": "generic",
-        "description": "Smart Dragon-3 is a solid fuel orbital rocket designed by a subsidiary of the state-owned CASC group built for the commercial market.",
-        "length_m": 32.0,
-        "diameter_m": 2.64
-      },
-      "mission": {
-        "name": "Unknown Payload",
-        "type": "Unknown",
-        "description": "Details TBD.",
-        "orbit": "Unknown",
-        "orbit_abbrev": "N/A"
-      },
-      "pad": {
-        "name": "Rizhao offshore launch location",
-        "location": "Haiyang Oriental Spaceport",
-        "country_code": "CN"
-      },
-      "vandenberg": false,
-      "webcasts": [],
-      "webcast_live": false,
-      "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/smart_dragon_3__image_thumbnail_20240925074607.jpeg",
-        "credit": "CASC"
       },
       "probability": null
     },
@@ -467,63 +482,22 @@
         "country_code": "GF"
       },
       "vandenberg": false,
-      "webcasts": [],
-      "webcast_live": false,
-      "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
-        "credit": "ESA/CNES/Arianespace/ArianeGroup/Optique vidéo du CSG–S. Martin"
-      },
-      "probability": null
-    },
-    {
-      "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
-      "name": "Falcon 9 Block 5 | Starlink Group 15-21",
-      "slug": "falcon-9-block-5-starlink-group-15-21",
-      "net": "2026-12-18T21:14:00Z",
-      "window_start": "2026-12-18T21:14:00Z",
-      "window_end": "2026-12-19T01:14:00Z",
-      "status": {
-        "id": 1,
-        "name": "Go for Launch",
-        "abbrev": "Go"
-      },
-      "net_precision": {
-        "abbrev": "MIN",
-        "name": "Minute"
-      },
-      "provider": "SpaceX",
-      "provider_abbrev": "SpX",
-      "vehicle": {
-        "name": "Falcon 9 Block 5",
-        "family": "falcon9",
-        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
-        "length_m": 70.0,
-        "diameter_m": 3.65
-      },
-      "mission": {
-        "name": "Starlink Group 15-21",
-        "type": "Communications",
-        "description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-        "orbit": "Low Earth Orbit",
-        "orbit_abbrev": "LEO"
-      },
-      "pad": {
-        "name": "Space Launch Complex 4E",
-        "location": "Vandenberg SFB, CA, USA",
-        "country_code": "US"
-      },
-      "vandenberg": true,
       "webcasts": [
         {
-          "url": "https://x.com/i/broadcasts/2dKrPqEaKJeVlP",
-          "title": "Starlink Mission",
+          "url": "https://www.youtube.com/watch?v=hVEwA7QldlU",
+          "title": "Flight VA272 | Metop-SGB1 | Ariane 6 | Arianespace",
+          "type": "Official Webcast"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=AD0MyjLVnMw",
+          "title": "Vol VA272 | Metop-SGB1 | Ariane 6 I Arianespace",
           "type": "Official Webcast"
         }
       ],
       "webcast_live": false,
       "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192320.png",
-        "credit": "SpaceX"
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
+        "credit": "ESA/CNES/Arianespace/ArianeGroup/Optique vidéo du CSG–S. Martin"
       },
       "probability": null
     },
@@ -580,6 +554,58 @@
       "probability": null
     },
     {
+      "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
+      "name": "Falcon 9 Block 5 | Starlink Group 15-21",
+      "slug": "falcon-9-block-5-starlink-group-15-21",
+      "net": "2026-12-19T16:35:00Z",
+      "window_start": "2026-12-19T16:35:00Z",
+      "window_end": "2026-12-19T20:35:00Z",
+      "status": {
+        "id": 1,
+        "name": "Go for Launch",
+        "abbrev": "Go"
+      },
+      "net_precision": {
+        "abbrev": "MIN",
+        "name": "Minute"
+      },
+      "provider": "SpaceX",
+      "provider_abbrev": "SpX",
+      "vehicle": {
+        "name": "Falcon 9 Block 5",
+        "family": "falcon9",
+        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
+        "length_m": 70.0,
+        "diameter_m": 3.65
+      },
+      "mission": {
+        "name": "Starlink Group 15-21",
+        "type": "Communications",
+        "description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+        "orbit": "Low Earth Orbit",
+        "orbit_abbrev": "LEO"
+      },
+      "pad": {
+        "name": "Space Launch Complex 4E",
+        "location": "Vandenberg SFB, CA, USA",
+        "country_code": "US"
+      },
+      "vandenberg": true,
+      "webcasts": [
+        {
+          "url": "https://x.com/i/broadcasts/2dKrPqEaKJeVlP",
+          "title": "Starlink Mission",
+          "type": "Official Webcast"
+        }
+      ],
+      "webcast_live": false,
+      "image": {
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192320.png",
+        "credit": "SpaceX"
+      },
+      "probability": null
+    },
+    {
       "id": "b6d8c3ba-e676-4366-b3fe-5769486a91ce",
       "name": "Long March 8A | SatNet LEO Group TBD?",
       "slug": "long-march-8a-satnet-leo-group-tbd",
@@ -629,9 +655,9 @@
       "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
       "name": "Falcon 9 Block 5 | Starlink Group 15-19",
       "slug": "falcon-9-block-5-starlink-group-15-19",
-      "net": "2026-12-21T20:30:00Z",
-      "window_start": "2026-12-21T20:30:00Z",
-      "window_end": "2026-12-22T00:30:00Z",
+      "net": "2026-12-22T20:16:00Z",
+      "window_start": "2026-12-22T20:16:00Z",
+      "window_end": "2026-12-23T00:16:00Z",
       "status": {
         "id": 1,
         "name": "Go for Launch",
