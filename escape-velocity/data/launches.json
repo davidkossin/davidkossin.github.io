@@ -1,59 +1,13 @@
 {
-  "updated": "2026-12-13T06:30:42Z",
+  "updated": "2026-12-13T23:54:56Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
     {
-      "id": "548df42c-ae26-4cc9-921a-f0042941911a",
-      "name": "Electron | BlackSky Gen-3 6",
-      "slug": "electron-blacksky-gen-3-6",
-      "net": "2026-12-13T12:15:00Z",
-      "window_start": "2026-12-13T12:15:00Z",
-      "window_end": "2026-12-13T14:35:00Z",
-      "status": {
-        "id": 1,
-        "name": "Go for Launch",
-        "abbrev": "Go"
-      },
-      "net_precision": {
-        "abbrev": "HR",
-        "name": "Hour"
-      },
-      "provider": "Rocket Lab",
-      "provider_abbrev": "RL",
-      "vehicle": {
-        "name": "Electron",
-        "family": "electron",
-        "description": "Electron is a two-stage orbital expendable launch vehicle (with an optional third stage) developed by the American aerospace company Rocket Lab. Electron is a small-lift launch vehicle designed to launch small satellites and cubesats to sun-synchronous orbit and low earth orbit. The Electron is the first orbital class rocket to use electric-pump-fed engines, powered by the 9 Rutherford engines on the first stage. It is also used as a suborbital testbed (called HASTE) for hypersonics research.",
-        "length_m": 18.0,
-        "diameter_m": 1.2
-      },
-      "mission": {
-        "name": "BlackSky Gen-3 6",
-        "type": "Earth Science",
-        "description": "Note: Payload and customer identities are uncertain.\r\n\r\n6th of the BlackSky Gen-3 high resolution Earth-imaging satellites.",
-        "orbit": "Low Earth Orbit",
-        "orbit_abbrev": "LEO"
-      },
-      "pad": {
-        "name": "Unknown Pad",
-        "location": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-        "country_code": "NZ"
-      },
-      "vandenberg": false,
-      "webcasts": [],
-      "webcast_live": false,
-      "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
-        "credit": null
-      },
-      "probability": null
-    },
-    {
       "id": "204d06d4-dc38-4551-9f8b-129db30504c5",
       "name": "Falcon 9 Block 5 | USSF-321",
       "slug": "falcon-9-block-5-ussf-321",
-      "net": "2026-12-14T00:11:00Z",
+      "net": "2026-12-14T02:10:58Z",
       "window_start": "2026-12-14T00:11:00Z",
       "window_end": "2026-12-14T04:11:00Z",
       "status": {
@@ -62,8 +16,8 @@
         "abbrev": "Go"
       },
       "net_precision": {
-        "abbrev": "MIN",
-        "name": "Minute"
+        "abbrev": "SEC",
+        "name": "Second"
       },
       "provider": "SpaceX",
       "provider_abbrev": "SpX",
@@ -94,14 +48,14 @@
           "type": "Unofficial Re-stream"
         },
         {
-          "url": "https://www.youtube.com/watch?v=xLMwPl33QMU",
-          "title": "SpaceX Launches Falcon 9 with USSF-321",
+          "url": "https://www.youtube.com/watch?v=7TI9xdmhjt0",
+          "title": "SpaceX Falcon 9 rocket launches U.S. Space Force satellites from Vandenberg, California",
           "type": "Unofficial Webcast"
         },
         {
-          "url": "https://x.com/i/broadcasts/2OdEeKlkKOygBk",
-          "title": "USSF-321 Mission",
-          "type": "Official Webcast"
+          "url": "https://www.youtube.com/watch?v=xLMwPl33QMU",
+          "title": "SpaceX Launches Falcon 9 with USSF-321",
+          "type": "Unofficial Webcast"
         }
       ],
       "webcast_live": false,
@@ -158,20 +112,20 @@
       "probability": null
     },
     {
-      "id": "04522dea-1450-48f5-bc9d-2d7f1e637f9b",
-      "name": "HASTE | Blizzard",
-      "slug": "haste-blizzard",
-      "net": "2026-12-14T17:30:00Z",
-      "window_start": "2026-12-14T17:30:00Z",
-      "window_end": "2026-12-14T23:15:00Z",
+      "id": "548df42c-ae26-4cc9-921a-f0042941911a",
+      "name": "Electron | BlackSky Gen-3 6",
+      "slug": "electron-blacksky-gen-3-6",
+      "net": "2026-12-14T12:00:00Z",
+      "window_start": "2026-12-14T11:45:00Z",
+      "window_end": "2026-12-14T14:35:00Z",
       "status": {
         "id": 1,
         "name": "Go for Launch",
         "abbrev": "Go"
       },
       "net_precision": {
-        "abbrev": "HR",
-        "name": "Hour"
+        "abbrev": "MIN",
+        "name": "Minute"
       },
       "provider": "Rocket Lab",
       "provider_abbrev": "RL",
@@ -183,16 +137,16 @@
         "diameter_m": 1.2
       },
       "mission": {
-        "name": "Blizzard",
-        "type": "Government/Top Secret",
-        "description": "Sub-orbital launch under Rocket Lab’s Hypersonic Accelerator Suborbital Test Electron (HASTE) program, details TBD.",
-        "orbit": "Suborbital",
-        "orbit_abbrev": "Sub"
+        "name": "BlackSky Gen-3 6",
+        "type": "Earth Science",
+        "description": "Note: Payload and customer identities are uncertain.\r\n\r\n6th of the BlackSky Gen-3 high resolution Earth-imaging satellites.",
+        "orbit": "Low Earth Orbit",
+        "orbit_abbrev": "LEO"
       },
       "pad": {
-        "name": "Rocket Lab Launch Complex 2 (Launch Area 0 C)",
-        "location": "Wallops Flight Facility, Virginia, USA",
-        "country_code": "US"
+        "name": "Unknown Pad",
+        "location": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+        "country_code": "NZ"
       },
       "vandenberg": false,
       "webcasts": [],
@@ -250,6 +204,52 @@
       "probability": null
     },
     {
+      "id": "04522dea-1450-48f5-bc9d-2d7f1e637f9b",
+      "name": "HASTE | Blizzard",
+      "slug": "haste-blizzard",
+      "net": "2026-12-15T17:30:00Z",
+      "window_start": "2026-12-15T17:30:00Z",
+      "window_end": "2026-12-15T23:15:00Z",
+      "status": {
+        "id": 1,
+        "name": "Go for Launch",
+        "abbrev": "Go"
+      },
+      "net_precision": {
+        "abbrev": "HR",
+        "name": "Hour"
+      },
+      "provider": "Rocket Lab",
+      "provider_abbrev": "RL",
+      "vehicle": {
+        "name": "Electron",
+        "family": "electron",
+        "description": "Electron is a two-stage orbital expendable launch vehicle (with an optional third stage) developed by the American aerospace company Rocket Lab. Electron is a small-lift launch vehicle designed to launch small satellites and cubesats to sun-synchronous orbit and low earth orbit. The Electron is the first orbital class rocket to use electric-pump-fed engines, powered by the 9 Rutherford engines on the first stage. It is also used as a suborbital testbed (called HASTE) for hypersonics research.",
+        "length_m": 18.0,
+        "diameter_m": 1.2
+      },
+      "mission": {
+        "name": "Blizzard",
+        "type": "Government/Top Secret",
+        "description": "Sub-orbital launch under Rocket Lab’s Hypersonic Accelerator Suborbital Test Electron (HASTE) program, details TBD.",
+        "orbit": "Suborbital",
+        "orbit_abbrev": "Sub"
+      },
+      "pad": {
+        "name": "Rocket Lab Launch Complex 2 (Launch Area 0 C)",
+        "location": "Wallops Flight Facility, Virginia, USA",
+        "country_code": "US"
+      },
+      "vandenberg": false,
+      "webcasts": [],
+      "webcast_live": false,
+      "image": {
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
+        "credit": null
+      },
+      "probability": null
+    },
+    {
       "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
       "name": "Falcon 9 Block 5 | USSF-491",
       "slug": "falcon-9-block-5-ussf-491",
@@ -288,6 +288,11 @@
       },
       "vandenberg": true,
       "webcasts": [
+        {
+          "url": "https://www.youtube.com/watch?v=-ViTRYm3coQ",
+          "title": "GO! - SpaceX - Falcon 9 - USSF-491 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
+          "type": "Unofficial Re-stream"
+        },
         {
           "url": "https://x.com/i/broadcasts/2lgXAnpmAebLqr",
           "title": "USSF-491 Mission",
@@ -398,6 +403,11 @@
       "vandenberg": false,
       "webcasts": [
         {
+          "url": "https://www.youtube.com/watch?v=XjiPXy16CPo",
+          "title": "GO! - SpaceX - Falcon 9 - Amazon LEO (LF-04) - SLC-40 - Cape Canaveral SFS - Space Affairs Live",
+          "type": "Unofficial Re-stream"
+        },
+        {
           "url": "https://x.com/i/broadcasts/2LPQLRpKyvnjvj",
           "title": "LF-04 Mission",
           "type": "Official Webcast"
@@ -449,6 +459,11 @@
       },
       "vandenberg": true,
       "webcasts": [
+        {
+          "url": "https://www.youtube.com/watch?v=z9uME3O2xHk",
+          "title": "GO! - SpaceX - Falcon 9 - Starlink 15-21 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
+          "type": "Unofficial Re-stream"
+        },
         {
           "url": "https://x.com/i/broadcasts/2dKrPqEaKJeVlP",
           "title": "Starlink Mission",
@@ -547,6 +562,11 @@
       },
       "vandenberg": true,
       "webcasts": [
+        {
+          "url": "https://www.youtube.com/watch?v=sS0NXLyR0k4",
+          "title": "GO! - SpaceX - Falcon 9 - Starlink 15-19 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
+          "type": "Unofficial Re-stream"
+        },
         {
           "url": "https://x.com/i/broadcasts/2LPlgaVYRjNkQa",
           "title": "Starlink Mission",
