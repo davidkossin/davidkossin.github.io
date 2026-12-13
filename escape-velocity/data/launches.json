@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T14:55:44Z",
+  "updated": "2026-12-13T06:30:42Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
@@ -975,52 +975,6 @@
       "probability": null
     },
     {
-      "id": "3b94ad50-3505-496e-8a95-b0bc4c0dadc6",
-      "name": "Themis Demonstrator | T1H-1",
-      "slug": "themis-demonstrator-t1h-1",
-      "net": "2026-12-31T00:00:00Z",
-      "window_start": "2026-12-31T00:00:00Z",
-      "window_end": "2026-12-31T00:00:00Z",
-      "status": {
-        "id": 2,
-        "name": "To Be Determined",
-        "abbrev": "TBD"
-      },
-      "net_precision": {
-        "abbrev": "Q4",
-        "name": "Quarter 4"
-      },
-      "provider": "European Space Agency",
-      "provider_abbrev": "ESA",
-      "vehicle": {
-        "name": "Themis Demonstrator",
-        "family": "generic",
-        "description": "Themis is an ESA rocket prototype – a flagship European demonstrator for low-cost rocket recovery and reuse technologies. Powered by the reusable, methane-fuelled engine Prometheus, it is developed with ArianeGroup as prime contractor and building on decades of European research and experience in rocketry and space operations, Themis is designed to launch, land vertically and live on for another mission.",
-        "length_m": 28.0,
-        "diameter_m": 3.5
-      },
-      "mission": {
-        "name": "T1H-1",
-        "type": "Test Flight",
-        "description": "First low-altitude hop test of a Themis demonstrator, with a targeted altitude up to 100 m.",
-        "orbit": "Suborbital",
-        "orbit_abbrev": "Sub"
-      },
-      "pad": {
-        "name": "Launch Complex 3B",
-        "location": "Esrange Space Center",
-        "country_code": "SE"
-      },
-      "vandenberg": false,
-      "webcasts": [],
-      "webcast_live": false,
-      "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/themis_t1h_on_t_image_thumbnail_20250919095336.jpeg",
-        "credit": "ArianeGroup"
-      },
-      "probability": null
-    },
-    {
       "id": "f9a8c9f6-5dc4-4e83-9876-2a51140ec806",
       "name": "Electron | iQPS Launch 11",
       "slug": "electron-iqps-launch-11",
@@ -1422,6 +1376,52 @@
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_12a__image_thumbnail_20251224005750.jpeg",
         "credit": "CASC"
+      },
+      "probability": null
+    },
+    {
+      "id": "9e27a1ed-e81a-4918-b32b-0380cf3a9f8f",
+      "name": "Mir | Demo Flight",
+      "slug": "mir-demo-flight",
+      "net": "2026-12-31T00:00:00Z",
+      "window_start": "2026-12-31T00:00:00Z",
+      "window_end": "2026-12-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "name": "To Be Determined",
+        "abbrev": "TBD"
+      },
+      "net_precision": {
+        "abbrev": "Y",
+        "name": "Year"
+      },
+      "provider": "Agency for Defense Development",
+      "provider_abbrev": "ADD",
+      "vehicle": {
+        "name": "Mir",
+        "family": "generic",
+        "description": "Mir (Korean for a kind of dragon, and previously only known as \"Solid-fuel space launch vehicle\") is a South Korean military developed small satellite launch vehicle for \"quick response\" usage. First orbital test launch in December 2023 omits the 2nd stage but still carries satellite into orbit.",
+        "length_m": null,
+        "diameter_m": null
+      },
+      "mission": {
+        "name": "Demo Flight",
+        "type": "Test Flight",
+        "description": "Note: Launch vehicle name is provisional.\r\n\r\nFirst orbital full version launch of the South Korean military small satellite launch vehicle, after 2 sub-orbital tests of individual stages on 30 March and 30 December 2022, and 1 orbital test flight without the 2nd stage on 4 December 2023. Details TBD.",
+        "orbit": "Low Earth Orbit",
+        "orbit_abbrev": "LEO"
+      },
+      "pad": {
+        "name": "ADD Offshore launch platform",
+        "location": "Sea Launch",
+        "country_code": "??"
+      },
+      "vandenberg": false,
+      "webcasts": [],
+      "webcast_live": false,
+      "image": {
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192440.png",
+        "credit": "Yonhap"
       },
       "probability": null
     }
