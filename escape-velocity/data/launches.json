@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T07:03:10Z",
+  "updated": "2026-12-16T18:59:50Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
@@ -31,7 +31,7 @@
       "mission": {
         "name": "2 satellites",
         "type": "Earth Science",
-        "description": "2 satellites launched on ride-share to 530 km, 55° LEO:\r\n\r\n* Taijing-6\r\n\r\n* China Mobile 03",
+        "description": "2 satellites launched on ride-share to 530 km, 55° LEO:\r\n\r\n* Taijing-6 SAR Earth observation satellite\r\n* China Mobile 03 prototype LEO communications satellite",
         "orbit": "Low Earth Orbit",
         "orbit_abbrev": "LEO"
       },
@@ -53,7 +53,7 @@
       "id": "04522dea-1450-48f5-bc9d-2d7f1e637f9b",
       "name": "HASTE | Blizzard",
       "slug": "haste-blizzard",
-      "net": "2026-12-16T17:30:00Z",
+      "net": "2026-12-16T20:00:00Z",
       "window_start": "2026-12-16T17:30:00Z",
       "window_end": "2026-12-16T23:15:00Z",
       "status": {
@@ -99,7 +99,7 @@
       "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
       "name": "Falcon 9 Block 5 | USSF-491",
       "slug": "falcon-9-block-5-ussf-491",
-      "net": "2026-12-17T02:21:00Z",
+      "net": "2026-12-17T02:25:37Z",
       "window_start": "2026-12-17T02:21:00Z",
       "window_end": "2026-12-17T06:21:00Z",
       "status": {
@@ -108,8 +108,8 @@
         "abbrev": "Go"
       },
       "net_precision": {
-        "abbrev": "MIN",
-        "name": "Minute"
+        "abbrev": "SEC",
+        "name": "Second"
       },
       "provider": "SpaceX",
       "provider_abbrev": "SpX",
@@ -138,6 +138,11 @@
           "url": "https://www.youtube.com/watch?v=-ViTRYm3coQ",
           "title": "GO! - SpaceX - Falcon 9 - USSF-491 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
           "type": "Unofficial Re-stream"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ardNhXWfoiM",
+          "title": "SpaceX Falcon 9 rocket launches from California on secretive mission for U.S. Space Force",
+          "type": "Unofficial Webcast"
         },
         {
           "url": "https://x.com/i/broadcasts/2lgXAnpmAebLqr",
