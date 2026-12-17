@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T08:36:59Z",
+  "updated": "2026-12-17T16:42:49Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
@@ -105,12 +105,12 @@
           "type": "Unofficial Webcast"
         },
         {
-          "url": "https://www.youtube.com/watch?v=a4ELHye_mP0",
-          "title": "SpaceX rolls First Starship Booster to Launch Complex-39A",
-          "type": "Unofficial Webcast"
+          "url": "https://x.com/i/broadcasts/2lgXAnpmAebLqr",
+          "title": "USSF-491 Mission",
+          "type": "Official Webcast"
         }
       ],
-      "webcast_live": true,
+      "webcast_live": false,
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_thumbnail_20260816171423.jpeg",
         "credit": "SpaceX"
