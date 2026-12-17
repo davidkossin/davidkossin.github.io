@@ -1,54 +1,8 @@
 {
-  "updated": "2026-12-17T01:28:09Z",
+  "updated": "2026-12-17T08:36:59Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
-    {
-      "id": "987c220c-0e1f-41ed-95b4-5980efa8e907",
-      "name": "Kinetica 1 | 2 satellites",
-      "slug": "kinetica-1-2-satellites",
-      "net": "2026-12-16T03:21:00Z",
-      "window_start": "2026-12-16T03:11:00Z",
-      "window_end": "2026-12-16T04:26:00Z",
-      "status": {
-        "id": 3,
-        "name": "Launch Successful",
-        "abbrev": "Success"
-      },
-      "net_precision": {
-        "abbrev": "MIN",
-        "name": "Minute"
-      },
-      "provider": "CAS Space",
-      "provider_abbrev": "CAS",
-      "vehicle": {
-        "name": "Kinetica 1",
-        "family": "generic",
-        "description": "Kinetica 1 (also known as Lijian-1, Chinese: 力箭一号) is a Chinese solid-propellant light launch vehicle. It is capable of placing about 2 tons into low earth orbit and 1.5 tons into sun-synchronous orbit. It is developed by CAS Space, a subsidiary of the Chinese Academy of Sciences. Kinetica 1 is a light launcher whose first stage seems to be derived from the DF-31 long-range intercontinental ballistic missile. It is 30 m high and has a diameter of 2.65 m, with a liftoff mass of 135 t. It's the largest Chinese solid propellant launcher to date, with four stages with a thrust of 200, 100, 50 and 10 tons respectively. The fairing has a diameter of 3.35 meters.",
-        "length_m": 30.0,
-        "diameter_m": 2.65
-      },
-      "mission": {
-        "name": "2 satellites",
-        "type": "Earth Science",
-        "description": "2 satellites launched on ride-share to 530 km, 55° LEO:\r\n\r\n* Taijing-6 SAR Earth observation satellite\r\n* China Mobile 03 prototype LEO communications satellite",
-        "orbit": "Low Earth Orbit",
-        "orbit_abbrev": "LEO"
-      },
-      "pad": {
-        "name": "Yellow Sea (launch location 6)",
-        "location": "Haiyang Oriental Spaceport",
-        "country_code": "CN"
-      },
-      "vandenberg": false,
-      "webcasts": [],
-      "webcast_live": false,
-      "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193659.png",
-        "credit": null
-      },
-      "probability": null
-    },
     {
       "id": "04522dea-1450-48f5-bc9d-2d7f1e637f9b",
       "name": "HASTE | Blizzard",
@@ -105,13 +59,13 @@
       "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
       "name": "Falcon 9 Block 5 | USSF-491",
       "slug": "falcon-9-block-5-ussf-491",
-      "net": "2026-12-17T04:16:56Z",
+      "net": "2026-12-17T06:19:16Z",
       "window_start": "2026-12-17T02:21:00Z",
       "window_end": "2026-12-17T06:21:00Z",
       "status": {
-        "id": 1,
-        "name": "Go for Launch",
-        "abbrev": "Go"
+        "id": 3,
+        "name": "Launch Successful",
+        "abbrev": "Success"
       },
       "net_precision": {
         "abbrev": "SEC",
@@ -141,8 +95,8 @@
       "vandenberg": true,
       "webcasts": [
         {
-          "url": "https://www.youtube.com/watch?v=-ViTRYm3coQ",
-          "title": "GO! - SpaceX - Falcon 9 - USSF-491 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
+          "url": "https://www.youtube.com/watch?v=BGvEVoGb7Ck",
+          "title": "SpaceX USSF-491",
           "type": "Unofficial Re-stream"
         },
         {
@@ -151,12 +105,12 @@
           "type": "Unofficial Webcast"
         },
         {
-          "url": "https://x.com/i/broadcasts/2lgXAnpmAebLqr",
-          "title": "USSF-491 Mission",
-          "type": "Official Webcast"
+          "url": "https://www.youtube.com/watch?v=a4ELHye_mP0",
+          "title": "SpaceX rolls First Starship Booster to Launch Complex-39A",
+          "type": "Unofficial Webcast"
         }
       ],
-      "webcast_live": false,
+      "webcast_live": true,
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_thumbnail_20260816171423.jpeg",
         "credit": "SpaceX"
@@ -1455,6 +1409,52 @@
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/h3-30_f6_liftof_image_thumbnail_20261120032630.jpeg",
         "credit": "JAXA"
+      },
+      "probability": null
+    },
+    {
+      "id": "07e945c1-2ec6-4d29-a500-1afbe920440f",
+      "name": "Atlas V N22 | Starliner-1",
+      "slug": "atlas-v-n22-starliner-1",
+      "net": "2027-01-14T00:00:00Z",
+      "window_start": "2027-01-14T00:00:00Z",
+      "window_end": "2027-01-14T00:00:00Z",
+      "status": {
+        "id": 2,
+        "name": "To Be Determined",
+        "abbrev": "TBD"
+      },
+      "net_precision": {
+        "abbrev": "DAY",
+        "name": "Day"
+      },
+      "provider": "United Launch Alliance",
+      "provider_abbrev": "ULA",
+      "vehicle": {
+        "name": "Atlas V N22",
+        "family": "atlas5",
+        "description": "The Atlas V N22 is a crew rated variant of the Atlas V 422 - it sports two solid motor strap on boosters with two liquid fueled stages. It will be primarly used to support NASA's Commercial Crew program by taking the CST-100 to orbit.",
+        "length_m": 58.0,
+        "diameter_m": 3.8
+      },
+      "mission": {
+        "name": "Starliner-1",
+        "type": "Human Exploration",
+        "description": "Starliner-1 is the first operational flight of a Starliner spacecraft to the International Space Station as part of NASA's Commercial Crew Program. Due to problems with the Starliner spacecraft's RCS attitude control system during the Crew Flight Test mission in 2024, this mission has been re-scoped to not carry a crew by NASA. It will instead deliver necessary cargo to the orbital laboratory and allow in-flight validation of the system upgrades implemented following the Crew Flight Test mission.",
+        "orbit": "Low Earth Orbit",
+        "orbit_abbrev": "LEO"
+      },
+      "pad": {
+        "name": "Space Launch Complex 41",
+        "location": "Cape Canaveral SFS, FL, USA",
+        "country_code": "US"
+      },
+      "vandenberg": false,
+      "webcasts": [],
+      "webcast_live": false,
+      "image": {
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193538.jpeg",
+        "credit": null
       },
       "probability": null
     }
