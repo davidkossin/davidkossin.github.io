@@ -1,23 +1,23 @@
 {
-  "updated": "2026-12-18T16:22:35Z",
+  "updated": "2026-12-18T22:12:14Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
     {
       "id": "71b49ac5-941f-4804-9943-e9346877914a",
-      "name": "Long March 6A | Unknown Payload",
-      "slug": "long-march-6a-unknown-payload",
-      "net": "2026-12-18T17:10:00Z",
+      "name": "Long March 6A | Yaogan 50-05",
+      "slug": "long-march-6a-yaogan-50-05",
+      "net": "2026-12-18T17:12:00Z",
       "window_start": "2026-12-18T17:04:00Z",
       "window_end": "2026-12-18T17:25:00Z",
       "status": {
-        "id": 1,
-        "name": "Go for Launch",
-        "abbrev": "Go"
+        "id": 3,
+        "name": "Launch Successful",
+        "abbrev": "Success"
       },
       "net_precision": {
-        "abbrev": "HR",
-        "name": "Hour"
+        "abbrev": "MIN",
+        "name": "Minute"
       },
       "provider": "China Aerospace Science and Technology Corporation",
       "provider_abbrev": "CASC",
@@ -29,11 +29,11 @@
         "diameter_m": 3.35
       },
       "mission": {
-        "name": "Unknown Payload",
-        "type": "Unknown",
-        "description": "Details TBD.",
-        "orbit": "Unknown",
-        "orbit_abbrev": "N/A"
+        "name": "Yaogan 50-05",
+        "type": "Government/Top Secret",
+        "description": "The Yaogan 50-05 is a Chinese military “remote sensing” satellite of unknown purposes.",
+        "orbit": "Low Earth Orbit",
+        "orbit_abbrev": "LEO"
       },
       "pad": {
         "name": "Launch Complex 9A",
@@ -109,7 +109,7 @@
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
         "credit": "SpaceX"
       },
-      "probability": null
+      "probability": 55
     },
     {
       "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
@@ -318,48 +318,48 @@
       "probability": null
     },
     {
-      "id": "599ba2df-7483-4b2f-a083-2b5ddc06e069",
-      "name": "Electron | LOXSAT 1",
-      "slug": "electron-loxsat-1",
-      "net": "2026-12-22T01:45:00Z",
-      "window_start": "2026-12-22T01:45:00Z",
-      "window_end": "2026-12-22T01:45:00Z",
+      "id": "912a8aee-8fc2-47b4-81a5-040fa0e0a36f",
+      "name": "Vega-C | IRIDE 1",
+      "slug": "vega-c-iride-1",
+      "net": "2026-12-23T09:44:25Z",
+      "window_start": "2026-12-23T09:44:25Z",
+      "window_end": "2026-12-23T09:44:25Z",
       "status": {
         "id": 1,
         "name": "Go for Launch",
         "abbrev": "Go"
       },
       "net_precision": {
-        "abbrev": "MIN",
-        "name": "Minute"
+        "abbrev": "SEC",
+        "name": "Second"
       },
-      "provider": "Rocket Lab",
-      "provider_abbrev": "RL",
+      "provider": "Avio S.p.A",
+      "provider_abbrev": "Avio",
       "vehicle": {
-        "name": "Electron",
-        "family": "electron",
-        "description": "Electron is a two-stage orbital expendable launch vehicle (with an optional third stage) developed by the American aerospace company Rocket Lab. Electron is a small-lift launch vehicle designed to launch small satellites and cubesats to sun-synchronous orbit and low earth orbit. The Electron is the first orbital class rocket to use electric-pump-fed engines, powered by the 9 Rutherford engines on the first stage. It is also used as a suborbital testbed (called HASTE) for hypersonics research.",
-        "length_m": 18.0,
-        "diameter_m": 1.2
+        "name": "Vega-C",
+        "family": "vega",
+        "description": "Vega-C is a single-body rocket nearly 35 m high with that weighs 210 tonnes on the launch pad. As with Vega, its main elements are three solid-propellant stages, an upper stage powered by a reignitable liquid-propellant engine and a payload fairing. Vega-C's P120C first stage replaces Vega’s smaller P80 to provide a significant increase in thrust at liftoff. It is also used as boosters (2 or 4) for the Ariane 6 rocket.",
+        "length_m": 34.8,
+        "diameter_m": 3.0
       },
       "mission": {
-        "name": "LOXSAT 1",
-        "type": "Technology",
-        "description": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple customers in the future.",
+        "name": "IRIDE 1",
+        "type": "Earth Science",
+        "description": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard.",
         "orbit": "Low Earth Orbit",
         "orbit_abbrev": "LEO"
       },
       "pad": {
-        "name": "Unknown Pad",
-        "location": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-        "country_code": "NZ"
+        "name": "Ariane Launch Area 1 (ELV)",
+        "location": "Guiana Space Centre, French Guiana",
+        "country_code": "GF"
       },
       "vandenberg": false,
       "webcasts": [],
       "webcast_live": false,
       "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
-        "credit": null
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193950.jpeg",
+        "credit": "ESA/CNES/Arianespace/Optique vidéo du CSG–S. Martin"
       },
       "probability": null
     },
@@ -367,9 +367,9 @@
       "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
       "name": "Falcon 9 Block 5 | Starlink Group 15-19",
       "slug": "falcon-9-block-5-starlink-group-15-19",
-      "net": "2026-12-22T20:16:00Z",
-      "window_start": "2026-12-22T20:16:00Z",
-      "window_end": "2026-12-23T00:16:00Z",
+      "net": "2026-12-23T20:02:00Z",
+      "window_start": "2026-12-23T20:02:00Z",
+      "window_end": "2026-12-24T00:02:00Z",
       "status": {
         "id": 1,
         "name": "Go for Launch",
@@ -417,52 +417,6 @@
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192320.png",
         "credit": "SpaceX"
-      },
-      "probability": null
-    },
-    {
-      "id": "912a8aee-8fc2-47b4-81a5-040fa0e0a36f",
-      "name": "Vega-C | IRIDE 1",
-      "slug": "vega-c-iride-1",
-      "net": "2026-12-23T09:44:25Z",
-      "window_start": "2026-12-23T09:44:25Z",
-      "window_end": "2026-12-23T09:44:25Z",
-      "status": {
-        "id": 1,
-        "name": "Go for Launch",
-        "abbrev": "Go"
-      },
-      "net_precision": {
-        "abbrev": "SEC",
-        "name": "Second"
-      },
-      "provider": "Avio S.p.A",
-      "provider_abbrev": "Avio",
-      "vehicle": {
-        "name": "Vega-C",
-        "family": "vega",
-        "description": "Vega-C is a single-body rocket nearly 35 m high with that weighs 210 tonnes on the launch pad. As with Vega, its main elements are three solid-propellant stages, an upper stage powered by a reignitable liquid-propellant engine and a payload fairing. Vega-C's P120C first stage replaces Vega’s smaller P80 to provide a significant increase in thrust at liftoff. It is also used as boosters (2 or 4) for the Ariane 6 rocket.",
-        "length_m": 34.8,
-        "diameter_m": 3.0
-      },
-      "mission": {
-        "name": "IRIDE 1",
-        "type": "Earth Science",
-        "description": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard.",
-        "orbit": "Low Earth Orbit",
-        "orbit_abbrev": "LEO"
-      },
-      "pad": {
-        "name": "Ariane Launch Area 1 (ELV)",
-        "location": "Guiana Space Centre, French Guiana",
-        "country_code": "GF"
-      },
-      "vandenberg": false,
-      "webcasts": [],
-      "webcast_live": false,
-      "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193950.jpeg",
-        "credit": "ESA/CNES/Arianespace/Optique vidéo du CSG–S. Martin"
       },
       "probability": null
     },
@@ -606,15 +560,15 @@
     },
     {
       "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
-      "name": "Falcon 9 Block 5 | USSF-xxx (\"R-9\")",
-      "slug": "falcon-9-block-5-ussf-xxx-r-9",
+      "name": "Falcon 9 Block 5 | USSF-494",
+      "slug": "falcon-9-block-5-ussf-494",
       "net": "2026-12-28T01:48:00Z",
       "window_start": "2026-12-28T01:48:00Z",
       "window_end": "2026-12-28T05:48:00Z",
       "status": {
-        "id": 8,
-        "name": "To Be Confirmed",
-        "abbrev": "TBC"
+        "id": 1,
+        "name": "Go for Launch",
+        "abbrev": "Go"
       },
       "net_precision": {
         "abbrev": "MIN",
@@ -630,7 +584,7 @@
         "diameter_m": 3.65
       },
       "mission": {
-        "name": "USSF-xxx (\"R-9\")",
+        "name": "USSF-494",
         "type": "Government/Top Secret",
         "description": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
         "orbit": "Low Earth Orbit",
@@ -642,7 +596,13 @@
         "country_code": "US"
       },
       "vandenberg": true,
-      "webcasts": [],
+      "webcasts": [
+        {
+          "url": "https://x.com/i/broadcasts/2VNzaXJAnLvKld",
+          "title": "USSF-494 Mission",
+          "type": "Official Webcast"
+        }
+      ],
       "webcast_live": false,
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_thumbnail_20260816171423.jpeg",
@@ -755,6 +715,52 @@
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
         "credit": "ESA/CNES/Arianespace/ArianeGroup/Optique vidéo du CSG–S. Martin"
+      },
+      "probability": null
+    },
+    {
+      "id": "599ba2df-7483-4b2f-a083-2b5ddc06e069",
+      "name": "Electron | LOXSAT 1",
+      "slug": "electron-loxsat-1",
+      "net": "2026-12-31T00:00:00Z",
+      "window_start": "2026-12-31T00:00:00Z",
+      "window_end": "2026-12-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "name": "To Be Determined",
+        "abbrev": "TBD"
+      },
+      "net_precision": {
+        "abbrev": "M",
+        "name": "Month"
+      },
+      "provider": "Rocket Lab",
+      "provider_abbrev": "RL",
+      "vehicle": {
+        "name": "Electron",
+        "family": "electron",
+        "description": "Electron is a two-stage orbital expendable launch vehicle (with an optional third stage) developed by the American aerospace company Rocket Lab. Electron is a small-lift launch vehicle designed to launch small satellites and cubesats to sun-synchronous orbit and low earth orbit. The Electron is the first orbital class rocket to use electric-pump-fed engines, powered by the 9 Rutherford engines on the first stage. It is also used as a suborbital testbed (called HASTE) for hypersonics research.",
+        "length_m": 18.0,
+        "diameter_m": 1.2
+      },
+      "mission": {
+        "name": "LOXSAT 1",
+        "type": "Technology",
+        "description": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intended to serve multiple customers in the future.",
+        "orbit": "Low Earth Orbit",
+        "orbit_abbrev": "LEO"
+      },
+      "pad": {
+        "name": "Unknown Pad",
+        "location": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+        "country_code": "NZ"
+      },
+      "vandenberg": false,
+      "webcasts": [],
+      "webcast_live": false,
+      "image": {
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
+        "credit": null
       },
       "probability": null
     },
