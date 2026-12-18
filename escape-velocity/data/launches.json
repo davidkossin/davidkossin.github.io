@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T22:16:22Z",
+  "updated": "2026-12-18T01:34:21Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
@@ -66,20 +66,66 @@
       "probability": null
     },
     {
-      "id": "22e117bf-041c-49d5-9d09-7b180036e143",
-      "name": "Ariane 62 | Metop-SG B1",
-      "slug": "ariane-62-metop-sg-b1",
-      "net": "2026-12-18T00:36:00Z",
-      "window_start": "2026-12-18T00:36:00Z",
-      "window_end": "2026-12-18T00:36:00Z",
+      "id": "71b49ac5-941f-4804-9943-e9346877914a",
+      "name": "Long March 6A | Unknown Payload",
+      "slug": "long-march-6a-unknown-payload",
+      "net": "2026-12-18T17:10:00Z",
+      "window_start": "2026-12-18T17:04:00Z",
+      "window_end": "2026-12-18T17:25:00Z",
       "status": {
         "id": 1,
         "name": "Go for Launch",
         "abbrev": "Go"
       },
       "net_precision": {
-        "abbrev": "MIN",
-        "name": "Minute"
+        "abbrev": "HR",
+        "name": "Hour"
+      },
+      "provider": "China Aerospace Science and Technology Corporation",
+      "provider_abbrev": "CASC",
+      "vehicle": {
+        "name": "Long March 6A",
+        "family": "long-march",
+        "description": "The Long March 6A is a Chinese launch vehicle of the Long March family, which was developed by the China Aerospace Science and Technology Corporation (CASC) and the Shanghai Academy of Spaceflight Technology (SAST). The vehicle is a further development of the Long March 6, with 2 YF-100 engines on the first stage as opposed to 1 on the Long March 6, augmented by 4 solid rocket boosters. The Long March 6A is China's first rocket with solid rocket boosters. The maiden launch of the Long March 6A took place 29 March 2022, successfully reaching orbit. It was also the first launch from the newly built launch complex 9A in Taiyuan.",
+        "length_m": 50.0,
+        "diameter_m": 3.35
+      },
+      "mission": {
+        "name": "Unknown Payload",
+        "type": "Unknown",
+        "description": "Details TBD.",
+        "orbit": "Unknown",
+        "orbit_abbrev": "N/A"
+      },
+      "pad": {
+        "name": "Launch Complex 9A",
+        "location": "Taiyuan Satellite Launch Center, People's Republic of China",
+        "country_code": "CN"
+      },
+      "vandenberg": false,
+      "webcasts": [],
+      "webcast_live": false,
+      "image": {
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_6a__image_thumbnail_20251209050224.jpeg",
+        "credit": "CCTV"
+      },
+      "probability": null
+    },
+    {
+      "id": "22e117bf-041c-49d5-9d09-7b180036e143",
+      "name": "Ariane 62 | Metop-SG B1",
+      "slug": "ariane-62-metop-sg-b1",
+      "net": "2026-12-19T00:37:05Z",
+      "window_start": "2026-12-19T00:37:05Z",
+      "window_end": "2026-12-19T00:37:05Z",
+      "status": {
+        "id": 8,
+        "name": "To Be Confirmed",
+        "abbrev": "TBC"
+      },
+      "net_precision": {
+        "abbrev": "SEC",
+        "name": "Second"
       },
       "provider": "Arianespace",
       "provider_abbrev": "ASA",
@@ -124,52 +170,6 @@
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
         "credit": "ESA/CNES/Arianespace/ArianeGroup/Optique vidéo du CSG–S. Martin"
-      },
-      "probability": null
-    },
-    {
-      "id": "71b49ac5-941f-4804-9943-e9346877914a",
-      "name": "Long March 6A | Unknown Payload",
-      "slug": "long-march-6a-unknown-payload",
-      "net": "2026-12-18T17:10:00Z",
-      "window_start": "2026-12-18T17:04:00Z",
-      "window_end": "2026-12-18T17:25:00Z",
-      "status": {
-        "id": 1,
-        "name": "Go for Launch",
-        "abbrev": "Go"
-      },
-      "net_precision": {
-        "abbrev": "HR",
-        "name": "Hour"
-      },
-      "provider": "China Aerospace Science and Technology Corporation",
-      "provider_abbrev": "CASC",
-      "vehicle": {
-        "name": "Long March 6A",
-        "family": "long-march",
-        "description": "The Long March 6A is a Chinese launch vehicle of the Long March family, which was developed by the China Aerospace Science and Technology Corporation (CASC) and the Shanghai Academy of Spaceflight Technology (SAST). The vehicle is a further development of the Long March 6, with 2 YF-100 engines on the first stage as opposed to 1 on the Long March 6, augmented by 4 solid rocket boosters. The Long March 6A is China's first rocket with solid rocket boosters. The maiden launch of the Long March 6A took place 29 March 2022, successfully reaching orbit. It was also the first launch from the newly built launch complex 9A in Taiyuan.",
-        "length_m": 50.0,
-        "diameter_m": 3.35
-      },
-      "mission": {
-        "name": "Unknown Payload",
-        "type": "Unknown",
-        "description": "Details TBD.",
-        "orbit": "Unknown",
-        "orbit_abbrev": "N/A"
-      },
-      "pad": {
-        "name": "Launch Complex 9A",
-        "location": "Taiyuan Satellite Launch Center, People's Republic of China",
-        "country_code": "CN"
-      },
-      "vandenberg": false,
-      "webcasts": [],
-      "webcast_live": false,
-      "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_6a__image_thumbnail_20251209050224.jpeg",
-        "credit": "CCTV"
       },
       "probability": null
     },
@@ -239,9 +239,9 @@
       "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
       "name": "Falcon 9 Block 5 | Starlink Group 15-21",
       "slug": "falcon-9-block-5-starlink-group-15-21",
-      "net": "2026-12-19T16:35:00Z",
-      "window_start": "2026-12-19T16:35:00Z",
-      "window_end": "2026-12-19T20:35:00Z",
+      "net": "2026-12-20T20:45:00Z",
+      "window_start": "2026-12-20T20:45:00Z",
+      "window_end": "2026-12-21T00:45:00Z",
       "status": {
         "id": 1,
         "name": "Go for Launch",
@@ -403,9 +403,9 @@
       "window_start": "2026-12-21T01:45:00Z",
       "window_end": "2026-12-21T01:45:00Z",
       "status": {
-        "id": 8,
-        "name": "To Be Confirmed",
-        "abbrev": "TBC"
+        "id": 1,
+        "name": "Go for Launch",
+        "abbrev": "Go"
       },
       "net_precision": {
         "abbrev": "MIN",
