@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T08:08:23Z",
+  "updated": "2026-12-19T14:22:33Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
@@ -53,13 +53,13 @@
       "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
       "name": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
       "slug": "falcon-9-block-5-amazon-leo-lf-04",
-      "net": "2026-12-19T08:54:00Z",
+      "net": "2026-12-19T11:18:00Z",
       "window_start": "2026-12-19T08:54:00Z",
       "window_end": "2026-12-19T11:18:00Z",
       "status": {
-        "id": 1,
-        "name": "Go for Launch",
-        "abbrev": "Go"
+        "id": 6,
+        "name": "Launch in Flight",
+        "abbrev": "In Flight"
       },
       "net_precision": {
         "abbrev": "MIN",
@@ -89,8 +89,8 @@
       "vandenberg": false,
       "webcasts": [
         {
-          "url": "https://www.youtube.com/watch?v=XjiPXy16CPo",
-          "title": "GO! - SpaceX - Falcon 9 - Amazon LEO (LF-04) - SLC-40 - Cape Canaveral SFS - Space Affairs Live",
+          "url": "https://www.youtube.com/watch?v=8aPGY741lMg",
+          "title": "SpaceX Amazon Leo (LF-04)",
           "type": "Unofficial Re-stream"
         },
         {
@@ -104,12 +104,12 @@
           "type": "Official Webcast"
         }
       ],
-      "webcast_live": true,
+      "webcast_live": false,
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
         "credit": "SpaceX"
       },
-      "probability": 55
+      "probability": 70
     },
     {
       "id": "22e117bf-041c-49d5-9d09-7b180036e143",
@@ -153,6 +153,11 @@
         {
           "url": "https://www.youtube.com/watch?v=mBuMJ2oDjbQ",
           "title": "Flight VA272 | Metop-SGB1 | Ariane 6 | Arianespace",
+          "type": "Official Webcast"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=KctsOOi_jis",
+          "title": "MetOp-SG-B1 launch on Ariane 6 (Official broadcast)",
           "type": "Official Webcast"
         },
         {
@@ -527,13 +532,13 @@
       "id": "517a5db1-26e7-499c-9b1b-67a81d88e7bd",
       "name": "Long March 4B | Unknown Payload",
       "slug": "long-march-4b-unknown-payload",
-      "net": "2026-12-26T10:00:00Z",
-      "window_start": "2026-12-26T10:00:00Z",
-      "window_end": "2026-12-26T13:00:00Z",
+      "net": "2026-12-26T11:40:00Z",
+      "window_start": "2026-12-26T11:32:00Z",
+      "window_end": "2026-12-26T11:54:00Z",
       "status": {
-        "id": 8,
-        "name": "To Be Confirmed",
-        "abbrev": "TBC"
+        "id": 1,
+        "name": "Go for Launch",
+        "abbrev": "Go"
       },
       "net_precision": {
         "abbrev": "HR",
