@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T22:12:14Z",
+  "updated": "2026-12-19T01:25:34Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
@@ -94,8 +94,8 @@
           "type": "Unofficial Re-stream"
         },
         {
-          "url": "https://www.youtube.com/watch?v=y1ltvm3biZM",
-          "title": "SpaceX Launches Falcon 9 with Amazon LEO (LF-04)",
+          "url": "https://www.youtube.com/watch?v=DS0Njsyy3ts",
+          "title": "Live: SpaceX Falcon 9 rocket launches from Cape Canaveral with Amazon Leo satellites",
           "type": "Unofficial Webcast"
         },
         {
@@ -110,6 +110,63 @@
         "credit": "SpaceX"
       },
       "probability": 55
+    },
+    {
+      "id": "22e117bf-041c-49d5-9d09-7b180036e143",
+      "name": "Ariane 62 | Metop-SG B1",
+      "slug": "ariane-62-metop-sg-b1",
+      "net": "2026-12-20T00:36:00Z",
+      "window_start": "2026-12-20T00:36:00Z",
+      "window_end": "2026-12-20T00:36:00Z",
+      "status": {
+        "id": 1,
+        "name": "Go for Launch",
+        "abbrev": "Go"
+      },
+      "net_precision": {
+        "abbrev": "MIN",
+        "name": "Minute"
+      },
+      "provider": "Arianespace",
+      "provider_abbrev": "ASA",
+      "vehicle": {
+        "name": "Ariane 62",
+        "family": "ariane6",
+        "description": "The Ariane 6 family is currently under development by the European Space Agency, with two variations including the Ariane 62 with two solid boosters intended for government and scientific missions.",
+        "length_m": 63.0,
+        "diameter_m": 5.4
+      },
+      "mission": {
+        "name": "Metop-SG B1",
+        "type": "Earth Science",
+        "description": "Second of EUMETSAT's second generation of Metop weather satellites.",
+        "orbit": "Sun-Synchronous Orbit",
+        "orbit_abbrev": "SSO"
+      },
+      "pad": {
+        "name": "Ariane Launch Area 4",
+        "location": "Guiana Space Centre, French Guiana",
+        "country_code": "GF"
+      },
+      "vandenberg": false,
+      "webcasts": [
+        {
+          "url": "https://www.youtube.com/watch?v=mBuMJ2oDjbQ",
+          "title": "Flight VA272 | Metop-SGB1 | Ariane 6 | Arianespace",
+          "type": "Official Webcast"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=PK3ktub36WM",
+          "title": "Vol VA272 | Metop-SGB1 | Ariane 6 I Arianespace",
+          "type": "Official Webcast"
+        }
+      ],
+      "webcast_live": false,
+      "image": {
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
+        "credit": "ESA/CNES/Arianespace/ArianeGroup/Optique vidéo du CSG–S. Martin"
+      },
+      "probability": null
     },
     {
       "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
@@ -653,68 +710,6 @@
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/cz-12_on_its_la_image_thumbnail_20241128132937.jpeg",
         "credit": "Unknown"
-      },
-      "probability": null
-    },
-    {
-      "id": "22e117bf-041c-49d5-9d09-7b180036e143",
-      "name": "Ariane 62 | Metop-SG B1",
-      "slug": "ariane-62-metop-sg-b1",
-      "net": "2026-12-31T00:00:00Z",
-      "window_start": "2026-12-31T00:00:00Z",
-      "window_end": "2026-12-31T00:00:00Z",
-      "status": {
-        "id": 2,
-        "name": "To Be Determined",
-        "abbrev": "TBD"
-      },
-      "net_precision": {
-        "abbrev": "M",
-        "name": "Month"
-      },
-      "provider": "Arianespace",
-      "provider_abbrev": "ASA",
-      "vehicle": {
-        "name": "Ariane 62",
-        "family": "ariane6",
-        "description": "The Ariane 6 family is currently under development by the European Space Agency, with two variations including the Ariane 62 with two solid boosters intended for government and scientific missions.",
-        "length_m": 63.0,
-        "diameter_m": 5.4
-      },
-      "mission": {
-        "name": "Metop-SG B1",
-        "type": "Earth Science",
-        "description": "Second of EUMETSAT's second generation of Metop weather satellites.",
-        "orbit": "Sun-Synchronous Orbit",
-        "orbit_abbrev": "SSO"
-      },
-      "pad": {
-        "name": "Ariane Launch Area 4",
-        "location": "Guiana Space Centre, French Guiana",
-        "country_code": "GF"
-      },
-      "vandenberg": false,
-      "webcasts": [
-        {
-          "url": "https://www.youtube.com/watch?v=hVEwA7QldlU",
-          "title": "Flight VA272 | Metop-SGB1 | Ariane 6 | Arianespace",
-          "type": "Official Webcast"
-        },
-        {
-          "url": "https://www.youtube.com/watch?v=bb47_l6WIGs",
-          "title": "MetOp-SG-B1 launch on Ariane 6 (Official broadcast)",
-          "type": "Official Webcast"
-        },
-        {
-          "url": "https://www.youtube.com/watch?v=AD0MyjLVnMw",
-          "title": "Vol VA272 | Metop-SGB1 | Ariane 6 I Arianespace",
-          "type": "Official Webcast"
-        }
-      ],
-      "webcast_live": false,
-      "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
-        "credit": "ESA/CNES/Arianespace/ArianeGroup/Optique vidéo du CSG–S. Martin"
       },
       "probability": null
     },
