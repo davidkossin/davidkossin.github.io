@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T01:25:34Z",
+  "updated": "2026-12-19T08:08:23Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
@@ -53,8 +53,8 @@
       "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
       "name": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
       "slug": "falcon-9-block-5-amazon-leo-lf-04",
-      "net": "2026-12-19T08:53:00Z",
-      "window_start": "2026-12-19T08:53:00Z",
+      "net": "2026-12-19T08:54:00Z",
+      "window_start": "2026-12-19T08:54:00Z",
       "window_end": "2026-12-19T11:18:00Z",
       "status": {
         "id": 1,
@@ -104,7 +104,7 @@
           "type": "Official Webcast"
         }
       ],
-      "webcast_live": false,
+      "webcast_live": true,
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
         "credit": "SpaceX"
