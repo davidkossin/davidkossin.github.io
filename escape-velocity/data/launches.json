@@ -1,70 +1,8 @@
 {
-  "updated": "2026-12-20T05:20:15Z",
+  "updated": "2026-12-20T12:38:49Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
-    {
-      "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
-      "name": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
-      "slug": "falcon-9-block-5-amazon-leo-lf-04",
-      "net": "2026-12-19T11:18:00Z",
-      "window_start": "2026-12-19T08:54:00Z",
-      "window_end": "2026-12-19T11:18:00Z",
-      "status": {
-        "id": 3,
-        "name": "Launch Successful",
-        "abbrev": "Success"
-      },
-      "net_precision": {
-        "abbrev": "MIN",
-        "name": "Minute"
-      },
-      "provider": "SpaceX",
-      "provider_abbrev": "SpX",
-      "vehicle": {
-        "name": "Falcon 9 Block 5",
-        "family": "falcon9",
-        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
-        "length_m": 70.0,
-        "diameter_m": 3.65
-      },
-      "mission": {
-        "name": "Amazon Leo (LF-04)",
-        "type": "Communications",
-        "description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
-        "orbit": "Low Earth Orbit",
-        "orbit_abbrev": "LEO"
-      },
-      "pad": {
-        "name": "Space Launch Complex 40",
-        "location": "Cape Canaveral SFS, FL, USA",
-        "country_code": "US"
-      },
-      "vandenberg": false,
-      "webcasts": [
-        {
-          "url": "https://www.youtube.com/watch?v=8aPGY741lMg",
-          "title": "SpaceX Amazon Leo (LF-04)",
-          "type": "Unofficial Re-stream"
-        },
-        {
-          "url": "https://www.youtube.com/watch?v=DS0Njsyy3ts",
-          "title": "Live: SpaceX Falcon 9 rocket launches from Cape Canaveral with Amazon Leo satellites",
-          "type": "Unofficial Webcast"
-        },
-        {
-          "url": "https://x.com/i/broadcasts/2LPQLRpKyvnjvj",
-          "title": "LF-04 Mission",
-          "type": "Official Webcast"
-        }
-      ],
-      "webcast_live": false,
-      "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
-        "credit": "SpaceX"
-      },
-      "probability": 70
-    },
     {
       "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
       "name": "Falcon 9 Block 5 | Starlink Group 15-21",
@@ -1461,6 +1399,52 @@
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/astra_rocket_4_image_thumbnail_20250918165934.jpeg",
         "credit": "Astra Space"
+      },
+      "probability": null
+    },
+    {
+      "id": "cb0c27fd-496c-4f74-aa04-9c0e5af33e3c",
+      "name": "Epsilon S | Demo Flight",
+      "slug": "epsilon-s-demo-flight",
+      "net": "2027-02-01T03:30:00Z",
+      "window_start": "2027-02-01T03:30:00Z",
+      "window_end": "2027-02-01T08:00:00Z",
+      "status": {
+        "id": 1,
+        "name": "Go for Launch",
+        "abbrev": "Go"
+      },
+      "net_precision": {
+        "abbrev": "MIN",
+        "name": "Minute"
+      },
+      "provider": "Japan Aerospace Exploration Agency",
+      "provider_abbrev": "JAXA",
+      "vehicle": {
+        "name": "Epsilon S",
+        "family": "generic",
+        "description": "The Epsilon S rocket is a Japanese solid-fuel rocket designed to launch scientific satellites. It is a follow-on project to the larger and more expensive M-V rocket which was retired in 2006. The Japan Aerospace Exploration Agency (JAXA) began developing the Epsilon in 2007. The first stage is based on SRB-3, the strap-on solid-rocket booster of H3",
+        "length_m": 24.4,
+        "diameter_m": 2.5
+      },
+      "mission": {
+        "name": "Demo Flight",
+        "type": "Test Flight",
+        "description": "Demonstration flight of the Epsilon S launch vehicle. It will carry the Satellite Laser Ranging (SLR) payload, an orbit verification payload consisting of a passive satellite with laser reflecting mirrors for precise tracking of the orbit of the SLR.",
+        "orbit": "Sun-Synchronous Orbit",
+        "orbit_abbrev": "SSO"
+      },
+      "pad": {
+        "name": "Mu Center",
+        "location": "Uchinoura Space Center, Japan",
+        "country_code": "JP"
+      },
+      "vandenberg": false,
+      "webcasts": [],
+      "webcast_live": false,
+      "image": {
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193620.jpeg",
+        "credit": null
       },
       "probability": null
     }
