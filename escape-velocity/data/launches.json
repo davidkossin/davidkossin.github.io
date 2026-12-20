@@ -1,70 +1,8 @@
 {
-  "updated": "2026-12-20T18:38:10Z",
+  "updated": "2026-12-20T23:42:37Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
-    {
-      "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
-      "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-      "slug": "starship-starlink-group-31-3-starship-flight-16",
-      "net": "2026-12-20T21:01:29Z",
-      "window_start": "2026-12-20T21:00:00Z",
-      "window_end": "2026-12-20T22:15:00Z",
-      "status": {
-        "id": 1,
-        "name": "Go for Launch",
-        "abbrev": "Go"
-      },
-      "net_precision": {
-        "abbrev": "SEC",
-        "name": "Second"
-      },
-      "provider": "SpaceX",
-      "provider_abbrev": "SpX",
-      "vehicle": {
-        "name": "Starship V3",
-        "family": "starship",
-        "description": "Third development version of the Starship reusable two-stage super heavy-lift launch vehicle.",
-        "length_m": 124.4,
-        "diameter_m": 9.0
-      },
-      "mission": {
-        "name": "Starlink Group 31-3 (Starship Flight 16)",
-        "type": "Communications",
-        "description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators.",
-        "orbit": "Low Earth Orbit",
-        "orbit_abbrev": "LEO"
-      },
-      "pad": {
-        "name": "Orbital Launch Pad 2",
-        "location": "SpaceX Starbase, TX, USA",
-        "country_code": "US"
-      },
-      "vandenberg": false,
-      "webcasts": [
-        {
-          "url": "https://www.youtube.com/watch?v=xf5Wf5uXIdI",
-          "title": "GO! - SpaceX - Starship - Flight 16 - Starlink 31-3 - Pad 2 - Starbase, TX - Space Affairs Live",
-          "type": "Unofficial Re-stream"
-        },
-        {
-          "url": "https://x.com/i/broadcasts/2MELkbklKBlopK",
-          "title": "Starship Flight 16",
-          "type": "Official Webcast"
-        },
-        {
-          "url": "https://www.youtube.com/watch?v=kzja17_1Lmc",
-          "title": "Watch Live: SpaceX Starship launch plus double catch planned",
-          "type": "Unofficial Webcast"
-        }
-      ],
-      "webcast_live": true,
-      "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_42_dur_image_thumbnail_20261118092531.jpeg",
-        "credit": "SpaceX"
-      },
-      "probability": 45
-    },
     {
       "id": "b6d8c3ba-e676-4366-b3fe-5769486a91ce",
       "name": "Long March 8A | SatNet LEO Group TBD?",
@@ -103,7 +41,13 @@
         "country_code": "CN"
       },
       "vandenberg": false,
-      "webcasts": [],
+      "webcasts": [
+        {
+          "url": "https://www.youtube.com/watch?v=uTAbVj1D3vQ",
+          "title": "(NO COMMENTARY) Watch Long March 8A Launch SatNet LEO Group 32 from Wenchang, LIVE!!",
+          "type": "Unofficial Webcast"
+        }
+      ],
       "webcast_live": false,
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/cz-8a_launch_2_image_thumbnail_20251206093108.jpeg",
@@ -154,6 +98,68 @@
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/kuaizhou_11_lif_image_thumbnail_20240520155835.jpeg",
         "credit": "中国航天科工"
+      },
+      "probability": null
+    },
+    {
+      "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
+      "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
+      "slug": "starship-starlink-group-31-3-starship-flight-16",
+      "net": "2026-12-21T21:00:00Z",
+      "window_start": "2026-12-21T21:00:00Z",
+      "window_end": "2026-12-21T22:15:00Z",
+      "status": {
+        "id": 1,
+        "name": "Go for Launch",
+        "abbrev": "Go"
+      },
+      "net_precision": {
+        "abbrev": "MIN",
+        "name": "Minute"
+      },
+      "provider": "SpaceX",
+      "provider_abbrev": "SpX",
+      "vehicle": {
+        "name": "Starship V3",
+        "family": "starship",
+        "description": "Third development version of the Starship reusable two-stage super heavy-lift launch vehicle.",
+        "length_m": 124.4,
+        "diameter_m": 9.0
+      },
+      "mission": {
+        "name": "Starlink Group 31-3 (Starship Flight 16)",
+        "type": "Communications",
+        "description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators.",
+        "orbit": "Low Earth Orbit",
+        "orbit_abbrev": "LEO"
+      },
+      "pad": {
+        "name": "Orbital Launch Pad 2",
+        "location": "SpaceX Starbase, TX, USA",
+        "country_code": "US"
+      },
+      "vandenberg": false,
+      "webcasts": [
+        {
+          "url": "https://www.youtube.com/watch?v=xf5Wf5uXIdI",
+          "title": "SCRUBBED - SpaceX - Starship - Flight 16 - Starlink 31-3 - Pad 2 - Starbase, TX - December 20, 2026",
+          "type": "Unofficial Re-stream"
+        },
+        {
+          "url": "https://x.com/i/broadcasts/2MELkbklKBlopK",
+          "title": "Starship Flight 16",
+          "type": "Official Webcast"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=kzja17_1Lmc",
+          "title": "SpaceX Starship Flight 16 launch scrubbed (Dec. 20, 2026)",
+          "type": "Unofficial Webcast"
+        }
+      ],
+      "webcast_live": false,
+      "image": {
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_42_dur_image_thumbnail_20261118092531.jpeg",
+        "credit": "SpaceX"
       },
       "probability": null
     },
