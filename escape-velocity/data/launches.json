@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T23:11:56Z",
+  "updated": "2026-12-20T05:20:15Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
@@ -69,7 +69,7 @@
       "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
       "name": "Falcon 9 Block 5 | Starlink Group 15-21",
       "slug": "falcon-9-block-5-starlink-group-15-21",
-      "net": "2026-12-20T20:45:00Z",
+      "net": "2026-12-20T20:59:29Z",
       "window_start": "2026-12-20T20:45:00Z",
       "window_end": "2026-12-21T00:45:00Z",
       "status": {
@@ -78,8 +78,8 @@
         "abbrev": "Go"
       },
       "net_precision": {
-        "abbrev": "MIN",
-        "name": "Minute"
+        "abbrev": "SEC",
+        "name": "Second"
       },
       "provider": "SpaceX",
       "provider_abbrev": "SpX",
@@ -165,6 +165,11 @@
           "url": "https://www.youtube.com/watch?v=xf5Wf5uXIdI",
           "title": "GO! - SpaceX - Starship - Flight 16 - Starlink 31-3 - Pad 2 - Starbase, TX - Space Affairs Live",
           "type": "Unofficial Re-stream"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=kzja17_1Lmc",
+          "title": "Watch Live: SpaceX Starship launch plus double catch planned",
+          "type": "Unofficial Webcast"
         },
         {
           "url": "https://www.youtube.com/watch?v=HP8cnsgYsn8",
@@ -659,6 +664,11 @@
       },
       "vandenberg": true,
       "webcasts": [
+        {
+          "url": "https://www.youtube.com/watch?v=V8VS5QP2HAQ",
+          "title": "GO! - SpaceX - Falcon 9 - USSF-494 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
+          "type": "Unofficial Re-stream"
+        },
         {
           "url": "https://x.com/i/broadcasts/2VNzaXJAnLvKld",
           "title": "USSF-494 Mission",
