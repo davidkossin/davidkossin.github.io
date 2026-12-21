@@ -2,43 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="description" content="The Classical World — interactive labs about everyday physics, starting with how rechargeable batteries charge." />
-  <title>The Classical World · Objects In Space</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>The Classical World · The Physical Universe · Objects In Space</title>
+  <script>
+    (function () {
+      var h = location.hash.replace(/^#/, "");
+      location.replace("../physical-universe/" + location.search + "#" + (h || "classical"));
+    })();
+  </script>
+  <link rel="canonical" href="https://dkossin.com/physical-universe/#classical" />
   <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="../quantum-realm/quantum-realm.css" />
-  <link rel="stylesheet" href="classical.css" />
-  <script type="module" src="js/main.js"></script>
-  <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ed4660d74de24898991981cdb05e73b9"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
-<body class="qr-page">
-  <canvas id="stars" aria-hidden="true"></canvas>
-  <div class="nebula" aria-hidden="true"></div>
-
-  <header class="topbar">
-    <a class="brand" href="https://dkossin.com/">Objects In Space</a>
-    <nav>
-      <a href="https://dkossin.com/">Home</a>
-      <a href="https://dkossin.com/quantum-realm/">Quantum Realm</a>
-      <a class="active" href="./">Classical World</a>
-      <a href="https://dkossin.com/escape-velocity/">Escape Velocity</a>
-      <a href="https://dkossin.com/stellar-events/">Stellar Events</a>
-      <a href="https://dkossin.com/orrery/">Orrery</a>
-    </nav>
-  </header>
-
-  <main class="qr-main">
-    <div id="hub"></div>
-    <div id="demo-chrome" class="demo-chrome" hidden>
-      <button type="button" id="back-btn">← All labs</button>
-      <h2 id="demo-title"></h2>
-    </div>
-    <div id="demo-root" hidden></div>
+<body>
+  <main class="hero">
+    <p class="tagline">The Classical World is now part of <a href="../physical-universe/#classical">The Physical Universe</a>.</p>
   </main>
-
-  <script src="../stars.js"></script>
 </body>
 </html>

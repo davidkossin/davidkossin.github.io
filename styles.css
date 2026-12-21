@@ -166,34 +166,6 @@ footer {
   }
 }
 
-.category {
-  flex: 1 0 100%;
-  padding: 0.9rem 1rem 1rem;
-  border-radius: 1.25rem;
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  background: rgba(12, 16, 36, 0.55);
-  backdrop-filter: blur(10px);
-}
-
-.category-title {
-  font-family: "Orbitron", sans-serif;
-  font-weight: 700;
-  font-size: 0.85rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--accent);
-  text-shadow: none;
-  margin-bottom: 0.8rem;
-  opacity: 1;
-  animation: none;
-}
-
-.category-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.85rem;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .nebula,
   .eyebrow,

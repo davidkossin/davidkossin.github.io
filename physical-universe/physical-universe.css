@@ -1,0 +1,50 @@
+/* The Physical Universe — Quantum / Classical tabs */
+.pu-tabs {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0 0 1.5rem;
+  padding: 0.3rem;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 999px;
+  background: rgba(8, 10, 24, 0.55);
+  border: 1px solid rgba(232, 236, 255, 0.14);
+  backdrop-filter: blur(10px);
+}
+
+.pu-tab {
+  font-family: "Orbitron", sans-serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.pu-tab:hover { color: var(--text); }
+
+.pu-tab[aria-selected="true"] {
+  color: #05060f;
+  background: var(--accent);
+}
+
+.pu-tab:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+.pu-panel[hidden] { display: none; }
+
+@media (max-width: 420px) {
+  .pu-tab { padding: 0.5rem 0.85rem; letter-spacing: 0.06em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pu-tab { transition: none; }
+}

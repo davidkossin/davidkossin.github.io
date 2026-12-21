@@ -346,11 +346,43 @@ export function mount(root) {
     ctx.fillText(title, x + g.ew / 2, g.bottom + (g.narrow ? 15 : 18));
   }
 
+  // Deterministic hash -> [0,1). Stable across frames and scrubbing.
+  function hash01(a, b, seed) {
+    let h = (a * 374761393 + b * 668265263 + seed * 2246822519) | 0;
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  }
+
+  // Rank of each site in a scattered fill order, weighted toward the separator side.
+  // dist: 0 at the separator edge, 1 at the far edge. Returns array indexed r*cols+c.
+  const rankCache = new Map();
+  function fillRanks(rows, cols, seed) {
+    const key = rows + "x" + cols + ":" + seed;
+    if (rankCache.has(key)) return rankCache.get(key);
+    const items = [];
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const dist = cols > 1 ? c / (cols - 1) : 0; // c = 0 is the separator side
+        const jitter = hash01(r, c, seed);
+        const vert = hash01(r, 99, seed) * 0.12;
+        items.push({ i: r * cols + c, k: dist * 0.62 + jitter * 0.38 + vert });
+      }
+    }
+    items.sort((a, b) => a.k - b.k || a.i - b.i);
+    const ranks = new Array(rows * cols);
+    items.forEach((it, rank) => { ranks[it.i] = rank; });
+    rankCache.set(key, ranks);
+    return ranks;
+  }
+
   function drawElectrodes(ctx, g, st) {
     const info = INFO[chem];
     const s = st.soc;
     const { lx, rx, ew, top, bottom } = g;
-    const H = bottom - top;
+    const headH = (g.narrow ? 28 : 32) + 8;
+    const gTop = top + headH;
+    const H = bottom - gTop;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
@@ -365,15 +397,16 @@ export function mount(root) {
       const filled = Math.round(totalSites * (1 - s) * 0.92 + totalSites * 0.04 * (1 - s));
       let idx = 0;
       for (let r = 0; r < rows; r++) {
-        const y = top + r * rowH;
+        const y = gTop + r * rowH;
         ctx.fillStyle = chem === "lfp" ? "rgba(251, 146, 60, 0.55)" : "rgba(167, 139, 250, 0.6)";
         ctx.fillRect(lx + 3, y + 2, ew - 6, 3);
         ctx.fillRect(lx + 3, y + rowH - 4, ew - 6, 3);
         for (let c = 0; c < perRow; c++, idx++) {
           const x = lx + (c + 0.5) * (ew / perRow);
           const yy = y + rowH / 2;
-          // sites empty from the right edge inward as lithium leaves
-          const order = (r * perRow + (perRow - 1 - c)) ;
+          // lithium leaves in a scattered order, starting nearer the separator (right edge)
+          const ranks = fillRanks(rows, perRow, 11);
+          const order = ranks[r * perRow + (perRow - 1 - c)];
           const isFilled = order >= Math.round(totalSites * s);
           if (isFilled) drawIon(ctx, x, yy, "Li⁺", g.narrow ? 5 : 6.5);
           else drawEmptySite(ctx, x, yy, g.narrow ? 4.5 : 6);
@@ -387,14 +420,15 @@ export function mount(root) {
       const gPer = Math.max(3, Math.floor(ew / (g.narrow ? 14 : 18)));
       const gTotal = gRows * gPer;
       for (let r = 0; r < gRows; r++) {
-        const y = top + r * gRowH;
+        const y = gTop + r * gRowH;
         ctx.fillStyle = "rgba(148, 163, 184, 0.75)";
         ctx.fillRect(rx + 3, y + 2, ew - 6, 3);
         ctx.fillRect(rx + 3, y + gRowH - 4, ew - 6, 3);
         for (let c = 0; c < gPer; c++) {
           const x = rx + (c + 0.5) * (ew / gPer);
           const yy = y + gRowH / 2;
-          const order = r * gPer + c; // left (separator side) fills first
+          // lithium arrives in a scattered order, weighted toward the separator (left edge)
+          const order = fillRanks(gRows, gPer, 23)[r * gPer + c];
           if (order < Math.round(gTotal * s)) drawIon(ctx, x, yy, "Li", g.narrow ? 5 : 6.5);
           else drawEmptySite(ctx, x, yy, g.narrow ? 4.5 : 6);
         }
@@ -410,13 +444,15 @@ export function mount(root) {
       const tot = rows * per;
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < per; c++) {
-          const y = top + (r + 0.5) * (H / rows);
+          const y = gTop + (r + 0.5) * (H / rows);
           const xl = lx + (c + 0.5) * (ew / per);
-          const orderL = r * per + (per - 1 - c);
+          // hydrogen leaves the positive electrode in a scattered order from the separator side (right edge)
+          const orderL = fillRanks(rows, per, 37)[r * per + (per - 1 - c)];
           if (orderL >= Math.round(tot * s)) drawIon(ctx, xl, y, "H", g.narrow ? 5 : 6.5, "#6ee7b7", "#052e1f");
           else drawEmptySite(ctx, xl, y, g.narrow ? 4.5 : 6);
           const xr = rx + (c + 0.5) * (ew / per);
-          const orderR = r * per + c;
+          // and is stored in the hydride alloy in a scattered order from the separator side (left edge)
+          const orderR = fillRanks(rows, per, 41)[r * per + c];
           if (orderR < Math.round(tot * s)) drawIon(ctx, xr, y, "H", g.narrow ? 5 : 6.5, "#6ee7b7", "#052e1f");
           else drawEmptySite(ctx, xr, y, g.narrow ? 4.5 : 6);
         }
@@ -434,11 +470,19 @@ export function mount(root) {
       const per = Math.max(3, Math.floor(ew / (g.narrow ? 16 : 20)));
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < per; c++) {
-          const y = top + (r + 0.5) * (H / rows);
-          const size = (g.narrow ? 9 : 12) * (1 - s) + 1.5;
-          ctx.fillStyle = "rgba(226, 232, 240, " + (0.25 + 0.6 * (1 - s)) + ")";
-          ctx.fillRect(lx + (c + 0.5) * (ew / per) - size / 2, y - size / 2, size, size);
-          ctx.fillRect(rx + (c + 0.5) * (ew / per) - size / 2, y - size / 2, size, size);
+          const y = gTop + (r + 0.5) * (H / rows);
+          const base = g.narrow ? 9 : 12;
+          const ranksL = fillRanks(rows, per, 53), ranksR = fillRanks(rows, per, 59);
+          const nSites = rows * per;
+          // each crystal converts over its own stretch of the charge, in a scattered order
+          const conv = (rank) => clamp((s * (nSites + 3) - rank) / 3, 0, 1);
+          const cL = conv(ranksL[r * per + (per - 1 - c)]);
+          const cR = conv(ranksR[r * per + c]);
+          const sizeL = base * (1 - cL) + 1.5, sizeR = base * (1 - cR) + 1.5;
+          ctx.fillStyle = "rgba(226, 232, 240, " + (0.25 + 0.6 * (1 - cL)) + ")";
+          ctx.fillRect(lx + (c + 0.5) * (ew / per) - sizeL / 2, y - sizeL / 2, sizeL, sizeL);
+          ctx.fillStyle = "rgba(226, 232, 240, " + (0.25 + 0.6 * (1 - cR)) + ")";
+          ctx.fillRect(rx + (c + 0.5) * (ew / per) - sizeR / 2, y - sizeR / 2, sizeR, sizeR);
         }
       }
       ctx.fillStyle = "rgba(251, 146, 60, " + (0.15 + 0.5 * s) + ")";
