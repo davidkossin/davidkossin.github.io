@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T15:49:26Z",
+  "updated": "2026-12-21T23:07:21Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
@@ -57,35 +57,35 @@
     },
     {
       "id": "ee7f3050-0123-4b3b-a7c7-514a9745f8fb",
-      "name": "Kuaizhou 11 | Unknown Payload",
-      "slug": "kuaizhou-11-unknown-payload",
-      "net": "2026-12-21T18:35:00Z",
+      "name": "Kuaizhou 1A | CentiSpace-1 Group 07-01 & 02",
+      "slug": "kuaizhou-1a-centispace-1-group-07-01-02",
+      "net": "2026-12-21T18:37:00Z",
       "window_start": "2026-12-21T18:28:00Z",
       "window_end": "2026-12-21T18:50:00Z",
       "status": {
-        "id": 1,
-        "name": "Go for Launch",
-        "abbrev": "Go"
+        "id": 3,
+        "name": "Launch Successful",
+        "abbrev": "Success"
       },
       "net_precision": {
-        "abbrev": "HR",
-        "name": "Hour"
+        "abbrev": "MIN",
+        "name": "Minute"
       },
       "provider": "ExPace",
       "provider_abbrev": "EP",
       "vehicle": {
-        "name": "Kuaizhou 11",
+        "name": "Kuaizhou 1A",
         "family": "generic",
-        "description": "The Kuaizhou-11 (KZ-11), is a planned Chinese commercial launch vehicle.\r\n\r\nReportedly, the payload is about 1000 kg for low earth orbit and 700 kg for a sun-synchronous orbit.\r\n\r\nThe three stage rocket is possibly based on the DF-31 missile. It consists of three solid-fueled stages. The principal diameter is 2.2 m and the launch weight is 78 tons. the first stage features four grid rudders. The vehicle is launched from a launch truck.",
-        "length_m": null,
-        "diameter_m": 2.2
+        "description": "Kuaizhou is a family of Chinese \"quick-reaction\" orbital launch vehicles. Flying since 2013, Kuaizhou 1 and 1A consist of three solid-fueled rocket stages, with a liquid-fueled fourth stage as part of the satellite system.",
+        "length_m": 19.4,
+        "diameter_m": 1.4
       },
       "mission": {
-        "name": "Unknown Payload",
-        "type": "Unknown",
-        "description": "Details TBD.",
-        "orbit": "Unknown",
-        "orbit_abbrev": "N/A"
+        "name": "CentiSpace-1 Group 07-01 & 02",
+        "type": "Navigation",
+        "description": "2 Chinese commercial small satellites by Beijing-based company Future Navigation for providing GNSS augmentation signals services from LEO. They are part of a planned 160 satellites constellation.",
+        "orbit": "Low Earth Orbit",
+        "orbit_abbrev": "LEO"
       },
       "pad": {
         "name": "Launch Area 95A",
@@ -96,8 +96,8 @@
       "webcasts": [],
       "webcast_live": false,
       "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/kuaizhou_11_lif_image_thumbnail_20240520155835.jpeg",
-        "credit": "中国航天科工"
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/kuaizhou_1a_lau_image_thumbnail_20251206092920.jpeg",
+        "credit": "CASIC"
       },
       "probability": null
     },
@@ -105,13 +105,13 @@
       "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
       "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
       "slug": "starship-starlink-group-31-3-starship-flight-16",
-      "net": "2026-12-21T21:01:35Z",
+      "net": "2026-12-21T21:13:56Z",
       "window_start": "2026-12-21T21:00:00Z",
       "window_end": "2026-12-21T22:15:00Z",
       "status": {
-        "id": 1,
-        "name": "Go for Launch",
-        "abbrev": "Go"
+        "id": 9,
+        "name": "Payload Deployed",
+        "abbrev": "Deployed"
       },
       "net_precision": {
         "abbrev": "SEC",
@@ -156,20 +156,20 @@
           "type": "Unofficial Webcast"
         }
       ],
-      "webcast_live": false,
+      "webcast_live": true,
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_42_dur_image_thumbnail_20261118092531.jpeg",
         "credit": "SpaceX"
       },
-      "probability": null
+      "probability": 100
     },
     {
       "id": "22e117bf-041c-49d5-9d09-7b180036e143",
       "name": "Ariane 62 | Metop-SG B1",
       "slug": "ariane-62-metop-sg-b1",
-      "net": "2026-12-22T00:36:00Z",
-      "window_start": "2026-12-22T00:36:00Z",
-      "window_end": "2026-12-22T00:36:00Z",
+      "net": "2026-12-23T00:36:00Z",
+      "window_start": "2026-12-23T00:36:00Z",
+      "window_end": "2026-12-23T00:36:00Z",
       "status": {
         "id": 1,
         "name": "Go for Launch",
@@ -268,52 +268,6 @@
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
         "credit": null
-      },
-      "probability": null
-    },
-    {
-      "id": "912a8aee-8fc2-47b4-81a5-040fa0e0a36f",
-      "name": "Vega-C | IRIDE 1",
-      "slug": "vega-c-iride-1",
-      "net": "2026-12-23T09:44:25Z",
-      "window_start": "2026-12-23T09:44:25Z",
-      "window_end": "2026-12-23T09:44:25Z",
-      "status": {
-        "id": 1,
-        "name": "Go for Launch",
-        "abbrev": "Go"
-      },
-      "net_precision": {
-        "abbrev": "SEC",
-        "name": "Second"
-      },
-      "provider": "Avio S.p.A",
-      "provider_abbrev": "Avio",
-      "vehicle": {
-        "name": "Vega-C",
-        "family": "vega",
-        "description": "Vega-C is a single-body rocket nearly 35 m high with that weighs 210 tonnes on the launch pad. As with Vega, its main elements are three solid-propellant stages, an upper stage powered by a reignitable liquid-propellant engine and a payload fairing. Vega-C's P120C first stage replaces Vega’s smaller P80 to provide a significant increase in thrust at liftoff. It is also used as boosters (2 or 4) for the Ariane 6 rocket.",
-        "length_m": 34.8,
-        "diameter_m": 3.0
-      },
-      "mission": {
-        "name": "IRIDE 1",
-        "type": "Earth Science",
-        "description": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard.",
-        "orbit": "Low Earth Orbit",
-        "orbit_abbrev": "LEO"
-      },
-      "pad": {
-        "name": "Ariane Launch Area 1 (ELV)",
-        "location": "Guiana Space Centre, French Guiana",
-        "country_code": "GF"
-      },
-      "vandenberg": false,
-      "webcasts": [],
-      "webcast_live": false,
-      "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193950.jpeg",
-        "credit": "ESA/CNES/Arianespace/Optique vidéo du CSG–S. Martin"
       },
       "probability": null
     },
@@ -417,6 +371,52 @@
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193713.jpeg",
         "credit": null
+      },
+      "probability": null
+    },
+    {
+      "id": "912a8aee-8fc2-47b4-81a5-040fa0e0a36f",
+      "name": "Vega-C | IRIDE 1",
+      "slug": "vega-c-iride-1",
+      "net": "2026-12-26T09:44:25Z",
+      "window_start": "2026-12-26T09:44:25Z",
+      "window_end": "2026-12-26T09:44:25Z",
+      "status": {
+        "id": 8,
+        "name": "To Be Confirmed",
+        "abbrev": "TBC"
+      },
+      "net_precision": {
+        "abbrev": "SEC",
+        "name": "Second"
+      },
+      "provider": "Avio S.p.A",
+      "provider_abbrev": "Avio",
+      "vehicle": {
+        "name": "Vega-C",
+        "family": "vega",
+        "description": "Vega-C is a single-body rocket nearly 35 m high with that weighs 210 tonnes on the launch pad. As with Vega, its main elements are three solid-propellant stages, an upper stage powered by a reignitable liquid-propellant engine and a payload fairing. Vega-C's P120C first stage replaces Vega’s smaller P80 to provide a significant increase in thrust at liftoff. It is also used as boosters (2 or 4) for the Ariane 6 rocket.",
+        "length_m": 34.8,
+        "diameter_m": 3.0
+      },
+      "mission": {
+        "name": "IRIDE 1",
+        "type": "Earth Science",
+        "description": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard.",
+        "orbit": "Low Earth Orbit",
+        "orbit_abbrev": "LEO"
+      },
+      "pad": {
+        "name": "Ariane Launch Area 1 (ELV)",
+        "location": "Guiana Space Centre, French Guiana",
+        "country_code": "GF"
+      },
+      "vandenberg": false,
+      "webcasts": [],
+      "webcast_live": false,
+      "image": {
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193950.jpeg",
+        "credit": "ESA/CNES/Arianespace/Optique vidéo du CSG–S. Martin"
       },
       "probability": null
     },
