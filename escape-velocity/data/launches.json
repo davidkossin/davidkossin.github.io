@@ -1,23 +1,23 @@
 {
-  "updated": "2026-12-20T23:42:37Z",
+  "updated": "2026-12-21T05:55:12Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
     {
       "id": "b6d8c3ba-e676-4366-b3fe-5769486a91ce",
-      "name": "Long March 8A | SatNet LEO Group TBD?",
-      "slug": "long-march-8a-satnet-leo-group-tbd",
-      "net": "2026-12-21T00:40:00Z",
+      "name": "Long March 8A | SatNet LEO Group 32",
+      "slug": "long-march-8a-satnet-leo-group-32",
+      "net": "2026-12-21T00:46:00Z",
       "window_start": "2026-12-21T00:35:00Z",
       "window_end": "2026-12-21T01:00:00Z",
       "status": {
-        "id": 1,
-        "name": "Go for Launch",
-        "abbrev": "Go"
+        "id": 3,
+        "name": "Launch Successful",
+        "abbrev": "Success"
       },
       "net_precision": {
-        "abbrev": "HR",
-        "name": "Hour"
+        "abbrev": "MIN",
+        "name": "Minute"
       },
       "provider": "China Aerospace Science and Technology Corporation",
       "provider_abbrev": "CASC",
@@ -29,7 +29,7 @@
         "diameter_m": 3.35
       },
       "mission": {
-        "name": "SatNet LEO Group TBD?",
+        "name": "SatNet LEO Group 32",
         "type": "Communications",
         "description": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites.",
         "orbit": "Low Earth Orbit",
@@ -44,7 +44,7 @@
       "webcasts": [
         {
           "url": "https://www.youtube.com/watch?v=uTAbVj1D3vQ",
-          "title": "(NO COMMENTARY) Watch Long March 8A Launch SatNet LEO Group 32 from Wenchang, LIVE!!",
+          "title": "LIVE: Long March 8A Launches SatNet LEO Group 32 from Wenchang!! (Ambient Audio)",
           "type": "Unofficial Webcast"
         }
       ],
@@ -229,9 +229,9 @@
       "id": "599ba2df-7483-4b2f-a083-2b5ddc06e069",
       "name": "Electron | LOX'd & Loaded (LOXSAT 1)",
       "slug": "electron-loxd-loaded-loxsat-1",
-      "net": "2026-12-22T01:45:00Z",
-      "window_start": "2026-12-22T01:45:00Z",
-      "window_end": "2026-12-22T01:45:00Z",
+      "net": "2026-12-23T01:45:00Z",
+      "window_start": "2026-12-23T01:45:00Z",
+      "window_end": "2026-12-23T01:45:00Z",
       "status": {
         "id": 1,
         "name": "Go for Launch",
