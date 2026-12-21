@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T05:55:12Z",
+  "updated": "2026-12-21T15:49:26Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
@@ -105,7 +105,7 @@
       "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
       "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
       "slug": "starship-starlink-group-31-3-starship-flight-16",
-      "net": "2026-12-21T21:00:00Z",
+      "net": "2026-12-21T21:01:35Z",
       "window_start": "2026-12-21T21:00:00Z",
       "window_end": "2026-12-21T22:15:00Z",
       "status": {
@@ -114,8 +114,8 @@
         "abbrev": "Go"
       },
       "net_precision": {
-        "abbrev": "MIN",
-        "name": "Minute"
+        "abbrev": "SEC",
+        "name": "Second"
       },
       "provider": "SpaceX",
       "provider_abbrev": "SpX",
@@ -141,18 +141,18 @@
       "vandenberg": false,
       "webcasts": [
         {
-          "url": "https://www.youtube.com/watch?v=xf5Wf5uXIdI",
-          "title": "SCRUBBED - SpaceX - Starship - Flight 16 - Starlink 31-3 - Pad 2 - Starbase, TX - December 20, 2026",
+          "url": "https://www.youtube.com/watch?v=sZ1Q-9AcoAs",
+          "title": "GO! - SpaceX - Starship - Flight 16 - Starlink 31-3 - Pad 2 - Starbase, TX - Space Affairs Live",
           "type": "Unofficial Re-stream"
         },
         {
-          "url": "https://x.com/i/broadcasts/2MELkbklKBlopK",
+          "url": "https://x.com/i/broadcasts/2YRrVkRznZoApm",
           "title": "Starship Flight 16",
           "type": "Official Webcast"
         },
         {
-          "url": "https://www.youtube.com/watch?v=kzja17_1Lmc",
-          "title": "SpaceX Starship Flight 16 launch scrubbed (Dec. 20, 2026)",
+          "url": "https://www.youtube.com/watch?v=7A95TdC6PCg",
+          "title": "Watch Live: SpaceX Starship launch plus double catch planned",
           "type": "Unofficial Webcast"
         }
       ],
