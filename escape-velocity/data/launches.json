@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T06:51:34Z",
+  "updated": "2026-12-22T15:58:03Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
@@ -90,7 +90,7 @@
       "webcasts": [
         {
           "url": "https://www.youtube.com/watch?v=sZ1Q-9AcoAs",
-          "title": "GO! - SpaceX - Starship - Flight 16 - Starlink 31-3 - Pad 2 - Starbase, TX - Space Affairs Live",
+          "title": "SpaceX - Starship - Flight 16 - Starlink 31-3 - Pad 2 - Starbase, TX - December 21, 2026",
           "type": "Unofficial Re-stream"
         },
         {
@@ -104,74 +104,12 @@
           "type": "Unofficial Webcast"
         }
       ],
-      "webcast_live": true,
+      "webcast_live": false,
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_42_dur_image_thumbnail_20261118092531.jpeg",
         "credit": "SpaceX"
       },
       "probability": 100
-    },
-    {
-      "id": "22e117bf-041c-49d5-9d09-7b180036e143",
-      "name": "Ariane 62 | Metop-SG B1",
-      "slug": "ariane-62-metop-sg-b1",
-      "net": "2026-12-23T00:36:00Z",
-      "window_start": "2026-12-23T00:36:00Z",
-      "window_end": "2026-12-23T00:36:00Z",
-      "status": {
-        "id": 1,
-        "name": "Go for Launch",
-        "abbrev": "Go"
-      },
-      "net_precision": {
-        "abbrev": "MIN",
-        "name": "Minute"
-      },
-      "provider": "Arianespace",
-      "provider_abbrev": "ASA",
-      "vehicle": {
-        "name": "Ariane 62",
-        "family": "ariane6",
-        "description": "The Ariane 6 family is currently under development by the European Space Agency, with two variations including the Ariane 62 with two solid boosters intended for government and scientific missions.",
-        "length_m": 63.0,
-        "diameter_m": 5.4
-      },
-      "mission": {
-        "name": "Metop-SG B1",
-        "type": "Earth Science",
-        "description": "Second of EUMETSAT's second generation of Metop weather satellites.",
-        "orbit": "Sun-Synchronous Orbit",
-        "orbit_abbrev": "SSO"
-      },
-      "pad": {
-        "name": "Ariane Launch Area 4",
-        "location": "Guiana Space Centre, French Guiana",
-        "country_code": "GF"
-      },
-      "vandenberg": false,
-      "webcasts": [
-        {
-          "url": "https://www.youtube.com/watch?v=mBuMJ2oDjbQ",
-          "title": "Postponed | Flight VA272 | Metop-SGB1 | Ariane 6 | Arianespace",
-          "type": "Official Webcast"
-        },
-        {
-          "url": "https://www.youtube.com/watch?v=KctsOOi_jis",
-          "title": "MetOp-SG-B1 launch on Ariane 6 (Official broadcast)",
-          "type": "Official Webcast"
-        },
-        {
-          "url": "https://www.youtube.com/watch?v=PK3ktub36WM",
-          "title": "Report | Vol VA272 | Metop-SGB1 | Ariane 6 I Arianespace",
-          "type": "Official Webcast"
-        }
-      ],
-      "webcast_live": false,
-      "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
-        "credit": "ESA/CNES/Arianespace/ArianeGroup/Optique vidéo du CSG–S. Martin"
-      },
-      "probability": null
     },
     {
       "id": "599ba2df-7483-4b2f-a083-2b5ddc06e069",
@@ -365,52 +303,6 @@
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
         "credit": null
-      },
-      "probability": null
-    },
-    {
-      "id": "912a8aee-8fc2-47b4-81a5-040fa0e0a36f",
-      "name": "Vega-C | IRIDE 1",
-      "slug": "vega-c-iride-1",
-      "net": "2026-12-26T09:44:25Z",
-      "window_start": "2026-12-26T09:44:25Z",
-      "window_end": "2026-12-26T09:44:25Z",
-      "status": {
-        "id": 8,
-        "name": "To Be Confirmed",
-        "abbrev": "TBC"
-      },
-      "net_precision": {
-        "abbrev": "SEC",
-        "name": "Second"
-      },
-      "provider": "Avio S.p.A",
-      "provider_abbrev": "Avio",
-      "vehicle": {
-        "name": "Vega-C",
-        "family": "vega",
-        "description": "Vega-C is a single-body rocket nearly 35 m high with that weighs 210 tonnes on the launch pad. As with Vega, its main elements are three solid-propellant stages, an upper stage powered by a reignitable liquid-propellant engine and a payload fairing. Vega-C's P120C first stage replaces Vega’s smaller P80 to provide a significant increase in thrust at liftoff. It is also used as boosters (2 or 4) for the Ariane 6 rocket.",
-        "length_m": 34.8,
-        "diameter_m": 3.0
-      },
-      "mission": {
-        "name": "IRIDE 1",
-        "type": "Earth Science",
-        "description": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard.",
-        "orbit": "Low Earth Orbit",
-        "orbit_abbrev": "LEO"
-      },
-      "pad": {
-        "name": "Ariane Launch Area 1 (ELV)",
-        "location": "Guiana Space Centre, French Guiana",
-        "country_code": "GF"
-      },
-      "vandenberg": false,
-      "webcasts": [],
-      "webcast_live": false,
-      "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193950.jpeg",
-        "credit": "ESA/CNES/Arianespace/Optique vidéo du CSG–S. Martin"
       },
       "probability": null
     },
@@ -663,6 +555,114 @@
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192320.png",
         "credit": "SpaceX"
+      },
+      "probability": null
+    },
+    {
+      "id": "22e117bf-041c-49d5-9d09-7b180036e143",
+      "name": "Ariane 62 | Metop-SG B1",
+      "slug": "ariane-62-metop-sg-b1",
+      "net": "2026-12-31T00:00:00Z",
+      "window_start": "2026-12-31T00:00:00Z",
+      "window_end": "2026-12-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "name": "To Be Determined",
+        "abbrev": "TBD"
+      },
+      "net_precision": {
+        "abbrev": "M",
+        "name": "Month"
+      },
+      "provider": "Arianespace",
+      "provider_abbrev": "ASA",
+      "vehicle": {
+        "name": "Ariane 62",
+        "family": "ariane6",
+        "description": "The Ariane 6 family is currently under development by the European Space Agency, with two variations including the Ariane 62 with two solid boosters intended for government and scientific missions.",
+        "length_m": 63.0,
+        "diameter_m": 5.4
+      },
+      "mission": {
+        "name": "Metop-SG B1",
+        "type": "Earth Science",
+        "description": "Second of EUMETSAT's second generation of Metop weather satellites.",
+        "orbit": "Sun-Synchronous Orbit",
+        "orbit_abbrev": "SSO"
+      },
+      "pad": {
+        "name": "Ariane Launch Area 4",
+        "location": "Guiana Space Centre, French Guiana",
+        "country_code": "GF"
+      },
+      "vandenberg": false,
+      "webcasts": [
+        {
+          "url": "https://www.youtube.com/watch?v=mBuMJ2oDjbQ",
+          "title": "Postponed | Flight VA272 | Metop-SGB1 | Ariane 6 | Arianespace",
+          "type": "Official Webcast"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=KctsOOi_jis",
+          "title": "MetOp-SG-B1 launch on Ariane 6 (Official broadcast)",
+          "type": "Official Webcast"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=PK3ktub36WM",
+          "title": "Report | Vol VA272 | Metop-SGB1 | Ariane 6 I Arianespace",
+          "type": "Official Webcast"
+        }
+      ],
+      "webcast_live": false,
+      "image": {
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
+        "credit": "ESA/CNES/Arianespace/ArianeGroup/Optique vidéo du CSG–S. Martin"
+      },
+      "probability": null
+    },
+    {
+      "id": "912a8aee-8fc2-47b4-81a5-040fa0e0a36f",
+      "name": "Vega-C | IRIDE 1",
+      "slug": "vega-c-iride-1",
+      "net": "2026-12-31T00:00:00Z",
+      "window_start": "2026-12-31T00:00:00Z",
+      "window_end": "2026-12-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "name": "To Be Determined",
+        "abbrev": "TBD"
+      },
+      "net_precision": {
+        "abbrev": "M",
+        "name": "Month"
+      },
+      "provider": "Avio S.p.A",
+      "provider_abbrev": "Avio",
+      "vehicle": {
+        "name": "Vega-C",
+        "family": "vega",
+        "description": "Vega-C is a single-body rocket nearly 35 m high with that weighs 210 tonnes on the launch pad. As with Vega, its main elements are three solid-propellant stages, an upper stage powered by a reignitable liquid-propellant engine and a payload fairing. Vega-C's P120C first stage replaces Vega’s smaller P80 to provide a significant increase in thrust at liftoff. It is also used as boosters (2 or 4) for the Ariane 6 rocket.",
+        "length_m": 34.8,
+        "diameter_m": 3.0
+      },
+      "mission": {
+        "name": "IRIDE 1",
+        "type": "Earth Science",
+        "description": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard.",
+        "orbit": "Low Earth Orbit",
+        "orbit_abbrev": "LEO"
+      },
+      "pad": {
+        "name": "Ariane Launch Area 1 (ELV)",
+        "location": "Guiana Space Centre, French Guiana",
+        "country_code": "GF"
+      },
+      "vandenberg": false,
+      "webcasts": [],
+      "webcast_live": false,
+      "image": {
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193950.jpeg",
+        "credit": "ESA/CNES/Arianespace/Optique vidéo du CSG–S. Martin"
       },
       "probability": null
     },
