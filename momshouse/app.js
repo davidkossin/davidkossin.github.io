@@ -29,8 +29,122 @@
     });
   });
 
-  /* ---------- Laundry gallery ---------- */
-  var items = [
+  /* ---------- Before + concept galleries ---------- */
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function detailsHTML(it) {
+    var h = "<h4>" + esc(it.title) + "</h4><p class=\"sub\">" + esc(it.sub) + "</p>";
+    if (it.swatches) {
+      h += "<div class=\"swatches\" aria-hidden=\"true\">" + it.swatches.map(function (c) { return "<span style=\"background:" + c + "\"></span>"; }).join("") + "</div>";
+    }
+    h += "<dl>" + it.rows.map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("") + "</dl>";
+    return h;
+  }
+
+  function setImg(img, it) {
+    img.src = it.src;
+    img.alt = it.alt;
+    img.width = it.w;
+    img.height = it.h;
+  }
+
+  function initGallery(prefix, items) {
+    var byId = {};
+    items.forEach(function (it, i) { it.index = i; byId[it.id] = it; });
+    function el(id) { return document.getElementById(prefix + id); }
+
+    var thumbs = el("thumbs");
+    var current = items[0];
+    var cmpBefore = items[0];
+    var cmpConcept = items.filter(function (it) { return it.kind === "concept"; })[0];
+    var mode = "single";
+
+    items.forEach(function (it) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "thumb";
+      b.setAttribute("role", "tab");
+      b.dataset.id = it.id;
+      b.setAttribute("aria-selected", "false");
+      b.innerHTML = "<img src=\"" + it.src + "\" alt=\"\" width=\"36\" height=\"46\" loading=\"lazy\"><span>" + esc(it.short) + "</span>";
+      b.addEventListener("click", function () {
+        if (mode === "compare") {
+          if (it.kind === "before") cmpBefore = it; else cmpConcept = it;
+          renderCompare();
+        } else {
+          current = it;
+          renderSingle();
+        }
+      });
+      thumbs.appendChild(b);
+    });
+
+    function syncThumbs() {
+      thumbs.querySelectorAll(".thumb").forEach(function (b) {
+        var it = byId[b.dataset.id];
+        var sel = mode === "compare" ? (it === cmpBefore || it === cmpConcept) : it === current;
+        b.setAttribute("aria-selected", String(sel));
+      });
+    }
+
+    function renderSingle() {
+      setImg(el("single-img"), current);
+      var tag = el("single-tag");
+      tag.textContent = current.kind === "before" ? "Before" : "Concept";
+      tag.classList.toggle("is-concept", current.kind === "concept");
+      el("single-title").textContent = current.title;
+      el("single-details").innerHTML = detailsHTML(current);
+      el("single-zoom").setAttribute("aria-label", "Enlarge: " + current.title);
+      syncThumbs();
+    }
+
+    function renderPicks(containerId, kind, selected, onPick) {
+      var c = el(containerId);
+      c.innerHTML = "";
+      items.filter(function (it) { return it.kind === kind; }).forEach(function (it) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = kind === "before" ? it.short.replace("Before: ", "") : it.short;
+        b.setAttribute("aria-pressed", String(it === selected));
+        b.addEventListener("click", function () { onPick(it); });
+        c.appendChild(b);
+      });
+    }
+
+    function renderCompare() {
+      setImg(el("cmp-before-img"), cmpBefore);
+      setImg(el("cmp-concept-img"), cmpConcept);
+      el("cmp-before-title").textContent = cmpBefore.title;
+      el("cmp-concept-title").textContent = cmpConcept.title;
+      el("cmp-before-zoom").setAttribute("aria-label", "Enlarge: " + cmpBefore.title);
+      el("cmp-concept-zoom").setAttribute("aria-label", "Enlarge: " + cmpConcept.title);
+      renderPicks("pick-before", "before", cmpBefore, function (it) { cmpBefore = it; renderCompare(); });
+      renderPicks("pick-concept", "concept", cmpConcept, function (it) { cmpConcept = it; renderCompare(); });
+      el("compare-details").innerHTML = detailsHTML(cmpConcept);
+      syncThumbs();
+    }
+
+    var viewSingle = el("view-single");
+    var viewCompare = el("view-compare");
+    function setMode(m) {
+      mode = m;
+      if (m === "compare" && current.kind === "concept") cmpConcept = current;
+      viewSingle.setAttribute("aria-pressed", String(m === "single"));
+      viewCompare.setAttribute("aria-pressed", String(m === "compare"));
+      el("stage-single").hidden = m !== "single";
+      el("stage-compare").hidden = m !== "compare";
+      if (m === "compare") renderCompare(); else renderSingle();
+    }
+    viewSingle.addEventListener("click", function () { setMode("single"); });
+    viewCompare.addEventListener("click", function () { setMode("compare"); });
+    el("single-zoom").addEventListener("click", function () { lbOpen(current, this, items); });
+    el("cmp-before-zoom").addEventListener("click", function () { lbOpen(cmpBefore, this, items); });
+    el("cmp-concept-zoom").addEventListener("click", function () { lbOpen(cmpConcept, this, items); });
+    renderSingle();
+    return items;
+  }
+
+  var laundryItems = [
     {
       id: "before-sink", kind: "before", short: "Before: Sink", title: "Before (Sink & Machines)",
       src: "images/laundry-before-sink.jpg", w: 1600, h: 2125,
@@ -70,119 +184,13 @@
       rows: [["Cabinets", "Matte charcoal uppers and lowers"], ["Hardware", "Brushed nickel pulls, with a matte black faucet"], ["Counter & pedestals", "Veined quartz counter with an undermount sink; the machines sit side by side without pedestals"], ["Backsplash", "Full-height veined quartz slab that matches the counter"], ["Lighting", "Recessed ceiling lights and under-cabinet lighting"]]
     }
   ];
-  var byId = {};
-  items.forEach(function (it, i) { it.index = i; byId[it.id] = it; });
-
-  var thumbs = document.getElementById("thumbs");
-  var current = items[0];
-  var cmpBefore = items[0];
-  var cmpConcept = items[2];
-  var mode = "single";
-
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-
-  function detailsHTML(it) {
-    var h = "<h4>" + esc(it.title) + "</h4><p class=\"sub\">" + esc(it.sub) + "</p>";
-    if (it.swatches) {
-      h += "<div class=\"swatches\" aria-hidden=\"true\">" + it.swatches.map(function (c) { return "<span style=\"background:" + c + "\"></span>"; }).join("") + "</div>";
-    }
-    h += "<dl>" + it.rows.map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("") + "</dl>";
-    return h;
-  }
-
-  items.forEach(function (it) {
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "thumb";
-    b.setAttribute("role", "tab");
-    b.dataset.id = it.id;
-    b.setAttribute("aria-selected", "false");
-    b.innerHTML = "<img src=\"" + it.src + "\" alt=\"\" width=\"36\" height=\"46\" loading=\"lazy\"><span>" + esc(it.short) + "</span>";
-    b.addEventListener("click", function () {
-      if (mode === "compare") {
-        if (it.kind === "before") cmpBefore = it; else cmpConcept = it;
-        renderCompare();
-      } else {
-        current = it;
-        renderSingle();
-      }
-    });
-    thumbs.appendChild(b);
-  });
-
-  function syncThumbs() {
-    thumbs.querySelectorAll(".thumb").forEach(function (b) {
-      var it = byId[b.dataset.id];
-      var sel = mode === "compare" ? (it === cmpBefore || it === cmpConcept) : it === current;
-      b.setAttribute("aria-selected", String(sel));
-    });
-  }
-
-  function setImg(img, it) {
-    img.src = it.src;
-    img.alt = it.alt;
-    img.width = it.w;
-    img.height = it.h;
-  }
-
-  function renderSingle() {
-    setImg(document.getElementById("single-img"), current);
-    var tag = document.getElementById("single-tag");
-    tag.textContent = current.kind === "before" ? "Before" : "Concept";
-    tag.classList.toggle("is-concept", current.kind === "concept");
-    document.getElementById("single-title").textContent = current.title;
-    document.getElementById("single-details").innerHTML = detailsHTML(current);
-    document.getElementById("single-zoom").setAttribute("aria-label", "Enlarge: " + current.title);
-    syncThumbs();
-  }
-
-  function renderPicks(containerId, kind, selected, onPick) {
-    var c = document.getElementById(containerId);
-    c.innerHTML = "";
-    items.filter(function (it) { return it.kind === kind; }).forEach(function (it) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.textContent = kind === "before" ? it.short.replace("Before: ", "") : it.short.replace("Concept ", "Concept ");
-      b.setAttribute("aria-pressed", String(it === selected));
-      b.addEventListener("click", function () { onPick(it); });
-      c.appendChild(b);
-    });
-  }
-
-  function renderCompare() {
-    setImg(document.getElementById("cmp-before-img"), cmpBefore);
-    setImg(document.getElementById("cmp-concept-img"), cmpConcept);
-    document.getElementById("cmp-before-title").textContent = cmpBefore.title;
-    document.getElementById("cmp-concept-title").textContent = cmpConcept.title;
-    document.getElementById("cmp-before-zoom").setAttribute("aria-label", "Enlarge: " + cmpBefore.title);
-    document.getElementById("cmp-concept-zoom").setAttribute("aria-label", "Enlarge: " + cmpConcept.title);
-    renderPicks("pick-before", "before", cmpBefore, function (it) { cmpBefore = it; renderCompare(); });
-    renderPicks("pick-concept", "concept", cmpConcept, function (it) { cmpConcept = it; renderCompare(); });
-    document.getElementById("compare-details").innerHTML = detailsHTML(cmpConcept);
-    syncThumbs();
-  }
-
-  var viewSingle = document.getElementById("view-single");
-  var viewCompare = document.getElementById("view-compare");
-  function setMode(m) {
-    mode = m;
-    if (m === "compare" && current.kind === "concept") cmpConcept = current;
-    viewSingle.setAttribute("aria-pressed", String(m === "single"));
-    viewCompare.setAttribute("aria-pressed", String(m === "compare"));
-    document.getElementById("stage-single").hidden = m !== "single";
-    document.getElementById("stage-compare").hidden = m !== "compare";
-    if (m === "compare") renderCompare(); else renderSingle();
-  }
-  viewSingle.addEventListener("click", function () { setMode("single"); });
-  viewCompare.addEventListener("click", function () { setMode("compare"); });
-  renderSingle();
 
   /* ---------- Lightbox ---------- */
   var lb = document.getElementById("lightbox");
   var lbImg = document.getElementById("lb-img");
   var lbCap = document.getElementById("lb-cap");
   var lbIndex = 0;
-  var lbList = items;
+  var lbList = laundryItems;
   var lbOpener = null;
   function lbShow(i) {
     lbIndex = (i + lbList.length) % lbList.length;
@@ -192,7 +200,7 @@
   }
   function lbOpen(it, opener, list) {
     lbOpener = opener;
-    lbList = list || items;
+    lbList = list || laundryItems;
     var single = lbList.length < 2;
     document.getElementById("lb-prev").hidden = single;
     document.getElementById("lb-next").hidden = single;
@@ -202,13 +210,7 @@
   function lbClose() {
     if (typeof lb.close === "function" && lb.open) lb.close(); else lb.removeAttribute("open");
   }
-  document.getElementById("single-zoom").addEventListener("click", function () { lbOpen(current, this); });
-  document.getElementById("cmp-before-zoom").addEventListener("click", function () { lbOpen(cmpBefore, this); });
-  document.getElementById("cmp-concept-zoom").addEventListener("click", function () { lbOpen(cmpConcept, this); });
-  var kitchenItem = { index: 0, src: "images/kitchen-before.jpg", w: 1600, h: 1205,
-    alt: "The galley kitchen today with dark granite countertops, honey wood cabinets, and stainless steel appliances",
-    title: "Kitchen today: dark granite countertops" };
-  document.getElementById("kitchen-zoom").addEventListener("click", function () { lbOpen(kitchenItem, this, [kitchenItem]); });
+
   var guttersItem = { index: 0, src: "images/gutters-before.jpg", w: 1600, h: 1205,
     alt: "White aluminum gutter with plants sprouting out of it and staining around the downspout elbow seam",
     title: "Gutters today: plants growing in the gutter" };
@@ -217,16 +219,7 @@
     alt: "White aluminum sliding screen door with shredded mesh pulled out of the spline and debris in the bottom track",
     title: "Screen door today: torn mesh and debris in the track" };
   document.getElementById("screens-zoom").addEventListener("click", function () { lbOpen(screensItem, this, [screensItem]); });
-  var closetItems = [
-    { index: 0, src: "images/master-closets-1.jpg", w: 1600, h: 1205,
-      alt: "Master bath dressing hallway with bronze-framed mirrored sliding closet doors on the left wall",
-      title: "Master bath dressing hallway: mirrored closet doors on the left wall" },
-    { index: 1, src: "images/master-closets-2.jpg", w: 1600, h: 1205,
-      alt: "Master bath dressing hallway with mirrored sliding closet doors on both sides, leading to the dark slate master bath",
-      title: "Master bath dressing hallway: mirrored closet doors on both sides" }
-  ];
-  document.getElementById("closets-zoom-1").addEventListener("click", function () { lbOpen(closetItems[0], this, closetItems); });
-  document.getElementById("closets-zoom-2").addEventListener("click", function () { lbOpen(closetItems[1], this, closetItems); });
+
   document.getElementById("lb-close").addEventListener("click", lbClose);
   document.getElementById("lb-prev").addEventListener("click", function () { lbShow(lbIndex - 1); });
   document.getElementById("lb-next").addEventListener("click", function () { lbShow(lbIndex + 1); });
@@ -236,6 +229,86 @@
     if (e.key === "ArrowLeft") { e.preventDefault(); lbShow(lbIndex - 1); }
     if (e.key === "ArrowRight") { e.preventDefault(); lbShow(lbIndex + 1); }
   });
+
+  var kitchenItems = [
+    {
+      id: "kitchen-before", kind: "before", short: "Before: Kitchen", title: "Before: Kitchen today",
+      src: "images/kitchen-before.jpg", w: 1600, h: 1205,
+      alt: "The galley kitchen today: two counter runs with dark granite countertops, honey wood raised-panel cabinets, stainless steel appliances, and the double-basin sink under the window",
+      sub: "The galley kitchen as it is today.",
+      rows: [["Layout", "Galley kitchen with two counter runs: the sink and dishwasher on the right under the window, and the range, microwave, and refrigerator on the left"], ["Counters", "Dark black granite countertops with a 4-inch granite backsplash and beige wall tile above"], ["Cabinets", "Warm honey wood raised-panel cabinets"], ["Fixtures", "Stainless steel appliances and an undermount double-basin sink"]]
+    },
+    {
+      id: "kitchen-bright", kind: "concept", short: "Option 1: Bright White", title: "Option 1: Bright White Quartz & Subway Tile",
+      src: "images/kitchen-mockup-bright-white.jpg", w: 1152, h: 864,
+      alt: "Option 1: crisp pure-white quartz countertops and a glossy white subway tile backsplash, with the existing honey wood cabinets",
+      sub: "Crisp white quartz and glossy white subway tile",
+      swatches: ["#f7f6f2", "#ffffff", "#c99555", "#d9d3c8"],
+      rows: [["Counters", "Crisp pure-white quartz replacing the dark granite"], ["Backsplash", "Clean glossy white subway tile"], ["Cabinets", "Existing honey wood cabinets stay"]]
+    },
+    {
+      id: "kitchen-veined", kind: "concept", short: "Option 2: Soft Veined", title: "Option 2: Soft Veined Calacatta Quartz & Slab Backsplash",
+      src: "images/kitchen-mockup-veined-quartz.jpg", w: 1152, h: 864,
+      alt: "Option 2: soft veined Calacatta quartz with warm gray and taupe veining, continued up the wall as a full-height slab backsplash",
+      sub: "Soft veining, carried up the wall",
+      swatches: ["#f4f1ea", "#cfc6ba", "#b7aa9c", "#c99555"],
+      rows: [["Counters", "Soft veined Calacatta quartz with subtle warm gray and taupe veining"], ["Backsplash", "The same veining runs continuously up the wall as a full-height slab backsplash"], ["Cabinets", "Existing honey wood cabinets stay"]]
+    },
+    {
+      id: "kitchen-warm", kind: "concept", short: "Option 3: Warm Neutral", title: "Option 3: Warm Neutral Quartz & Cream Zellige Tile",
+      src: "images/kitchen-mockup-warm-neutral.jpg", w: 1152, h: 864,
+      alt: "Option 3: warm neutral quartz with cream veining and a handmade-look cream tile backsplash, beside the honey wood cabinets",
+      sub: "Warm cream veining and handmade-look cream tile",
+      swatches: ["#f3ead8", "#e4d3b4", "#c99555", "#d8c7a4"],
+      rows: [["Counters", "Taj Mahal quartzite-look warm cream veining"], ["Backsplash", "Handmade-look cream tile that harmonizes with the honey wood cabinets and floor"], ["Cabinets", "Existing honey wood cabinets stay"]]
+    }
+  ];
+
+  var closetGalleryItems = [
+    {
+      id: "closets-before-both", kind: "before", short: "Before: Both sides", title: "Before: Both sides, looking toward the master bath",
+      src: "images/master-closets-2.jpg", w: 1600, h: 1205,
+      alt: "The master bath dressing hallway with mirrored sliding closet doors on both sides, leading into the updated master bath with dark slate tile",
+      sub: "The dressing hallway today, looking toward the master bath.",
+      rows: [["Doors", "Dated 1980s bronze-framed mirrored bypass sliding closet doors on both sides"], ["Tracks", "Old bronze top and floor tracks"], ["Beyond", "The updated master bath with dark slate tile"]]
+    },
+    {
+      id: "closets-before-left", kind: "before", short: "Before: Left wall", title: "Before: Mirrored closet doors on the left wall",
+      src: "images/master-closets-1.jpg", w: 1600, h: 1205,
+      alt: "The master bath dressing hallway with bronze-framed mirrored sliding closet doors along the left wall, one section open to show shelving and shoe storage",
+      sub: "The left wall of the dressing hallway today.",
+      rows: [["Doors", "Bronze-framed mirrored sliding closet doors along the left wall"], ["Inside", "One section is open, showing shelving and shoe storage"], ["Tracks", "Old bronze top and floor tracks"]]
+    },
+    {
+      id: "closets-frosted", kind: "concept", short: "Option 1: Frosted Glass", title: "Option 1: Frosted Fluted Glass & Matte Black Frames",
+      src: "images/closets-mockup-frosted-glass.jpg", w: 1152, h: 864,
+      alt: "Option 1: frosted fluted glass sliding closet doors in ultra-slim matte black aluminum frames",
+      sub: "Architectural reeded glass in slim black frames",
+      swatches: ["#d5ddd8", "#1f1f1f", "#8d6a45", "#cfc8be"],
+      rows: [["Doors", "Architectural reeded glass in ultra-slim black aluminum frames"], ["Look", "The black frames tie into the dark slate bathroom tile"], ["Style", "Frosted fluted glass bypass sliders"]]
+    },
+    {
+      id: "closets-white", kind: "concept", short: "Option 2: White Panel", title: "Option 2: Clean White Slim-Shaker Panels",
+      src: "images/closets-mockup-white-panel.jpg", w: 1152, h: 864,
+      alt: "Option 2: crisp matte-white slim-shaker sliding closet doors with recessed matte-black pulls",
+      sub: "Bright, timeless white panels",
+      swatches: ["#f7f6f2", "#1f1f1f", "#8d6a45", "#e7e2da"],
+      rows: [["Doors", "Crisp matte-white solid bypass sliders with a slim-shaker panel"], ["Hardware", "Recessed matte-black pulls"], ["Look", "Bright and timeless, and coordinates with the laundry room doors"]]
+    },
+    {
+      id: "closets-wood", kind: "concept", short: "Option 3: Warm Wood", title: "Option 3: Warm Natural White Oak Panels",
+      src: "images/closets-mockup-warm-wood.jpg", w: 1152, h: 864,
+      alt: "Option 3: warm natural white oak flat-panel sliding closet doors with vertical grain and recessed black pulls",
+      sub: "Vertical-grain white oak",
+      swatches: ["#c9a27a", "#1f1f1f", "#8d6a45", "#e6d3b8"],
+      rows: [["Doors", "Flat-panel vertical-grain wood bypass sliders"], ["Hardware", "Minimalist recessed black pulls"], ["Look", "Warm natural white oak that bridges the hardwood floor and the slate bath"]]
+    }
+  ];
+
+
+  initGallery("", laundryItems);
+  initGallery("kitchen-", kitchenItems);
+  initGallery("closets-", closetGalleryItems);
 
   /* ---------- Quote comparison (illustrative example data) ---------- */
   var quotes = {
@@ -384,6 +457,7 @@
       persist();
       paintAnswers();
       showSaved(projectOf(key));
+      if (window.momshousePendingRefresh) window.momshousePendingRefresh();
     });
   });
   document.querySelectorAll("textarea[data-note]").forEach(function (t) {
@@ -439,4 +513,81 @@
       } else manual();
     });
   }
+
+  /* ---------- Pending tasks ---------- */
+  var PENDING_KEY = "momshouse-pending-v1";
+  var standaloneDone = {};
+  try {
+    var pendingRaw = window.localStorage.getItem(PENDING_KEY);
+    if (pendingRaw) standaloneDone = JSON.parse(pendingRaw) || {};
+  } catch (e) { standaloneDone = {}; }
+  function persistPending() {
+    try { window.localStorage.setItem(PENDING_KEY, JSON.stringify(standaloneDone)); } catch (e) { /* keep going for this visit */ }
+  }
+  function refreshPending() {
+    var open = 0;
+    document.querySelectorAll(".pending-item").forEach(function (item) {
+      var done = false;
+      var answer = "";
+      if (item.dataset.pendingQ) {
+        answer = saved.answers[item.dataset.pendingQ] || "";
+        done = !!answer;
+      } else if (item.dataset.standalone) {
+        done = !!standaloneDone[item.dataset.standalone];
+      }
+      item.classList.toggle("is-done", done);
+      var status = item.querySelector("[data-status]");
+      if (status) status.textContent = done ? "Done" : "Pending";
+      var ans = item.querySelector("[data-answer]");
+      if (ans) ans.textContent = answer ? "Your answer: " + answer : "";
+      if (!done) open++;
+    });
+    var count = document.getElementById("pending-count");
+    if (count) count.textContent = String(open);
+    var jump = document.getElementById("jump-pending");
+    if (jump) jump.setAttribute("aria-label", "Jump to Pending Tasks, " + open + (open === 1 ? " task still open" : " tasks still open"));
+    var summary = document.getElementById("pending-summary");
+    if (summary) {
+      summary.textContent = open === 0
+        ? "All pending tasks are done."
+        : open + (open === 1 ? " task is" : " tasks are") + " still open. Answering a question on a project card marks that task done.";
+    }
+  }
+  window.momshousePendingRefresh = refreshPending;
+  var hoa = document.getElementById("hoa-done");
+  if (hoa) {
+    hoa.checked = !!standaloneDone.hoa;
+    hoa.addEventListener("change", function () {
+      if (hoa.checked) standaloneDone.hoa = true; else delete standaloneDone.hoa;
+      persistPending();
+      refreshPending();
+    });
+  }
+  function showAllProjects() {
+    var all = document.querySelector('.chip[data-filter="all"]');
+    if (all && all.getAttribute("aria-pressed") !== "true") all.click();
+  }
+  document.querySelectorAll(".goto-project").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      showAllProjects();
+      var target = document.getElementById(btn.dataset.target);
+      if (!target) return;
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      var heading = target.querySelector("h3");
+      if (heading) {
+        heading.setAttribute("tabindex", "-1");
+        heading.focus({ preventScroll: true });
+      }
+    });
+  });
+  var jumpPending = document.getElementById("jump-pending");
+  if (jumpPending) {
+    jumpPending.addEventListener("click", function (e) {
+      var target = document.getElementById("pending-tasks");
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+  refreshPending();
 })();
