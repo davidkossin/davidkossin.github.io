@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T17:21:08Z",
+  "updated": "2026-12-24T23:05:36Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
@@ -96,52 +96,6 @@
       "probability": null
     },
     {
-      "id": "5aa3575e-f3ff-48ec-969f-e7e4c669f866",
-      "name": "Electron | BlackSky Gen-3 7",
-      "slug": "electron-blacksky-gen-3-7",
-      "net": "2026-12-26T12:45:00Z",
-      "window_start": "2026-12-26T12:45:00Z",
-      "window_end": "2026-12-26T15:00:00Z",
-      "status": {
-        "id": 1,
-        "name": "Go for Launch",
-        "abbrev": "Go"
-      },
-      "net_precision": {
-        "abbrev": "HR",
-        "name": "Hour"
-      },
-      "provider": "Rocket Lab",
-      "provider_abbrev": "RL",
-      "vehicle": {
-        "name": "Electron",
-        "family": "electron",
-        "description": "Electron is a two-stage orbital expendable launch vehicle (with an optional third stage) developed by the American aerospace company Rocket Lab. Electron is a small-lift launch vehicle designed to launch small satellites and cubesats to sun-synchronous orbit and low earth orbit. The Electron is the first orbital class rocket to use electric-pump-fed engines, powered by the 9 Rutherford engines on the first stage. It is also used as a suborbital testbed (called HASTE) for hypersonics research.",
-        "length_m": 18.0,
-        "diameter_m": 1.2
-      },
-      "mission": {
-        "name": "BlackSky Gen-3 7",
-        "type": "Earth Science",
-        "description": "Note: Payload and customer identities uncertain and is per launch drop zones locations, TBC.\r\n\r\n\r\n7th of the BlackSky Gen-3 high resolution Earth-imaging satellites.",
-        "orbit": "Low Earth Orbit",
-        "orbit_abbrev": "LEO"
-      },
-      "pad": {
-        "name": "Unknown Pad",
-        "location": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-        "country_code": "NZ"
-      },
-      "vandenberg": false,
-      "webcasts": [],
-      "webcast_live": false,
-      "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
-        "credit": null
-      },
-      "probability": null
-    },
-    {
       "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
       "name": "Falcon 9 Block 5 | Starlink Group 15-21",
       "slug": "falcon-9-block-5-starlink-group-15-21",
@@ -230,6 +184,52 @@
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/smart_dragon_3__image_thumbnail_20240925074607.jpeg",
         "credit": "CASC"
+      },
+      "probability": null
+    },
+    {
+      "id": "5aa3575e-f3ff-48ec-969f-e7e4c669f866",
+      "name": "Electron | BlackSky Gen-3 7",
+      "slug": "electron-blacksky-gen-3-7",
+      "net": "2026-12-27T12:15:00Z",
+      "window_start": "2026-12-27T12:15:00Z",
+      "window_end": "2026-12-27T15:00:00Z",
+      "status": {
+        "id": 1,
+        "name": "Go for Launch",
+        "abbrev": "Go"
+      },
+      "net_precision": {
+        "abbrev": "HR",
+        "name": "Hour"
+      },
+      "provider": "Rocket Lab",
+      "provider_abbrev": "RL",
+      "vehicle": {
+        "name": "Electron",
+        "family": "electron",
+        "description": "Electron is a two-stage orbital expendable launch vehicle (with an optional third stage) developed by the American aerospace company Rocket Lab. Electron is a small-lift launch vehicle designed to launch small satellites and cubesats to sun-synchronous orbit and low earth orbit. The Electron is the first orbital class rocket to use electric-pump-fed engines, powered by the 9 Rutherford engines on the first stage. It is also used as a suborbital testbed (called HASTE) for hypersonics research.",
+        "length_m": 18.0,
+        "diameter_m": 1.2
+      },
+      "mission": {
+        "name": "BlackSky Gen-3 7",
+        "type": "Earth Science",
+        "description": "Note: Payload and customer identities uncertain and is per launch drop zones locations, TBC.\r\n\r\n\r\n7th of the BlackSky Gen-3 high resolution Earth-imaging satellites.",
+        "orbit": "Low Earth Orbit",
+        "orbit_abbrev": "LEO"
+      },
+      "pad": {
+        "name": "Unknown Pad",
+        "location": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+        "country_code": "NZ"
+      },
+      "vandenberg": false,
+      "webcasts": [],
+      "webcast_live": false,
+      "image": {
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
+        "credit": null
       },
       "probability": null
     },
@@ -348,12 +348,58 @@
       "probability": null
     },
     {
+      "id": "82949491-5117-4e7c-8d48-10304d2868ca",
+      "name": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
+      "slug": "soyuz-21bfregat-kosmos-eks-7tundra-7",
+      "net": "2026-12-31T00:00:00Z",
+      "window_start": "2026-12-31T00:00:00Z",
+      "window_end": "2026-12-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "name": "To Be Determined",
+        "abbrev": "TBD"
+      },
+      "net_precision": {
+        "abbrev": "M",
+        "name": "Month"
+      },
+      "provider": "Russian Space Forces",
+      "provider_abbrev": "VKS",
+      "vehicle": {
+        "name": "Soyuz 2.1b Fregat",
+        "family": "soyuz",
+        "description": "Soyuz-2, GRAU index 14A14, is the collective designation for the 21st-century version of the Russian Soyuz rocket. In its basic form, it is a three-stage carrier rocket for placing payloads into low Earth orbit. The first-stage boosters and two core stages feature uprated engines with improved injection systems, compared to the previous versions of the Soyuz. Digital flight control and telemetry systems allow the rocket to be launched from a fixed launch platform, whereas the launch platforms for earlier Soyuz rockets had to be rotated as the rocket could not perform a roll to change its heading in flight.\r\n\r\nThe Soyuz 2.1b represents the latest development stage of the proven rocket.\r\n\r\nIt uses the new RD-0124 engines in the first three stages, coupled with an improved injection system that significantly boosts the performance of the Soyuz.\r\nFurthermore, she wears a new, digital startup",
+        "length_m": 46.3,
+        "diameter_m": 2.95
+      },
+      "mission": {
+        "name": "Kosmos (EKS 7/Tundra 7?)",
+        "type": "Government/Top Secret",
+        "description": "Note: Payload identity highly uncertain and is based on launch drop zone locations, TBC.\r\n\r\nThe Tundra or EKS (meaning Unified Space System) series of satellites is the next generation of Russian early warning satellites.",
+        "orbit": "Elliptical Orbit",
+        "orbit_abbrev": "Elliptical"
+      },
+      "pad": {
+        "name": "Unknown Pad",
+        "location": "Plesetsk Cosmodrome, Russian Federation",
+        "country_code": "RU"
+      },
+      "vandenberg": false,
+      "webcasts": [],
+      "webcast_live": false,
+      "image": {
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193901.jpeg",
+        "credit": "Roscosmos"
+      },
+      "probability": null
+    },
+    {
       "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
       "name": "Falcon 9 Block 5 | Starlink Group 15-19",
       "slug": "falcon-9-block-5-starlink-group-15-19",
-      "net": "2026-12-30T18:21:00Z",
-      "window_start": "2026-12-30T18:21:00Z",
-      "window_end": "2026-12-30T22:21:00Z",
+      "net": "2027-01-02T17:38:00Z",
+      "window_start": "2027-01-02T17:38:00Z",
+      "window_end": "2027-01-02T21:38:00Z",
       "status": {
         "id": 1,
         "name": "Go for Launch",
@@ -405,98 +451,6 @@
       "webcast_live": false,
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192320.png",
-        "credit": "SpaceX"
-      },
-      "probability": null
-    },
-    {
-      "id": "82949491-5117-4e7c-8d48-10304d2868ca",
-      "name": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
-      "slug": "soyuz-21bfregat-kosmos-eks-7tundra-7",
-      "net": "2026-12-31T00:00:00Z",
-      "window_start": "2026-12-31T00:00:00Z",
-      "window_end": "2026-12-31T00:00:00Z",
-      "status": {
-        "id": 2,
-        "name": "To Be Determined",
-        "abbrev": "TBD"
-      },
-      "net_precision": {
-        "abbrev": "M",
-        "name": "Month"
-      },
-      "provider": "Russian Space Forces",
-      "provider_abbrev": "VKS",
-      "vehicle": {
-        "name": "Soyuz 2.1b Fregat",
-        "family": "soyuz",
-        "description": "Soyuz-2, GRAU index 14A14, is the collective designation for the 21st-century version of the Russian Soyuz rocket. In its basic form, it is a three-stage carrier rocket for placing payloads into low Earth orbit. The first-stage boosters and two core stages feature uprated engines with improved injection systems, compared to the previous versions of the Soyuz. Digital flight control and telemetry systems allow the rocket to be launched from a fixed launch platform, whereas the launch platforms for earlier Soyuz rockets had to be rotated as the rocket could not perform a roll to change its heading in flight.\r\n\r\nThe Soyuz 2.1b represents the latest development stage of the proven rocket.\r\n\r\nIt uses the new RD-0124 engines in the first three stages, coupled with an improved injection system that significantly boosts the performance of the Soyuz.\r\nFurthermore, she wears a new, digital startup",
-        "length_m": 46.3,
-        "diameter_m": 2.95
-      },
-      "mission": {
-        "name": "Kosmos (EKS 7/Tundra 7?)",
-        "type": "Government/Top Secret",
-        "description": "Note: Payload identity highly uncertain and is based on launch drop zone locations, TBC.\r\n\r\nThe Tundra or EKS (meaning Unified Space System) series of satellites is the next generation of Russian early warning satellites.",
-        "orbit": "Elliptical Orbit",
-        "orbit_abbrev": "Elliptical"
-      },
-      "pad": {
-        "name": "Unknown Pad",
-        "location": "Plesetsk Cosmodrome, Russian Federation",
-        "country_code": "RU"
-      },
-      "vandenberg": false,
-      "webcasts": [],
-      "webcast_live": false,
-      "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193901.jpeg",
-        "credit": "Roscosmos"
-      },
-      "probability": null
-    },
-    {
-      "id": "56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49",
-      "name": "Falcon 9 Block 5 | NROL-195",
-      "slug": "falcon-9-block-5-nrol-195",
-      "net": "2027-01-03T08:50:00Z",
-      "window_start": "2027-01-03T08:50:00Z",
-      "window_end": "2027-01-03T12:50:00Z",
-      "status": {
-        "id": 8,
-        "name": "To Be Confirmed",
-        "abbrev": "TBC"
-      },
-      "net_precision": {
-        "abbrev": "MIN",
-        "name": "Minute"
-      },
-      "provider": "SpaceX",
-      "provider_abbrev": "SpX",
-      "vehicle": {
-        "name": "Falcon 9 Block 5",
-        "family": "falcon9",
-        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
-        "length_m": 70.0,
-        "diameter_m": 3.65
-      },
-      "mission": {
-        "name": "NROL-195",
-        "type": "Government/Top Secret",
-        "description": "Seventeenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
-        "orbit": "Low Earth Orbit",
-        "orbit_abbrev": "LEO"
-      },
-      "pad": {
-        "name": "Space Launch Complex 4E",
-        "location": "Vandenberg SFB, CA, USA",
-        "country_code": "US"
-      },
-      "vandenberg": true,
-      "webcasts": [],
-      "webcast_live": false,
-      "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_thumbnail_20241024165957.jpeg",
         "credit": "SpaceX"
       },
       "probability": null
@@ -927,6 +881,52 @@
       "webcast_live": false,
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192522.jpeg",
+        "credit": "SpaceX"
+      },
+      "probability": null
+    },
+    {
+      "id": "56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49",
+      "name": "Falcon 9 Block 5 | NROL-195",
+      "slug": "falcon-9-block-5-nrol-195",
+      "net": "2027-01-31T00:00:00Z",
+      "window_start": "2027-01-31T00:00:00Z",
+      "window_end": "2027-01-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "name": "To Be Determined",
+        "abbrev": "TBD"
+      },
+      "net_precision": {
+        "abbrev": "M",
+        "name": "Month"
+      },
+      "provider": "SpaceX",
+      "provider_abbrev": "SpX",
+      "vehicle": {
+        "name": "Falcon 9 Block 5",
+        "family": "falcon9",
+        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
+        "length_m": 70.0,
+        "diameter_m": 3.65
+      },
+      "mission": {
+        "name": "NROL-195",
+        "type": "Government/Top Secret",
+        "description": "Seventeenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
+        "orbit": "Low Earth Orbit",
+        "orbit_abbrev": "LEO"
+      },
+      "pad": {
+        "name": "Space Launch Complex 4E",
+        "location": "Vandenberg SFB, CA, USA",
+        "country_code": "US"
+      },
+      "vandenberg": true,
+      "webcasts": [],
+      "webcast_live": false,
+      "image": {
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_thumbnail_20241024165957.jpeg",
         "credit": "SpaceX"
       },
       "probability": null
