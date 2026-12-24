@@ -347,4 +347,96 @@
     });
   });
   renderQuotes("stone");
+
+  /* ---------- Tap-to-pick choices (saved on this device) ---------- */
+  var STORE_KEY = "momshouse-choices-v1";
+  var QUESTIONS = [
+    { project: "laundry", title: "Laundry Room Renovation", items: [["laundry-style", "Favorite style"], ["laundry-pedestals", "Keep washer & dryer pedestals"]] },
+    { project: "kitchen", title: "Kitchen Countertops Replacement", items: [["kitchen-look", "Countertop look"], ["kitchen-backsplash", "Replace backsplash too"]] },
+    { project: "closets", title: "Master Bath Closet Doors Replacement", items: [["closets-style", "Preferred style"]] },
+    { project: "screens", title: "Patio Screen Doors", items: [["screens-count", "How many doors need work"], ["screens-mesh", "Upgrade to pet-resistant mesh"]] },
+    { project: "gutters", title: "Roof Gutter Cleaning & Inspection", items: [["gutters-guards", "Add gutter guards after cleaning"]] }
+  ];
+  var saved = { answers: {}, notes: {} };
+  try {
+    var raw = window.localStorage.getItem(STORE_KEY);
+    if (raw) { var parsed = JSON.parse(raw); saved.answers = parsed.answers || {}; saved.notes = parsed.notes || {}; }
+  } catch (e) { /* storage unavailable: choices still work for this visit */ }
+  function persist() {
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(saved)); return true; } catch (e) { return false; }
+  }
+  function projectOf(key) { return key.split("-")[0]; }
+  function showSaved(project) {
+    var el = document.querySelector('[data-saved-for="' + project + '"]');
+    if (!el) return;
+    el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Saved automatically';
+  }
+  function paintAnswers() {
+    document.querySelectorAll(".pill[data-q]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(saved.answers[b.dataset.q] === b.dataset.v));
+    });
+  }
+  document.querySelectorAll(".pill[data-q]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var key = b.dataset.q;
+      if (saved.answers[key] === b.dataset.v) delete saved.answers[key];
+      else saved.answers[key] = b.dataset.v;
+      persist();
+      paintAnswers();
+      showSaved(projectOf(key));
+    });
+  });
+  document.querySelectorAll("textarea[data-note]").forEach(function (t) {
+    var pid = t.dataset.note;
+    if (saved.notes[pid]) t.value = saved.notes[pid];
+    t.addEventListener("input", function () {
+      if (t.value.trim()) saved.notes[pid] = t.value; else delete saved.notes[pid];
+      persist();
+      showSaved(pid);
+    });
+  });
+  paintAnswers();
+  QUESTIONS.forEach(function (p) {
+    var answered = p.items.some(function (it) { return saved.answers[it[0]]; }) || saved.notes[p.project];
+    if (answered) showSaved(p.project);
+  });
+
+  function choicesText() {
+    var lines = ["Mom's House Renovations: Our Choices", ""];
+    QUESTIONS.forEach(function (p) {
+      lines.push(p.title);
+      p.items.forEach(function (it) {
+        lines.push("- " + it[1] + ": " + (saved.answers[it[0]] || "No answer yet"));
+      });
+      if (saved.notes[p.project] && saved.notes[p.project].trim()) lines.push("- Note: " + saved.notes[p.project].trim());
+      lines.push("");
+    });
+    return lines.join("\n").trim();
+  }
+  var copyBtn = document.getElementById("copy-choices");
+  var copyFeedback = document.getElementById("copy-feedback");
+  var copyFallback = document.getElementById("copy-fallback");
+  function fallbackCopy(text) {
+    copyFallback.hidden = false;
+    copyFallback.value = text;
+    copyFallback.focus();
+    copyFallback.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    if (ok) copyFallback.hidden = true;
+    return ok;
+  }
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var text = choicesText();
+      var done = function () { copyFeedback.textContent = "Copied! Ready to paste in a text or email"; };
+      var manual = function () {
+        if (fallbackCopy(text)) done();
+        else copyFeedback.textContent = "Your choices are shown below. Select the text and copy it.";
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, manual);
+      } else manual();
+    });
+  }
 })();
