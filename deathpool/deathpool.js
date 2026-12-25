@@ -1,0 +1,272 @@
+(function () {
+  "use strict";
+
+  const API_BASE = window.CELEB_API_BASE || "https://celeb-watch.dkossin.workers.dev";
+  const POLL_MS = 20000;
+
+  let state = null;
+  const pending = new Map(); // pick id -> desired checked, while a save is in flight
+  const lastTap = new Map(); // pick id -> timestamp, guards accidental double taps
+  let loading = false;
+
+  const $ = (id) => document.getElementById(id);
+
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  async function api(path, options = {}) {
+    const opts = { ...options, headers: { ...(options.headers || {}) }, cache: "no-store" };
+    if (opts.body && typeof opts.body === "object") {
+      opts.headers["Content-Type"] = "application/json";
+      opts.body = JSON.stringify(opts.body);
+    }
+    const res = await fetch(API_BASE + path, opts);
+    let data;
+    try {
+      data = await res.json();
+    } catch {
+      data = { error: "Bad response from server." };
+    }
+    if (!res.ok) {
+      const err = new Error(data.error || res.statusText);
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  }
+
+  function ordinal(n) {
+    const s = ["th", "st", "nd", "rd"];
+    const v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  }
+
+  function ranked(players) {
+    const order = new Map(players.map((p, i) => [p.id, i]));
+    const sorted = [...players].sort((a, b) => b.score - a.score || order.get(a.id) - order.get(b.id));
+    const counts = new Map();
+    for (const p of sorted) counts.set(p.score, (counts.get(p.score) || 0) + 1);
+    let rank = 0;
+    let prev = null;
+    return sorted.map((p, i) => {
+      if (prev === null || p.score !== prev) rank = i + 1;
+      prev = p.score;
+      const tied = counts.get(p.score) > 1;
+      return { ...p, rank, rankLabel: (tied ? "T-" : "") + ordinal(rank) };
+    });
+  }
+
+  function isTbd(p) {
+    return p.status === "tbd" && p.total === 0;
+  }
+
+  function formatWhen(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "";
+    return new Intl.DateTimeFormat("en-US", {
+      month: "short",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+    }).format(d);
+  }
+
+  function setStatus(text, kind) {
+    const el = $("sync-status");
+    el.textContent = text;
+    el.className = "sync-status" + (kind ? " " + kind : "");
+  }
+
+  function renderScoreboard() {
+    const list = $("scoreboard");
+    const rows = ranked(state.players);
+    const anyPoints = rows.some((p) => p.score > 0);
+    list.innerHTML = rows
+      .map((p) => {
+        const tbd = isTbd(p);
+        const denom = tbd ? 10 : p.total || 10;
+        const pct = Math.max(0, Math.min(100, (p.score / denom) * 100));
+        const progress = tbd
+          ? '<span class="tbd-badge">TBD</span>'
+          : '<div class="bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div>' +
+            '<span class="progress-label">' + p.score + " / " + p.total + "</span>";
+        return (
+          '<li class="score-row' + (anyPoints && p.rank === 1 ? " leader" : "") + '" data-player="' + escapeHtml(p.id) + '">' +
+          '<span class="rank">' + p.rankLabel + "</span>" +
+          '<span class="player-name">' + escapeHtml(p.name) + "</span>" +
+          '<span class="progress-wrap">' + progress + "</span>" +
+          '<span class="points">' + p.score + "<small>" + (p.score === 1 ? "pt" : "pts") + "</small></span>" +
+          "</li>"
+        );
+      })
+      .join("");
+  }
+
+  const CHECK_SVG =
+    '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function renderLists() {
+    const grid = $("lists-grid");
+    grid.innerHTML = state.players
+      .map((p) => {
+        const tbd = isTbd(p);
+        const badge = tbd ? "TBD" : p.score + " / " + p.total;
+        let body;
+        if (tbd) {
+          body = '<p class="tbd-note">2027 picks coming soon (TBD)</p>';
+        } else {
+          const rows = p.picks
+            .map((k) => {
+              const when = k.checked && k.checked_at ? '<span class="checked-when">Checked ' + escapeHtml(formatWhen(k.checked_at)) + "</span>" : "";
+              const busy = pending.has(k.id) ? ' aria-busy="true"' : "";
+              return (
+                '<tr class="' + (k.checked ? "checked" : "") + '" data-pick="' + k.id + '">' +
+                '<td class="celeb-name">' + escapeHtml(k.name) + when + "</td>" +
+                '<td class="check-col"><button type="button" class="check-btn" role="checkbox" aria-checked="' + (k.checked ? "true" : "false") + '"' + busy +
+                ' data-pick="' + k.id + '" aria-label="' + escapeHtml(k.name + ", " + p.name + "'s list") + '">' +
+                '<span class="box" aria-hidden="true"></span>' + CHECK_SVG +
+                "</button></td></tr>"
+              );
+            })
+            .join("");
+          body =
+            '<table class="pick-table"><thead><tr><th scope="col">Celebrity Name</th><th scope="col" class="check-col">Checkmark</th></tr></thead><tbody>' +
+            rows +
+            "</tbody></table>";
+        }
+        return (
+          '<article class="panel list-card" id="list-' + escapeHtml(p.id) + '" aria-labelledby="list-heading-' + escapeHtml(p.id) + '">' +
+          '<div class="list-head"><h3 id="list-heading-' + escapeHtml(p.id) + '">' + escapeHtml(p.name) + "</h3>" +
+          '<span class="score-badge">' + badge + "</span></div>" +
+          body +
+          "</article>"
+        );
+      })
+      .join("");
+  }
+
+  function render() {
+    if (!state) return;
+    renderScoreboard();
+    renderLists();
+  }
+
+  function findPick(id) {
+    for (const p of state.players) {
+      const k = p.picks.find((x) => x.id === id);
+      if (k) return { player: p, pick: k };
+    }
+    return null;
+  }
+
+  function recompute(player) {
+    player.score = player.picks.filter((k) => k.checked).length;
+  }
+
+  // Apply in-flight optimistic values on top of a server state.
+  function applyPending(next) {
+    for (const p of next.players) {
+      for (const k of p.picks) {
+        if (pending.has(k.id)) k.checked = pending.get(k.id);
+      }
+      recompute(p);
+    }
+    return next;
+  }
+
+  async function refresh(manual) {
+    if (loading) return;
+    loading = true;
+    if (manual) setStatus("Refreshing…");
+    try {
+      const data = await api("/api/state");
+      state = applyPending(data);
+      render();
+      const t = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" }).format(new Date());
+      setStatus("Live · updated " + t, "ok");
+    } catch (err) {
+      setStatus("Could not sync. Tap Refresh to try again.", "error");
+    } finally {
+      loading = false;
+    }
+  }
+
+  let toastTimer = null;
+  function toast(msg) {
+    let el = document.querySelector(".toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.className = "toast";
+      el.setAttribute("role", "alert");
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.remove(), 4000);
+  }
+
+  async function toggle(id) {
+    if (!state || pending.has(id)) return;
+    const now = Date.now();
+    if (now - (lastTap.get(id) || 0) < 350) return;
+    lastTap.set(id, now);
+
+    const found = findPick(id);
+    if (!found) return;
+    const before = { checked: found.pick.checked, checked_at: found.pick.checked_at };
+    const next = !found.pick.checked;
+
+    pending.set(id, next);
+    found.pick.checked = next;
+    found.pick.checked_at = next ? new Date().toISOString() : null;
+    recompute(found.player);
+    render();
+    const btn = document.querySelector('.check-btn[data-pick="' + id + '"]');
+    if (btn) btn.focus({ preventScroll: true });
+
+    try {
+      const data = await api("/api/toggle", { method: "POST", body: { pick_id: id, checked: next } });
+      pending.delete(id);
+      state = applyPending(data);
+      render();
+      const t = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" }).format(new Date());
+      setStatus("Live · updated " + t, "ok");
+    } catch (err) {
+      pending.delete(id);
+      const again = findPick(id);
+      if (again) {
+        again.pick.checked = before.checked;
+        again.pick.checked_at = before.checked_at;
+        recompute(again.player);
+      }
+      render();
+      setStatus("Save failed.", "error");
+      toast("Could not save that checkmark. It was changed back.");
+    }
+    const refocus = document.querySelector('.check-btn[data-pick="' + id + '"]');
+    if (refocus && document.activeElement === document.body) refocus.focus({ preventScroll: true });
+  }
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest && e.target.closest(".check-btn");
+    if (btn) toggle(Number(btn.dataset.pick));
+  });
+
+  $("refresh-btn").addEventListener("click", () => refresh(true));
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refresh(false);
+  });
+
+  setInterval(() => {
+    if (!document.hidden) refresh(false);
+  }, POLL_MS);
+
+  refresh(false);
+})();

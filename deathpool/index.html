@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="2027 Celebrity Watch pool scoreboard and lists." />
+  <title>2027 Celebrity Watch · Objects In Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://dkossin.com/styles.css" />
+  <link rel="stylesheet" href="deathpool.css?v=1" />
+  <script src="deathpool.js?v=1" defer></script>
+  <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ed4660d74de24898991981cdb05e73b9"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body class="cw-page">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="nebula" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="https://dkossin.com/">Objects In Space</a>
+  </header>
+
+  <main class="cw-main">
+    <header class="cw-hero">
+      <p class="eyebrow">2027 pool</p>
+      <h1>Celebrity Watch</h1>
+      <p class="tagline">Each checkmarked name on a player's list counts as 1 point for that player.</p>
+    </header>
+
+    <section class="panel scoreboard-panel" aria-labelledby="scoreboard-heading">
+      <div class="panel-head">
+        <h2 id="scoreboard-heading">Scoreboard</h2>
+        <div class="sync">
+          <span class="sync-status" id="sync-status" role="status" aria-live="polite">Connecting…</span>
+          <button type="button" class="btn refresh-btn" id="refresh-btn">Refresh</button>
+        </div>
+      </div>
+      <ol class="scoreboard" id="scoreboard">
+        <li class="empty">Loading scoreboard…</li>
+      </ol>
+    </section>
+
+    <section class="lists" aria-labelledby="lists-heading">
+      <h2 id="lists-heading" class="lists-heading">2027 Lists</h2>
+      <div class="lists-grid" id="lists-grid">
+        <p class="empty">Loading lists…</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://dkossin.com/stars.js"></script>
+</body>
+</html>
