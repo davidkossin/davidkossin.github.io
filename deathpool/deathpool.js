@@ -179,11 +179,10 @@
               const desc = CELEB_DESCRIPTIONS[k.name]
                 ? '<span class="celeb-desc">' + escapeHtml(CELEB_DESCRIPTIONS[k.name]) + "</span>"
                 : "";
-              const when = k.checked && k.checked_at ? '<span class="checked-when">Checked ' + escapeHtml(formatWhen(k.checked_at)) + "</span>" : "";
               const busy = pending.has(k.id) ? ' aria-busy="true"' : "";
               return (
                 '<tr class="' + (k.checked ? "checked" : "") + '" data-pick="' + k.id + '">' +
-                '<td class="celeb-name">' + escapeHtml(k.name) + desc + when + "</td>" +
+                '<td class="celeb-name">' + escapeHtml(k.name) + desc + "</td>" +
                 '<td class="check-col"><button type="button" class="check-btn" role="checkbox" aria-checked="' + (k.checked ? "true" : "false") + '"' + busy +
                 ' data-pick="' + k.id + '" aria-label="' + escapeHtml(k.name + ", " + p.name + "'s list") + '">' +
                 '<span class="box" aria-hidden="true"></span>' + CHECK_SVG +
