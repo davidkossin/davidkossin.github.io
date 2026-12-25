@@ -483,7 +483,7 @@ body.cw-page {
 
 .score-link {
   display: grid;
-  grid-template-columns: 4.6rem minmax(0, 1.3fr) minmax(0, 1.6fr) 4.2rem;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.75rem;
   padding: 0.7rem 0.85rem;
@@ -523,11 +523,8 @@ body.cw-page {
 
 @media (max-width: 780px) {
   .score-link {
-    grid-template-columns: 4.2rem minmax(0, 1fr) auto;
-    grid-template-areas:
-      "rank name points"
-      "progress progress progress";
-    gap: 0.45rem 0.6rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.6rem;
   }
 }
 

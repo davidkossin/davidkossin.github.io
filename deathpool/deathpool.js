@@ -86,19 +86,10 @@
     const anyPoints = rows.some((p) => p.score > 0);
     list.innerHTML = rows
       .map((p) => {
-        const tbd = isTbd(p);
-        const denom = tbd ? 10 : p.total || 10;
-        const pct = Math.max(0, Math.min(100, (p.score / denom) * 100));
-        const progress = tbd
-          ? '<span class="tbd-badge">TBD</span>'
-          : '<div class="bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div>' +
-            '<span class="progress-label">' + p.score + " / " + p.total + "</span>";
         return (
           '<li class="score-row' + (anyPoints && p.rank === 1 ? " leader" : "") + '" data-player="' + escapeHtml(p.id) + '">' +
           '<a class="score-link" href="#player-' + escapeHtml(p.id) + '" aria-label="' + escapeHtml(p.name) + ', go to list">' +
-          '<span class="rank">' + p.rankLabel + "</span>" +
           '<span class="player-name">' + escapeHtml(p.name) + "</span>" +
-          '<span class="progress-wrap">' + progress + "</span>" +
           '<span class="points">' + p.score + "<small>" + (p.score === 1 ? "pt" : "pts") + "</small></span>" +
           "</a>" +
           "</li>"
