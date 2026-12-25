@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#f7f3ec">
+<title>Mom's House Renovation Quests</title>
+<meta name="description" content="A friendly renovation quest game for the home projects at 2281 Saratoga Lane, West Palm Beach.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ed4660d74de24898991981cdb05e73b9"}'></script>
+</head>
+<body>
+<a class="skip" href="#zones">Skip to the zones</a>
+
+<div class="sticky-hud" id="sticky-hud" aria-hidden="true">
+  <div class="wrap sticky-inner">
+    <p class="sticky-level"><span class="lvl-badge" id="sticky-lvl">1</span><span id="sticky-title">Blueprint Beginner</span></p>
+    <div class="sticky-mid">
+      <p class="sticky-pts"><strong id="sticky-points">0</strong> / 1,000 pts · <span id="sticky-quests">0 / 15</span> quests</p>
+      <div class="bar bar-small" aria-hidden="true"><span class="bar-fill" id="sticky-fill"></span></div>
+    </div>
+    <button type="button" class="btn btn-primary sticky-jump" data-jump-next tabindex="-1">Jump to Next Quest</button>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <p class="eyebrow">Home projects · Renovation quests</p>
+      <span class="demo-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>Grok Bot Demo</span>
+    </div>
+    <h1>Mom's House Renovation Quests</h1>
+    <p class="lede">Fifteen small, friendly quests across five projects at 2281 Saratoga Lane. Answer a question, take a measurement, or check something at home, and earn points, levels, and badges along the way. Go at your own pace; everything is saved on this device.</p>
+
+    <section class="hud" aria-labelledby="hud-title">
+      <h2 class="sr-only" id="hud-title">Your progress</h2>
+      <div class="hud-level">
+        <span class="lvl-badge lvl-big" id="hud-lvl" aria-hidden="true">1</span>
+        <div>
+          <p class="hud-kicker">Level <span id="hud-lvl-num">1</span> of 5</p>
+          <p class="hud-title" id="hud-title-text">Blueprint Beginner</p>
+        </div>
+      </div>
+      <div class="hud-xp">
+        <p class="hud-points"><strong id="hud-points">0</strong> <span>/ 1,000 pts</span></p>
+        <div class="bar bar-big" role="progressbar" id="hud-bar" aria-label="Points earned" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0"><span class="bar-fill" id="hud-fill"></span></div>
+        <p class="hud-next" id="hud-next">200 pts to Level 2 · Style Scout</p>
+      </div>
+      <dl class="hud-stats">
+        <div><dt>Quests Done</dt><dd id="hud-quests">0 / 15</dd></div>
+        <div><dt>Badges Earned</dt><dd id="hud-badges">0 / 5</dd></div>
+      </dl>
+      <div class="hud-actions">
+        <button type="button" class="btn btn-primary btn-lg" data-jump-next id="jump-next">Jump to Next Quest</button>
+        <button type="button" class="btn btn-secondary btn-lg" id="copy-progress" data-copy>Copy Our Progress &amp; Choices</button>
+      </div>
+      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      <p class="reset-row"><button type="button" class="reset-link" id="reset-demo">Reset Demo</button> <span class="reset-msg" id="reset-msg" role="status" aria-live="polite"></span></p>
+    </section>
+
+    <ol class="levels" aria-label="Levels">
+      <li data-level="1"><span class="lv-n">1</span><span class="lv-name">Blueprint Beginner</span><span class="lv-pts">0–199 pts</span></li>
+      <li data-level="2"><span class="lv-n">2</span><span class="lv-name">Style Scout</span><span class="lv-pts">200–449 pts</span></li>
+      <li data-level="3"><span class="lv-n">3</span><span class="lv-name">Tape Measure Pro</span><span class="lv-pts">450–749 pts</span></li>
+      <li data-level="4"><span class="lv-n">4</span><span class="lv-name">Quote-Ready Planner</span><span class="lv-pts">750–999 pts</span></li>
+      <li data-level="5"><span class="lv-n">5</span><span class="lv-name">Renovation Master!</span><span class="lv-pts">1,000 pts</span></li>
+    </ol>
+  </div>
+</header>
+
+<main>
+<section class="section" id="badges" aria-labelledby="badges-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Achievements</p>
+      <h2 id="badges-title">Badges to unlock</h2>
+    </div>
+    <ul class="badge-grid" id="badge-grid">
+      <li class="badge-card" data-badge="style"><span class="badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="9.5" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="9.5" r="1.3"/><path d="M12 21a3 3 0 0 0 0-6 2 2 0 0 1 0-4"/></svg></span><h3>Style Visionary</h3><p>Finish all 3 design style quests: laundry style, kitchen countertop look, and closet door style.</p><p class="badge-state" data-badge-state="style">Locked · 0 / 3</p></li>
+      <li class="badge-card" data-badge="measure"><span class="badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/></svg></span><h3>Tape Measure Pro</h3><p>Finish any measurement quest.</p><p class="badge-state" data-badge-state="measure">Locked · 0 / 1</p></li>
+      <li class="badge-card" data-badge="quick"><span class="badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span><h3>Quick Win Hero</h3><p>Finish all 3 patio screen door quests and the gutter guard quest.</p><p class="badge-state" data-badge-state="quick">Locked · 0 / 4</p></li>
+      <li class="badge-card" data-badge="hoa"><span class="badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M9.5 15l2 2 3.5-3.5"/></svg></span><h3>HOA Ready</h3><p>Confirm the Saratoga Bay HOA exterior and gate rules.</p><p class="badge-state" data-badge-state="hoa">Locked · 0 / 1</p></li>
+      <li class="badge-card" data-badge="contractor"><span class="badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8v3H8z"/><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 13l2 2 4-4"/></svg></span><h3>Ready for Contractors!</h3><p>Reach Level 4 with 750 or more points.</p><p class="badge-state" data-badge-state="contractor">Locked · 0 / 750 pts</p></li>
+    </ul>
+
+    <div class="contractor-banner" id="contractor-banner" hidden>
+      <span class="banner-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.3l6.1-.7z"/></svg></span>
+      <div>
+        <h3>Ready for Contractors!</h3>
+        <p>Wonderful progress. Your answers and measurements are ready for Grok Bot, which uses them to research West Palm Beach contractors, prepare quote requests for your approval, and compare the quotes side by side.</p>
+        <p><a class="btn btn-secondary" href="#handoff">See how Grok Bot uses your answers</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="zones" aria-labelledby="zones-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Five projects</p>
+      <h2 id="zones-title">The quest zones</h2>
+      <p class="section-lede">Each zone is one project. Tap an answer or mark a quest complete to earn its points. You can change any answer later.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Show zones">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All zones</button>
+      <button type="button" class="chip" data-filter="laundry" aria-pressed="false">Laundry Room</button>
+      <button type="button" class="chip" data-filter="kitchen" aria-pressed="false">Kitchen</button>
+      <button type="button" class="chip" data-filter="closets" aria-pressed="false">Closet Doors</button>
+      <button type="button" class="chip" data-filter="screens" aria-pressed="false">Screen Doors</button>
+      <button type="button" class="chip" data-filter="gutters" aria-pressed="false">Gutters &amp; HOA</button>
+    </div>
+    <p class="filter-status" id="filter-status" role="status" aria-live="polite">5 zones shown</p>
+
+    <div class="zones">
+      <article class="zone" data-zone="laundry" id="zone-laundry" aria-labelledby="laundry-title">
+        <div class="zone-head">
+          <div class="zone-title">
+            <p class="eyebrow">Zone 1 · 4 quests · 250 pts</p>
+            <h3 id="laundry-title">Laundry Room</h3>
+          </div>
+          <div class="zone-xp">
+            <p class="zone-xp-label"><span data-zone-pts="laundry">0</span> / 250 pts · <span data-zone-done="laundry">0</span> / 4 quests</p>
+            <div class="bar bar-zone" role="progressbar" aria-label="Laundry Room progress" aria-valuemin="0" aria-valuemax="250" aria-valuenow="0" data-zone-bar="laundry"><span class="bar-fill"></span></div>
+          </div>
+        </div>
+        <div class="estimate">
+          <p class="estimate-label">Rough Planning Estimates (West Palm Beach, FL — before on-site measurements)</p>
+          <p class="estimate-range">$12,000 – $20,000</p>
+          <p class="estimate-detail">Smooth ceiling and LED lighting, cabinets, quartz counter, undermount sink and faucet, closet doors, large-format floor tile, and paint.</p>
+          
+        </div>
+        <div class="gallery" id="gallery">
+          <div class="gallery-bar">
+            <div class="thumbs" role="tablist" aria-label="Laundry room photos and concepts" id="thumbs"></div>
+            <div class="view-toggle" role="group" aria-label="Gallery view">
+              <button type="button" class="seg" id="view-single" aria-pressed="true">Single view</button>
+              <button type="button" class="seg" id="view-compare" aria-pressed="false">Before vs. Concept</button>
+            </div>
+          </div>
+          <div class="stage" id="stage-single">
+            <figure class="shot">
+              <button type="button" class="zoom" id="single-zoom" aria-label="Enlarge: Before (Sink &amp; Machines)">
+                <img id="single-img" src="../momshouse/images/laundry-before-sink.jpg" alt="Before: the laundry room with the utility sink, base cabinet, and washer and dryer under the wall cabinets" width="1600" height="2125">
+                <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8.5v5M8.5 11h5"/></svg></span>
+              </button>
+              <figcaption class="shot-cap"><span class="tag" id="single-tag">Before</span><span id="single-title">Before (Sink &amp; Machines)</span></figcaption>
+            </figure>
+            <div class="details" id="single-details"></div>
+          </div>
+          <div class="stage stage-compare" id="stage-compare" hidden>
+            <div class="compare-col">
+              <div class="pick" role="group" aria-label="Choose a before photo" id="pick-before"></div>
+              <figure class="shot">
+                <button type="button" class="zoom" id="cmp-before-zoom" aria-label="Enlarge before photo">
+                  <img id="cmp-before-img" src="../momshouse/images/laundry-before-sink.jpg" alt="" width="1600" height="2125">
+                </button>
+                <figcaption class="shot-cap"><span class="tag">Before</span><span id="cmp-before-title"></span></figcaption>
+              </figure>
+            </div>
+            <div class="compare-col">
+              <div class="pick" role="group" aria-label="Choose a concept" id="pick-concept"></div>
+              <figure class="shot">
+                <button type="button" class="zoom" id="cmp-concept-zoom" aria-label="Enlarge concept image">
+                  <img id="cmp-concept-img" src="../momshouse/images/laundry-before-sink.jpg" alt="" width="1600" height="2125">
+                </button>
+                <figcaption class="shot-cap"><span class="tag tag-concept">Concept</span><span id="cmp-concept-title"></span></figcaption>
+              </figure>
+            </div>
+            <div class="details details-wide" id="compare-details"></div>
+          </div>
+        </div>
+        <div class="quests">
+          <section class="quest" id="quest-1" data-quest="laundry-style" aria-labelledby="quest-1-title">
+          <div class="quest-head">
+            <span class="quest-num" aria-hidden="true">1</span>
+            <h4 class="quest-title" id="quest-1-title">Pick your favorite laundry room style</h4>
+            <span class="quest-pts">+75 pts</span>
+            <span class="quest-status" data-status-for="1">To do</span>
+          </div>
+          <p class="quest-help">Look through the photos above, then tap the style you like best.</p>
+          <div class="question" role="group" aria-labelledby="laundry-style-label">
+            <p class="q-label" id="laundry-style-label">Favorite style</p>
+            <div class="pills"><button type="button" class="pill" data-q="laundry-style" data-v="Warm Oak" aria-pressed="false">Warm Oak</button><button type="button" class="pill" data-q="laundry-style" data-v="Sage & Brass" aria-pressed="false">Sage &amp; Brass</button><button type="button" class="pill" data-q="laundry-style" data-v="Charcoal" aria-pressed="false">Charcoal</button><button type="button" class="pill" data-q="laundry-style" data-v="Undecided" aria-pressed="false">Undecided</button></div>
+          </div>
+        </section>
+          <section class="quest" id="quest-2" data-quest="laundry-pedestals" aria-labelledby="quest-2-title">
+          <div class="quest-head">
+            <span class="quest-num" aria-hidden="true">2</span>
+            <h4 class="quest-title" id="quest-2-title">Decide on the washer and dryer pedestals</h4>
+            <span class="quest-pts">+50 pts</span>
+            <span class="quest-status" data-status-for="2">To do</span>
+          </div>
+          
+          <div class="question" role="group" aria-labelledby="laundry-pedestals-label">
+            <p class="q-label" id="laundry-pedestals-label">Washer &amp; dryer pedestals</p>
+            <div class="pills"><button type="button" class="pill" data-q="laundry-pedestals" data-v="Keep pedestals" aria-pressed="false">Keep pedestals</button><button type="button" class="pill" data-q="laundry-pedestals" data-v="Remove pedestals" aria-pressed="false">Remove pedestals</button><button type="button" class="pill" data-q="laundry-pedestals" data-v="Open to advice" aria-pressed="false">Open to advice</button></div>
+          </div>
+        </section>
+          <section class="quest" id="quest-3" data-quest="laundry-measure" aria-labelledby="quest-3-title">
+          <div class="quest-head">
+            <span class="quest-num" aria-hidden="true">3</span>
+            <h4 class="quest-title" id="quest-3-title">Measure the wall width and cabinet height</h4>
+            <span class="quest-pts">+75 pts</span>
+            <span class="quest-status" data-status-for="3">To do</span>
+          </div>
+          <p class="quest-help">A tape measure and a quick note are all it takes. Saving a measurement completes this quest.</p>
+          <div class="text-row">
+            <label class="q-label" for="laundry-measure-text">Your measurements (optional)</label>
+            <input type="text" id="laundry-measure-text" class="q-input" data-text="laundry-measure" placeholder="For example: wall 96 in wide, cabinets 84 in high" autocomplete="off">
+          </div>
+          <div class="quest-actions">
+            <button type="button" class="btn btn-done" data-toggle="laundry-measure" aria-pressed="false">Mark Complete</button>
+          </div>
+        </section>
+          <section class="quest" id="quest-4" data-quest="laundry-panel" aria-labelledby="quest-4-title">
+          <div class="quest-head">
+            <span class="quest-num" aria-hidden="true">4</span>
+            <h4 class="quest-title" id="quest-4-title">Snap a photo of the electrical panel</h4>
+            <span class="quest-pts">+50 pts</span>
+            <span class="quest-status" data-status-for="4">To do</span>
+          </div>
+          <p class="quest-help">Take a photo of the electrical panel with the door open so the breaker labels show, then mark this quest complete.</p>
+          <div class="text-row">
+            <label class="q-label" for="laundry-panel-text">Note about the photo (optional)</label>
+            <input type="text" id="laundry-panel-text" class="q-input" data-text="laundry-panel" placeholder="For example: photo taken, panel is in the garage" autocomplete="off">
+          </div>
+          <div class="quest-actions">
+            <button type="button" class="btn btn-done" data-toggle="laundry-panel" aria-pressed="false">I took the photo</button>
+          </div>
+        </section>
+        </div>
+      </article>
+
+      <article class="zone" data-zone="kitchen" id="zone-kitchen" aria-labelledby="kitchen-title">
+        <div class="zone-head">
+          <div class="zone-title">
+            <p class="eyebrow">Zone 2 · 3 quests · 225 pts</p>
+            <h3 id="kitchen-title">Kitchen Countertops</h3>
+          </div>
+          <div class="zone-xp">
+            <p class="zone-xp-label"><span data-zone-pts="kitchen">0</span> / 225 pts · <span data-zone-done="kitchen">0</span> / 3 quests</p>
+            <div class="bar bar-zone" role="progressbar" aria-label="Kitchen Countertops progress" aria-valuemin="0" aria-valuemax="225" aria-valuenow="0" data-zone-bar="kitchen"><span class="bar-fill"></span></div>
+          </div>
+        </div>
+        <div class="estimate">
+          <p class="estimate-label">Rough Planning Estimates (West Palm Beach, FL — before on-site measurements)</p>
+          <p class="estimate-range">$5,500 – $9,500</p>
+          <p class="estimate-detail">About $4,500–$6,500 for roughly 45–55 sq ft of quartz, including removal of the old granite and reconnecting the sink, plus $1,500–$3,000 for a tile or full-height slab backsplash.</p>
+          <p class="estimate-extra">Bundling the kitchen countertops with the laundry room counter saves about $400–$800.</p>
+        </div>
+        <div class="gallery" id="kitchen-gallery">
+          <div class="gallery-bar">
+            <div class="thumbs" role="tablist" aria-label="Kitchen photos and countertop options" id="kitchen-thumbs"></div>
+            <div class="view-toggle" role="group" aria-label="Gallery view">
+              <button type="button" class="seg" id="kitchen-view-single" aria-pressed="true">Single view</button>
+              <button type="button" class="seg" id="kitchen-view-compare" aria-pressed="false">Before vs. Concept</button>
+            </div>
+          </div>
+          <div class="stage" id="kitchen-stage-single">
+            <figure class="shot">
+              <button type="button" class="zoom" id="kitchen-single-zoom" aria-label="Enlarge: Before: Kitchen today">
+                <img id="kitchen-single-img" src="../momshouse/images/kitchen-before.jpg" alt="The galley kitchen today: two counter runs with dark granite countertops, honey wood raised-panel cabinets, stainless steel appliances, and the double-basin sink under the window" width="1600" height="1205">
+                <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8.5v5M8.5 11h5"/></svg></span>
+              </button>
+              <figcaption class="shot-cap"><span class="tag" id="kitchen-single-tag">Before</span><span id="kitchen-single-title">Before: Kitchen today</span></figcaption>
+            </figure>
+            <div class="details" id="kitchen-single-details"></div>
+          </div>
+          <div class="stage stage-compare" id="kitchen-stage-compare" hidden>
+            <div class="compare-col">
+              <div class="pick" role="group" aria-label="Choose a before photo" id="kitchen-pick-before"></div>
+              <figure class="shot">
+                <button type="button" class="zoom" id="kitchen-cmp-before-zoom" aria-label="Enlarge before photo">
+                  <img id="kitchen-cmp-before-img" src="../momshouse/images/kitchen-before.jpg" alt="" width="1600" height="1205">
+                </button>
+                <figcaption class="shot-cap"><span class="tag">Before</span><span id="kitchen-cmp-before-title"></span></figcaption>
+              </figure>
+            </div>
+            <div class="compare-col">
+              <div class="pick" role="group" aria-label="Choose a concept" id="kitchen-pick-concept"></div>
+              <figure class="shot">
+                <button type="button" class="zoom" id="kitchen-cmp-concept-zoom" aria-label="Enlarge concept image">
+                  <img id="kitchen-cmp-concept-img" src="../momshouse/images/kitchen-before.jpg" alt="" width="1600" height="1205">
+                </button>
+                <figcaption class="shot-cap"><span class="tag tag-concept">Concept</span><span id="kitchen-cmp-concept-title"></span></figcaption>
+              </figure>
+            </div>
+            <div class="details details-wide" id="kitchen-compare-details"></div>
+          </div>
+        </div>
+        <div class="quests">
+          <section class="quest" id="quest-5" data-quest="kitchen-look" aria-labelledby="quest-5-title">
+          <div class="quest-head">
+            <span class="quest-num" aria-hidden="true">5</span>
+            <h4 class="quest-title" id="quest-5-title">Choose your countertop look</h4>
+            <span class="quest-pts">+75 pts</span>
+            <span class="quest-status" data-status-for="5">To do</span>
+          </div>
+          <p class="quest-help">The three options above show each look in your kitchen.</p>
+          <div class="question" role="group" aria-labelledby="kitchen-look-label">
+            <p class="q-label" id="kitchen-look-label">Countertop look</p>
+            <div class="pills"><button type="button" class="pill" data-q="kitchen-look" data-v="Bright White Quartz" aria-pressed="false">Bright White Quartz</button><button type="button" class="pill" data-q="kitchen-look" data-v="Soft Veined Quartz" aria-pressed="false">Soft Veined Quartz</button><button type="button" class="pill" data-q="kitchen-look" data-v="Warm Neutral" aria-pressed="false">Warm Neutral</button></div>
+          </div>
+        </section>
+          <section class="quest" id="quest-6" data-quest="kitchen-backsplash" aria-labelledby="quest-6-title">
+          <div class="quest-head">
+            <span class="quest-num" aria-hidden="true">6</span>
+            <h4 class="quest-title" id="quest-6-title">Decide on the backsplash</h4>
+            <span class="quest-pts">+50 pts</span>
+            <span class="quest-status" data-status-for="6">To do</span>
+          </div>
+          
+          <div class="question" role="group" aria-labelledby="kitchen-backsplash-label">
+            <p class="q-label" id="kitchen-backsplash-label">Backsplash preference</p>
+            <div class="pills"><button type="button" class="pill" data-q="kitchen-backsplash" data-v="Replace backsplash" aria-pressed="false">Replace backsplash</button><button type="button" class="pill" data-q="kitchen-backsplash" data-v="Keep existing" aria-pressed="false">Keep existing</button><button type="button" class="pill" data-q="kitchen-backsplash" data-v="Not sure" aria-pressed="false">Not sure</button></div>
+          </div>
+        </section>
+          <section class="quest" id="quest-7" data-quest="kitchen-measure" aria-labelledby="quest-7-title">
+          <div class="quest-head">
+            <span class="quest-num" aria-hidden="true">7</span>
+            <h4 class="quest-title" id="quest-7-title">Measure both galley counter lengths</h4>
+            <span class="quest-pts">+100 pts</span>
+            <span class="quest-status" data-status-for="7">To do</span>
+          </div>
+          <p class="quest-help">Measure each of the two counter runs. Saving a measurement completes this quest.</p>
+          <div class="text-row">
+            <label class="q-label" for="kitchen-measure-text">Your measurements (optional)</label>
+            <input type="text" id="kitchen-measure-text" class="q-input" data-text="kitchen-measure" placeholder="For example: sink side 120 in, range side 108 in" autocomplete="off">
+          </div>
+          <div class="quest-actions">
+            <button type="button" class="btn btn-done" data-toggle="kitchen-measure" aria-pressed="false">Mark Complete</button>
+          </div>
+        </section>
+        </div>
+      </article>
+
+      <article class="zone" data-zone="closets" id="zone-closets" aria-labelledby="closets-title">
+        <div class="zone-head">
+          <div class="zone-title">
+            <p class="eyebrow">Zone 3 · 3 quests · 200 pts</p>
+            <h3 id="closets-title">Master Bath Closet Doors</h3>
+          </div>
+          <div class="zone-xp">
+            <p class="zone-xp-label"><span data-zone-pts="closets">0</span> / 200 pts · <span data-zone-done="closets">0</span> / 3 quests</p>
+            <div class="bar bar-zone" role="progressbar" aria-label="Master Bath Closet Doors progress" aria-valuemin="0" aria-valuemax="200" aria-valuenow="0" data-zone-bar="closets"><span class="bar-fill"></span></div>
+          </div>
+        </div>
+        <div class="estimate">
+          <p class="estimate-label">Rough Planning Estimates (West Palm Beach, FL — before on-site measurements)</p>
+          <p class="estimate-range">$3,500 – $7,000</p>
+          <p class="estimate-detail">About $3,500–$4,800 for solid white slim-shaker panels. About $5,000–$7,000 or more for custom frosted fluted glass in slim black frames, or natural white oak. Both sides, including soft-close tracks and haul-away.</p>
+          
+        </div>
+        <div class="gallery" id="closets-gallery">
+          <div class="gallery-bar">
+            <div class="thumbs" role="tablist" aria-label="Master bath closet door photos and options" id="closets-thumbs"></div>
+            <div class="view-toggle" role="group" aria-label="Gallery view">
+              <button type="button" class="seg" id="closets-view-single" aria-pressed="true">Single view</button>
+              <button type="button" class="seg" id="closets-view-compare" aria-pressed="false">Before vs. Concept</button>
+            </div>
+          </div>
+          <div class="stage" id="closets-stage-single">
+            <figure class="shot">
+              <button type="button" class="zoom" id="closets-single-zoom" aria-label="Enlarge: Before: Both sides, looking toward the master bath">
+                <img id="closets-single-img" src="../momshouse/images/master-closets-2.jpg" alt="The master bath dressing hallway with mirrored sliding closet doors on both sides, leading into the updated master bath with dark slate tile" width="1600" height="1205">
+                <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8.5v5M8.5 11h5"/></svg></span>
+              </button>
+              <figcaption class="shot-cap"><span class="tag" id="closets-single-tag">Before</span><span id="closets-single-title">Before: Both sides, looking toward the master bath</span></figcaption>
+            </figure>
+            <div class="details" id="closets-single-details"></div>
+          </div>
+          <div class="stage stage-compare" id="closets-stage-compare" hidden>
+            <div class="compare-col">
+              <div class="pick" role="group" aria-label="Choose a before photo" id="closets-pick-before"></div>
+              <figure class="shot">
+                <button type="button" class="zoom" id="closets-cmp-before-zoom" aria-label="Enlarge before photo">
+                  <img id="closets-cmp-before-img" src="../momshouse/images/master-closets-2.jpg" alt="" width="1600" height="1205">
+                </button>
+                <figcaption class="shot-cap"><span class="tag">Before</span><span id="closets-cmp-before-title"></span></figcaption>
+              </figure>
+            </div>
+            <div class="compare-col">
+              <div class="pick" role="group" aria-label="Choose a concept" id="closets-pick-concept"></div>
+              <figure class="shot">
+                <button type="button" class="zoom" id="closets-cmp-concept-zoom" aria-label="Enlarge concept image">
+                  <img id="closets-cmp-concept-img" src="../momshouse/images/master-closets-2.jpg" alt="" width="1600" height="1205">
+                </button>
+                <figcaption class="shot-cap"><span class="tag tag-concept">Concept</span><span id="closets-cmp-concept-title"></span></figcaption>
+              </figure>
+            </div>
+            <div class="details details-wide" id="closets-compare-details"></div>
+          </div>
+        </div>
+        <div class="quests">
+          <section class="quest" id="quest-8" data-quest="closets-style" aria-labelledby="quest-8-title">
+          <div class="quest-head">
+            <span class="quest-num" aria-hidden="true">8</span>
+            <h4 class="quest-title" id="quest-8-title">Pick your sliding door style</h4>
+            <span class="quest-pts">+75 pts</span>
+            <span class="quest-status" data-status-for="8">To do</span>
+          </div>
+          <p class="quest-help">The options above show each style in the dressing hallway.</p>
+          <div class="question" role="group" aria-labelledby="closets-style-label">
+            <p class="q-label" id="closets-style-label">Sliding door style</p>
+            <div class="pills"><button type="button" class="pill" data-q="closets-style" data-v="Frosted Fluted Glass" aria-pressed="false">Frosted Fluted Glass</button><button type="button" class="pill" data-q="closets-style" data-v="Clean White Panel" aria-pressed="false">Clean White Panel</button><button type="button" class="pill" data-q="closets-style" data-v="Warm White Oak" aria-pressed="false">Warm White Oak</button><button type="button" class="pill" data-q="closets-style" data-v="Not sure" aria-pressed="false">Not sure</button></div>
+          </div>
+        </section>
+          <section class="quest" id="quest-9" data-quest="closets-measure" aria-labelledby="quest-9-title">
+          <div class="quest-head">
+            <span class="quest-num" aria-hidden="true">9</span>
+            <h4 class="quest-title" id="quest-9-title">Measure both closet openings</h4>
+            <span class="quest-pts">+75 pts</span>
+            <span class="quest-status" data-status-for="9">To do</span>
+          </div>
+          <p class="quest-help">Measure the width and height of each closet opening. Saving a measurement completes this quest.</p>
+          <div class="text-row">
+            <label class="q-label" for="closets-measure-text">Your measurements (optional)</label>
+            <input type="text" id="closets-measure-text" class="q-input" data-text="closets-measure" placeholder="For example: left opening 72 in wide × 80 in high" autocomplete="off">
+          </div>
+          <div class="quest-actions">
+            <button type="button" class="btn btn-done" data-toggle="closets-measure" aria-pressed="false">Mark Complete</button>
+          </div>
+        </section>
+          <section class="quest" id="quest-10" data-quest="closets-tracks" aria-labelledby="quest-10-title">
+          <div class="quest-head">
+            <span class="quest-num" aria-hidden="true">10</span>
+            <h4 class="quest-title" id="quest-10-title">Check the existing tracks and clearance</h4>
+            <span class="quest-pts">+50 pts</span>
+            <span class="quest-status" data-status-for="10">To do</span>
+          </div>
+          <p class="quest-help">Look at the top and bottom tracks, and check that nothing blocks the doors as they slide. Then mark this quest complete.</p>
+          <div class="text-row">
+            <label class="q-label" for="closets-tracks-text">What you noticed (optional)</label>
+            <input type="text" id="closets-tracks-text" class="q-input" data-text="closets-tracks" placeholder="For example: bottom track is worn, doors slide stiffly" autocomplete="off">
+          </div>
+          <div class="quest-actions">
+            <button type="button" class="btn btn-done" data-toggle="closets-tracks" aria-pressed="false">Mark Complete</button>
+          </div>
+        </section>
+        </div>
+      </article>
+
+      <article class="zone" data-zone="screens" id="zone-screens" aria-labelledby="screens-title">
+        <div class="zone-head">
+          <div class="zone-title">
+            <p class="eyebrow">Zone 4 · 3 quests · 175 pts</p>
+            <h3 id="screens-title">Patio Screen Doors</h3>
+          </div>
+          <div class="zone-xp">
+            <p class="zone-xp-label"><span data-zone-pts="screens">0</span> / 175 pts · <span data-zone-done="screens">0</span> / 3 quests</p>
+            <div class="bar bar-zone" role="progressbar" aria-label="Patio Screen Doors progress" aria-valuemin="0" aria-valuemax="175" aria-valuenow="0" data-zone-bar="screens"><span class="bar-fill"></span></div>
+          </div>
+        </div>
+        <div class="estimate">
+          <p class="estimate-label">Rough Planning Estimates (West Palm Beach, FL — before on-site measurements)</p>
+          <p class="estimate-range">$400 – $1,200</p>
+          <p class="estimate-detail">About $150–$275 per door for heavy-duty pet-resistant mesh rescreening, plus a track and roller tune-up. About $900–$1,800 if full new heavy-duty aluminum frames are needed.</p>
+          
+        </div>
+        <div class="photo-ref">
+          <figure class="shot shot-portrait">
+            <button type="button" class="zoom" id="screens-zoom" aria-label="Enlarge: Screen door today">
+              <img src="../momshouse/images/screen-door-before.jpg" alt="A white aluminum sliding patio screen door with shredded, frayed fiberglass mesh pulled out of the spline along the frame, and debris in the bottom track" width="1600" height="2125" loading="lazy">
+              <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8.5v5M8.5 11h5"/></svg></span>
+            </button>
+            <figcaption class="shot-cap"><span class="tag">Today</span><span>Screen door today</span></figcaption>
+          </figure>
+          <div class="details">
+            <h4>The screen door today</h4>
+            <p class="sub">What the photo shows.</p>
+            <dl><div><dt>Door</dt><dd>White aluminum sliding patio screen door</dd></div><div><dt>Mesh</dt><dd>Shredded, frayed fiberglass mesh pulled out of the spline along the frame</dd></div><div><dt>Track</dt><dd>Debris buildup in the bottom sliding track</dd></div><div><dt>Pets</dt><dd>There are cats in the house, so heavy-duty pet-resistant mesh is an option</dd></div></dl>
+          </div>
+        </div>
+        <div class="quests">
+          <section class="quest" id="quest-11" data-quest="screens-count" aria-labelledby="quest-11-title">
+          <div class="quest-head">
+            <span class="quest-num" aria-hidden="true">11</span>
+            <h4 class="quest-title" id="quest-11-title">Count how many doors need work</h4>
+            <span class="quest-pts">+50 pts</span>
+            <span class="quest-status" data-status-for="11">To do</span>
+          </div>
+          
+          <div class="question" role="group" aria-labelledby="screens-count-label">
+            <p class="q-label" id="screens-count-label">How many doors need work?</p>
+            <div class="pills"><button type="button" class="pill" data-q="screens-count" data-v="1 door" aria-pressed="false">1 door</button><button type="button" class="pill" data-q="screens-count" data-v="2 doors" aria-pressed="false">2 doors</button><button type="button" class="pill" data-q="screens-count" data-v="3+ doors" aria-pressed="false">3+ doors</button><button type="button" class="pill" data-q="screens-count" data-v="Need to check" aria-pressed="false">Need to check</button></div>
+          </div>
+        </section>
+          <section class="quest" id="quest-12" data-quest="screens-mesh" aria-labelledby="quest-12-title">
+          <div class="quest-head">
+            <span class="quest-num" aria-hidden="true">12</span>
+            <h4 class="quest-title" id="quest-12-title">Choose the screen mesh</h4>
+            <span class="quest-pts">+50 pts</span>
+            <span class="quest-status" data-status-for="12">To do</span>
+          </div>
+          
+          <div class="question" role="group" aria-labelledby="screens-mesh-label">
+            <p class="q-label" id="screens-mesh-label">Pet-resistant mesh</p>
+            <div class="pills"><button type="button" class="pill" data-q="screens-mesh" data-v="Upgrade to pet-resistant mesh" aria-pressed="false">Upgrade to pet-resistant mesh</button><button type="button" class="pill" data-q="screens-mesh" data-v="Standard mesh is fine" aria-pressed="false">Standard mesh is fine</button></div>
+          </div>
+        </section>
+          <section class="quest" id="quest-13" data-quest="screens-stick" aria-labelledby="quest-13-title">
+          <div class="quest-head">
+            <span class="quest-num" aria-hidden="true">13</span>
+            <h4 class="quest-title" id="quest-13-title">Check which doors stick on the track</h4>
+            <span class="quest-pts">+75 pts</span>
+            <span class="quest-status" data-status-for="13">To do</span>
+          </div>
+          <p class="quest-help">Slide each screen door open and closed, then note which ones stick. Then mark this quest complete.</p>
+          <div class="text-row">
+            <label class="q-label" for="screens-stick-text">Which doors stick? (optional)</label>
+            <input type="text" id="screens-stick-text" class="q-input" data-text="screens-stick" placeholder="For example: the back patio door sticks halfway" autocomplete="off">
+          </div>
+          <div class="quest-actions">
+            <button type="button" class="btn btn-done" data-toggle="screens-stick" aria-pressed="false">Mark Complete</button>
+          </div>
+        </section>
+        </div>
+      </article>
+
+      <article class="zone" data-zone="gutters" id="zone-gutters" aria-labelledby="gutters-title">
+        <div class="zone-head">
+          <div class="zone-title">
+            <p class="eyebrow">Zone 5 · 2 quests · 150 pts</p>
+            <h3 id="gutters-title">Roof Gutters &amp; HOA Prep</h3>
+          </div>
+          <div class="zone-xp">
+            <p class="zone-xp-label"><span data-zone-pts="gutters">0</span> / 150 pts · <span data-zone-done="gutters">0</span> / 2 quests</p>
+            <div class="bar bar-zone" role="progressbar" aria-label="Roof Gutters and HOA Prep progress" aria-valuemin="0" aria-valuemax="150" aria-valuenow="0" data-zone-bar="gutters"><span class="bar-fill"></span></div>
+          </div>
+        </div>
+        <div class="estimate">
+          <p class="estimate-label">Rough Planning Estimates (West Palm Beach, FL — before on-site measurements)</p>
+          <p class="estimate-range">$250 – $500</p>
+          <p class="estimate-detail">Full cleanout, downspout flush, and resealing weeping elbow seams on the concrete tile roof.</p>
+          <p class="estimate-extra">Optional micro-mesh gutter guards: +$1,500 – $3,000.</p>
+        </div>
+        <div class="photo-ref">
+          <figure class="shot shot-wide">
+            <button type="button" class="zoom" id="gutters-zoom" aria-label="Enlarge: Gutters today">
+              <img src="../momshouse/images/gutters-before.jpg" alt="A white aluminum K-style gutter at night with small plants sprouting out of it, and dark water staining around the downspout elbow seam" width="1600" height="1205" loading="lazy">
+              <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8.5v5M8.5 11h5"/></svg></span>
+            </button>
+            <figcaption class="shot-cap"><span class="tag">Today</span><span>Gutters today</span></figcaption>
+          </figure>
+          <div class="details">
+            <h4>The gutters today</h4>
+            <p class="sub">What the photo shows.</p>
+            <dl><div><dt>Gutters</dt><dd>White aluminum K-style gutter and downspout</dd></div><div><dt>Debris</dt><dd>Live saplings and weeds sprouting out of the gutter, a sign of compacted debris</dd></div><div><dt>Downspout</dt><dd>Dark water staining and weeping around the downspout elbow seam</dd></div></dl>
+          </div>
+        </div>
+        <div class="quests">
+          <section class="quest" id="quest-14" data-quest="gutters-guards" aria-labelledby="quest-14-title">
+          <div class="quest-head">
+            <span class="quest-num" aria-hidden="true">14</span>
+            <h4 class="quest-title" id="quest-14-title">Decide on gutter guards</h4>
+            <span class="quest-pts">+50 pts</span>
+            <span class="quest-status" data-status-for="14">To do</span>
+          </div>
+          
+          <div class="question" role="group" aria-labelledby="gutters-guards-label">
+            <p class="q-label" id="gutters-guards-label">Add gutter guards after cleaning?</p>
+            <div class="pills"><button type="button" class="pill" data-q="gutters-guards" data-v="Yes, worth it" aria-pressed="false">Yes, worth it</button><button type="button" class="pill" data-q="gutters-guards" data-v="Cleaning only" aria-pressed="false">Cleaning only</button><button type="button" class="pill" data-q="gutters-guards" data-v="Ask pro for quote" aria-pressed="false">Ask pro for quote</button></div>
+          </div>
+        </section>
+          <section class="quest" id="quest-15" data-quest="hoa" aria-labelledby="quest-15-title">
+          <div class="quest-head">
+            <span class="quest-num" aria-hidden="true">15</span>
+            <h4 class="quest-title" id="quest-15-title">Confirm the Saratoga Bay HOA exterior and gate rules</h4>
+            <span class="quest-pts">+100 pts</span>
+            <span class="quest-status" data-status-for="15">To do</span>
+          </div>
+          <p class="quest-help">Check the Saratoga Bay HOA rules for exterior changes and how contractors get through the gate. Then mark this quest complete.</p>
+          <div class="text-row">
+            <label class="q-label" for="hoa-text">What the HOA said (optional)</label>
+            <input type="text" id="hoa-text" class="q-input" data-text="hoa" placeholder="For example: vendor gate passes arranged by the office" autocomplete="off">
+          </div>
+          <div class="quest-actions">
+            <button type="button" class="btn btn-done" data-toggle="hoa" aria-pressed="false">Mark Complete</button>
+          </div>
+        </section>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="property" aria-labelledby="property-title">
+  <div class="wrap two-col">
+    <div class="info-card">
+      <p class="eyebrow">Property profile</p>
+      <h2 id="property-title">2281 Saratoga Lane</h2>
+      <p class="profile-place">Saratoga Bay gated community · West Palm Beach, FL 33409</p>
+      <dl class="profile-facts">
+        <div><dt>Home</dt><dd>1987 one-story CBS ranch</dd></div>
+        <div><dt>Layout</dt><dd>3 bedrooms · 2 full baths</dd></div>
+        <div><dt>Size</dt><dd>2,271 sq ft under air</dd></div>
+        <div><dt>Roof</dt><dd>Concrete tile</dd></div>
+      </dl>
+      <div class="combined">
+        <p class="estimate-label">Rough Planning Estimates (West Palm Beach, FL — before on-site measurements)</p>
+        <p class="estimate-range">~$22,000 – $38,000</p>
+        <p class="estimate-detail">Combined total for all five projects. About $24,000 – $41,000 with gutter guards.</p>
+      </div>
+    </div>
+
+    <div class="info-card" id="handoff">
+      <p class="eyebrow">Next step</p>
+      <h2 id="handoff-title">How Grok Bot Uses Your Quest Answers</h2>
+      <ol class="handoff-steps">
+        <li><strong>Collect.</strong> Tap “Copy Our Progress &amp; Choices” and send the summary to David or Grok Bot by text or email.</li>
+        <li><strong>Research.</strong> Grok Bot uses your styles, measurements, and notes to find West Palm Beach contractors who do this kind of work, and checks their reviews and Florida licensing.</li>
+        <li><strong>Reach out.</strong> Grok Bot drafts quote requests for you to review. Nothing is sent until you approve it.</li>
+        <li><strong>Compare.</strong> When quotes arrive, Grok Bot lines them up side by side so you can compare price, scope, and timing.</li>
+      </ol>
+      <button type="button" class="btn btn-secondary btn-lg" data-copy>Copy Our Progress &amp; Choices</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>Mom's House Renovation Quests · 2281 Saratoga Lane</p>
+    <p class="footer-note">Photos are from the home. Design concepts show possible looks for the laundry room, kitchen countertops, and master bath closet doors. Cost ranges are rough planning estimates.</p>
+  </div>
+</footer>
+
+<div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+<p class="sr-only" id="announce" role="status" aria-live="polite"></p>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged photo">
+  <button type="button" class="lb-close" id="lb-close" aria-label="Close enlarged photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <figure>
+    <img id="lb-img" src="../momshouse/images/laundry-before-sink.jpg" alt="">
+    <figcaption id="lb-cap"></figcaption>
+  </figure>
+  <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</dialog>
+
+<script src="app.js" defer></script>
+</body>
+</html>
