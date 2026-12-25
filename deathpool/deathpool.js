@@ -149,6 +149,16 @@
     "William Shatner": "Actor, Captain Kirk",
     "Willie Nelson": "Country singer-songwriter",
     "Yoko Ono": "Artist and musician",
+    "Francis Ford Coppola": "Film director, The Godfather",
+    "Jane Fonda": "Actress and activist",
+    "Joan Ganz Cooney": "Sesame Street co-creator",
+    "José Sarney": "Former President of Brazil",
+    "Kim Novak": "Actress, Vertigo star",
+    "Louis Farrakhan": "Nation of Islam leader",
+    "Neil Diamond": "Singer-songwriter",
+    "Noam Chomsky": "Linguist and political commentator",
+    "Roman Polanski": "Film director",
+    "Ron Paul": "Former U.S. Representative",
   };
 
   const CHECK_SVG =
