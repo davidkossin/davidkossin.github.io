@@ -351,6 +351,33 @@ body.cw-page {
   overflow-wrap: anywhere;
 }
 
+.celeb-title {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.celeb-age {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #bce6ff;
+  background: rgba(86, 180, 233, 0.12);
+  border: 1px solid rgba(86, 180, 233, 0.3);
+  border-radius: 999px;
+  padding: 0.1rem 0.48rem;
+  white-space: nowrap;
+}
+
+.celeb-age.deceased {
+  color: #f0c36a;
+  background: rgba(230, 159, 0, 0.12);
+  border-color: rgba(230, 159, 0, 0.42);
+}
+
 .celeb-desc {
   display: block;
   margin-top: 0.12rem;

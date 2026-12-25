@@ -161,6 +161,70 @@
     "Ron Paul": "Former U.S. Representative",
   };
 
+  // Verified ages as of January 1, 2027 (deceased entries show age at death)
+  const CELEB_AGES = {
+    "Al Pacino": { age: 86 },
+    "Alan Alda": { age: 90 },
+    "Andrew Young": { age: 94 },
+    "Angie Dickinson": { age: 95 },
+    "Anthony Hopkins": { age: 89 },
+    "Barbara Bain": { age: 95 },
+    "Barbara Eden": { age: 95 },
+    "Berry Gordy": { age: 97 },
+    "Bill Clinton": { age: 80 },
+    "Billy Dee Williams": { age: 89 },
+    "Bruce Willis": { age: 71 },
+    "Buzz Aldrin": { age: 96 },
+    "Christopher Lloyd": { age: 88 },
+    "Chubby Checker": { age: 85 },
+    "Chuck Grassley": { age: 93 },
+    "Clint Eastwood": { age: 96, deceased: "Dec 2026" },
+    "Don King": { age: 95 },
+    "Donald Trump": { age: 80 },
+    "Eric Idle": { age: 83 },
+    "Francis Ford Coppola": { age: 87 },
+    "Herb Alpert": { age: 91 },
+    "Ian McKellen": { age: 87 },
+    "Jane Fonda": { age: 89 },
+    "Jerry Lee Lewis": { age: 87, deceased: "Oct 2022" },
+    "Joan Ganz Cooney": { age: 97 },
+    "Joe Biden": { age: 84 },
+    "John Astin": { age: 96 },
+    "John Williams": { age: 94 },
+    "José Sarney": { age: 96 },
+    "Judi Dench": { age: 92 },
+    "Kim Novak": { age: 93 },
+    "King Charles": { age: 78 },
+    "Lionel Richie": { age: 77 },
+    "Liza Minnelli": { age: 80 },
+    "Louis Farrakhan": { age: 93 },
+    "Mamie Van Doren": { age: 95 },
+    "Marion Ross": { age: 98 },
+    "Marla Gibbs": { age: 95 },
+    "Mavis Staples": { age: 87 },
+    "Maxine Waters": { age: 88 },
+    "Mitch McConnell": { age: 84 },
+    "Morgan Freeman": { age: 89 },
+    "Neil Diamond": { age: 85 },
+    "Noam Chomsky": { age: 98 },
+    "Oscar Robertson": { age: 88 },
+    "Pat Boone": { age: 92 },
+    "Raul Castro": { age: 95 },
+    "Robert Wagner": { age: 96 },
+    "Roman Polanski": { age: 93 },
+    "Ron Paul": { age: 91 },
+    "Rosey Grier": { age: 94 },
+    "Rupert Murdoch": { age: 95 },
+    "Sonia Sanchez": { age: 92 },
+    "Tina Louise": { age: 92 },
+    "Tippi Hedren": { age: 96 },
+    "Tom Brokaw": { age: 86 },
+    "Vanessa Redgrave": { age: 89 },
+    "William Shatner": { age: 95 },
+    "Willie Nelson": { age: 93 },
+    "Yoko Ono": { age: 93 },
+  };
+
   const CHECK_SVG =
     '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -176,13 +240,19 @@
         } else {
           const rows = p.picks
             .map((k) => {
+              const ageInfo = CELEB_AGES[k.name];
+              const ageBadge = ageInfo
+                ? ageInfo.deceased
+                  ? '<span class="celeb-age deceased" title="Deceased ' + escapeHtml(ageInfo.deceased) + '">' + ageInfo.age + " · deceased</span>"
+                  : '<span class="celeb-age" title="Age on Jan 1, 2027">' + ageInfo.age + "</span>"
+                : "";
               const desc = CELEB_DESCRIPTIONS[k.name]
                 ? '<span class="celeb-desc">' + escapeHtml(CELEB_DESCRIPTIONS[k.name]) + "</span>"
                 : "";
               const busy = pending.has(k.id) ? ' aria-busy="true"' : "";
               return (
                 '<tr class="' + (k.checked ? "checked" : "") + '" data-pick="' + k.id + '">' +
-                '<td class="celeb-name">' + escapeHtml(k.name) + desc + "</td>" +
+                '<td class="celeb-name"><span class="celeb-title">' + escapeHtml(k.name) + ageBadge + "</span>" + desc + "</td>" +
                 '<td class="check-col"><button type="button" class="check-btn" role="checkbox" aria-checked="' + (k.checked ? "true" : "false") + '"' + busy +
                 ' data-pick="' + k.id + '" aria-label="' + escapeHtml(k.name + ", " + p.name + "'s list") + '">' +
                 '<span class="box" aria-hidden="true"></span>' + CHECK_SVG +
