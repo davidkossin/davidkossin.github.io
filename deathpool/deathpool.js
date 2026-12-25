@@ -192,7 +192,7 @@
             })
             .join("");
           body =
-            '<table class="pick-table"><thead><tr><th scope="col">Celebrity Name</th><th scope="col" class="check-col"><span class="visually-hidden">Checked</span></th></tr></thead><tbody>' +
+            '<table class="pick-table"><thead class="visually-hidden"><tr><th scope="col">Name</th><th scope="col" class="check-col">Checked</th></tr></thead><tbody>' +
             rows +
             "</tbody></table>";
         }
