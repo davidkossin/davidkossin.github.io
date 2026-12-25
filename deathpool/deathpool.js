@@ -77,10 +77,7 @@
     }).format(d);
   }
 
-  function setStatus(text, kind) {
-    const el = $("sync-status");
-    el.textContent = text;
-    el.className = "sync-status" + (kind ? " " + kind : "");
+  function setStatus() {
   }
 
   function renderScoreboard() {
@@ -98,10 +95,12 @@
             '<span class="progress-label">' + p.score + " / " + p.total + "</span>";
         return (
           '<li class="score-row' + (anyPoints && p.rank === 1 ? " leader" : "") + '" data-player="' + escapeHtml(p.id) + '">' +
+          '<a class="score-link" href="#player-' + escapeHtml(p.id) + '" aria-label="' + escapeHtml(p.name) + ', go to list">' +
           '<span class="rank">' + p.rankLabel + "</span>" +
           '<span class="player-name">' + escapeHtml(p.name) + "</span>" +
           '<span class="progress-wrap">' + progress + "</span>" +
           '<span class="points">' + p.score + "<small>" + (p.score === 1 ? "pt" : "pts") + "</small></span>" +
+          "</a>" +
           "</li>"
         );
       })
@@ -136,12 +135,12 @@
             })
             .join("");
           body =
-            '<table class="pick-table"><thead><tr><th scope="col">Celebrity Name</th><th scope="col" class="check-col">Checkmark</th></tr></thead><tbody>' +
+            '<table class="pick-table"><thead><tr><th scope="col">Celebrity Name</th><th scope="col" class="check-col"><span class="visually-hidden">Checked</span></th></tr></thead><tbody>' +
             rows +
             "</tbody></table>";
         }
         return (
-          '<article class="panel list-card" id="list-' + escapeHtml(p.id) + '" aria-labelledby="list-heading-' + escapeHtml(p.id) + '">' +
+          '<article class="panel list-card" id="player-' + escapeHtml(p.id) + '" tabindex="-1" aria-labelledby="list-heading-' + escapeHtml(p.id) + '">' +
           '<div class="list-head"><h3 id="list-heading-' + escapeHtml(p.id) + '">' + escapeHtml(p.name) + "</h3>" +
           '<span class="score-badge">' + badge + "</span></div>" +
           body +
@@ -253,12 +252,34 @@
     if (refocus && document.activeElement === document.body) refocus.focus({ preventScroll: true });
   }
 
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let highlightTimer = null;
+  function jumpToPlayer(hash, updateUrl) {
+    if (!hash || hash.indexOf("#player-") !== 0) return false;
+    const card = document.getElementById(hash.slice(1));
+    if (!card) return false;
+    card.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
+    document.querySelectorAll(".list-card.jump-highlight").forEach((el) => el.classList.remove("jump-highlight"));
+    void card.offsetWidth;
+    card.classList.add("jump-highlight");
+    clearTimeout(highlightTimer);
+    highlightTimer = setTimeout(() => card.classList.remove("jump-highlight"), 1800);
+    if (updateUrl && history.replaceState) history.replaceState(null, "", hash);
+    try { card.focus({ preventScroll: true }); } catch (_) {}
+    return true;
+  }
+
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest && e.target.closest("a.score-link");
+    if (!link) return;
+    if (jumpToPlayer(link.getAttribute("href"), true)) e.preventDefault();
+  });
+
   document.addEventListener("click", (e) => {
     const btn = e.target.closest && e.target.closest(".check-btn");
     if (btn) toggle(Number(btn.dataset.pick));
   });
-
-  $("refresh-btn").addEventListener("click", () => refresh(true));
 
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) refresh(false);
