@@ -98,6 +98,59 @@
       .join("");
   }
 
+  const CELEB_DESCRIPTIONS = {
+    "Al Pacino": "Film actor",
+    "Alan Alda": "Actor, M*A*S*H star",
+    "Andrew Young": "Civil rights leader, politician",
+    "Angie Dickinson": "Actress, Police Woman star",
+    "Anthony Hopkins": "Film actor",
+    "Barbara Bain": "Actress, Mission: Impossible star",
+    "Barbara Eden": "Actress, I Dream of Jeannie",
+    "Berry Gordy": "Motown Records founder",
+    "Bill Clinton": "Former U.S. President",
+    "Billy Dee Williams": "Actor, Lando Calrissian",
+    "Bruce Willis": "Actor, Die Hard star",
+    "Buzz Aldrin": "Apollo 11 astronaut",
+    "Christopher Lloyd": "Actor, Back to the Future",
+    "Chubby Checker": "Singer, The Twist",
+    "Chuck Grassley": "U.S. Senator from Iowa",
+    "Clint Eastwood": "Actor and film director",
+    "Don King": "Boxing promoter",
+    "Donald Trump": "U.S. President",
+    "Eric Idle": "Comedian, Monty Python",
+    "Herb Alpert": "Trumpeter, A&M Records co-founder",
+    "Ian McKellen": "Actor, Gandalf and Magneto",
+    "Jerry Lee Lewis": "Rock and roll pianist",
+    "Joe Biden": "Former U.S. President",
+    "John Astin": "Actor, The Addams Family",
+    "John Williams": "Film composer",
+    "Judi Dench": "British stage and film actress",
+    "King Charles": "King of the United Kingdom",
+    "Lionel Richie": "Singer-songwriter",
+    "Liza Minnelli": "Singer and actress",
+    "Mamie Van Doren": "1950s film actress",
+    "Marion Ross": "Actress, Happy Days star",
+    "Marla Gibbs": "Actress, The Jeffersons star",
+    "Mavis Staples": "Soul and gospel singer",
+    "Maxine Waters": "U.S. Representative from California",
+    "Mitch McConnell": "U.S. Senator from Kentucky",
+    "Morgan Freeman": "Film actor",
+    "Oscar Robertson": "NBA Hall of Famer",
+    "Pat Boone": "1950s pop singer",
+    "Raul Castro": "Former Cuban leader",
+    "Robert Wagner": "TV and film actor",
+    "Rosey Grier": "NFL player and actor",
+    "Rupert Murdoch": "Media mogul",
+    "Sonia Sanchez": "Poet and activist",
+    "Tina Louise": "Actress, Gilligan's Island star",
+    "Tippi Hedren": "Actress, The Birds star",
+    "Tom Brokaw": "Former NBC News anchor",
+    "Vanessa Redgrave": "British stage and film actress",
+    "William Shatner": "Actor, Captain Kirk",
+    "Willie Nelson": "Country singer-songwriter",
+    "Yoko Ono": "Artist and musician",
+  };
+
   const CHECK_SVG =
     '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -113,11 +166,14 @@
         } else {
           const rows = p.picks
             .map((k) => {
+              const desc = CELEB_DESCRIPTIONS[k.name]
+                ? '<span class="celeb-desc">' + escapeHtml(CELEB_DESCRIPTIONS[k.name]) + "</span>"
+                : "";
               const when = k.checked && k.checked_at ? '<span class="checked-when">Checked ' + escapeHtml(formatWhen(k.checked_at)) + "</span>" : "";
               const busy = pending.has(k.id) ? ' aria-busy="true"' : "";
               return (
                 '<tr class="' + (k.checked ? "checked" : "") + '" data-pick="' + k.id + '">' +
-                '<td class="celeb-name">' + escapeHtml(k.name) + when + "</td>" +
+                '<td class="celeb-name">' + escapeHtml(k.name) + desc + when + "</td>" +
                 '<td class="check-col"><button type="button" class="check-btn" role="checkbox" aria-checked="' + (k.checked ? "true" : "false") + '"' + busy +
                 ' data-pick="' + k.id + '" aria-label="' + escapeHtml(k.name + ", " + p.name + "'s list") + '">' +
                 '<span class="box" aria-hidden="true"></span>' + CHECK_SVG +
