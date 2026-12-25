@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T15:50:01Z",
+  "updated": "2026-12-25T21:23:05Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
@@ -53,7 +53,7 @@
       "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
       "name": "Falcon 9 Block 5 | Starlink Group 15-21",
       "slug": "falcon-9-block-5-starlink-group-15-21",
-      "net": "2026-12-26T19:18:00Z",
+      "net": "2026-12-26T20:00:00Z",
       "window_start": "2026-12-26T19:18:00Z",
       "window_end": "2026-12-26T23:18:00Z",
       "status": {
@@ -62,8 +62,8 @@
         "abbrev": "Go"
       },
       "net_precision": {
-        "abbrev": "MIN",
-        "name": "Minute"
+        "abbrev": "SEC",
+        "name": "Second"
       },
       "provider": "SpaceX",
       "provider_abbrev": "SpX",
