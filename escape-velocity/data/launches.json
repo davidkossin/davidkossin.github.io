@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-26T17:45:06Z",
+  "updated": "2026-12-26T22:05:40Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
     {
       "id": "82949491-5117-4e7c-8d48-10304d2868ca",
-      "name": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
-      "slug": "soyuz-21bfregat-kosmos-eks-7tundra-7",
-      "net": "2026-12-26T05:30:00Z",
+      "name": "Soyuz 2.1b/Fregat | Kosmos 2626? (EKS 7/Tundra 7)",
+      "slug": "soyuz-21bfregat-kosmos-2626-eks-7tundra-7",
+      "net": "2026-12-26T03:30:00Z",
       "window_start": "2026-12-25T21:00:00Z",
       "window_end": "2026-12-26T09:00:00Z",
       "status": {
@@ -16,8 +16,8 @@
         "abbrev": "Success"
       },
       "net_precision": {
-        "abbrev": "HR",
-        "name": "Hour"
+        "abbrev": "MIN",
+        "name": "Minute"
       },
       "provider": "Russian Space Forces",
       "provider_abbrev": "VKS",
@@ -29,9 +29,9 @@
         "diameter_m": 2.95
       },
       "mission": {
-        "name": "Kosmos (EKS 7/Tundra 7?)",
+        "name": "Kosmos 2626? (EKS 7/Tundra 7)",
         "type": "Government/Top Secret",
-        "description": "Note: Payload identity highly uncertain and is based on launch drop zone locations, TBC.\r\n\r\nThe Tundra or EKS (meaning Unified Space System) series of satellites is the next generation of Russian early warning satellites.",
+        "description": "Note: Payload identity and launch time are tentative, based on actual orbit parameters. Kosmos designation uncertain.\r\n\r\nThe Tundra or EKS (meaning Unified Space System) series of satellites is the next generation of Russian early warning satellites.",
         "orbit": "Elliptical Orbit",
         "orbit_abbrev": "Elliptical"
       },
@@ -99,7 +99,7 @@
       "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
       "name": "Falcon 9 Block 5 | Starlink Group 15-21",
       "slug": "falcon-9-block-5-starlink-group-15-21",
-      "net": "2026-12-26T20:07:45Z",
+      "net": "2026-12-26T22:28:02Z",
       "window_start": "2026-12-26T19:18:00Z",
       "window_end": "2026-12-26T23:18:00Z",
       "status": {
@@ -140,12 +140,17 @@
           "type": "Official Webcast"
         },
         {
+          "url": "https://www.youtube.com/watch?v=YQo5e6UHRyY",
+          "title": "SpaceX Falcon 9 rocket launches from California with 27 Starlink satellites",
+          "type": "Unofficial Webcast"
+        },
+        {
           "url": "https://x.com/i/broadcasts/2LPEklXbaRzaPX",
           "title": "Starlink Mission",
           "type": "Official Webcast"
         }
       ],
-      "webcast_live": false,
+      "webcast_live": true,
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192320.png",
         "credit": "SpaceX"
@@ -341,11 +346,6 @@
           "type": "Official Webcast"
         },
         {
-          "url": "https://www.youtube.com/watch?v=V8VS5QP2HAQ",
-          "title": "GO! - SpaceX - Falcon 9 - USSF-494 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
-          "type": "Unofficial Re-stream"
-        },
-        {
           "url": "https://x.com/i/broadcasts/2VNzaXJAnLvKld",
           "title": "USSF-494 Mission",
           "type": "Official Webcast"
@@ -401,11 +401,6 @@
           "url": "https://www.youtube.com/watch?v=MZD8P9Wz-BY",
           "title": "SpaceX Starlink Group 15-19",
           "type": "Official Webcast"
-        },
-        {
-          "url": "https://www.youtube.com/watch?v=sS0NXLyR0k4",
-          "title": "GO! - SpaceX - Falcon 9 - Starlink 15-19 - SLC-4E - Vandenberg SFB, CA - Space Affairs Live",
-          "type": "Unofficial Re-stream"
         },
         {
           "url": "https://x.com/i/broadcasts/2LPlgaVYRjNkQa",
