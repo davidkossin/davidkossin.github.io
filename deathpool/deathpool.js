@@ -241,11 +241,14 @@
           const rows = p.picks
             .map((k) => {
               const ageInfo = CELEB_AGES[k.name];
+              const isDeceased = Boolean(k.checked || (ageInfo && ageInfo.deceased));
               const ageBadge = ageInfo
-                ? ageInfo.deceased
-                  ? '<span class="celeb-age deceased" title="Deceased ' + escapeHtml(ageInfo.deceased) + '">' + ageInfo.age + " · deceased</span>"
+                ? isDeceased
+                  ? '<span class="celeb-age deceased">' + ageInfo.age + " · deceased</span>"
                   : '<span class="celeb-age" title="Age on Jan 1, 2027">' + ageInfo.age + "</span>"
-                : "";
+                : isDeceased
+                  ? '<span class="celeb-age deceased">deceased</span>'
+                  : "";
               const desc = CELEB_DESCRIPTIONS[k.name]
                 ? '<span class="celeb-desc">' + escapeHtml(CELEB_DESCRIPTIONS[k.name]) + "</span>"
                 : "";
