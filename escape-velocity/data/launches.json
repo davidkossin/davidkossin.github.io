@@ -1,54 +1,8 @@
 {
-  "updated": "2026-12-27T09:00:26Z",
+  "updated": "2026-12-27T17:00:11Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
-    {
-      "id": "517a5db1-26e7-499c-9b1b-67a81d88e7bd",
-      "name": "Long March 4B | Yaogan 56-04 to 09",
-      "slug": "long-march-4b-yaogan-56-04-to-09",
-      "net": "2026-12-26T11:40:00Z",
-      "window_start": "2026-12-26T11:32:00Z",
-      "window_end": "2026-12-26T11:54:00Z",
-      "status": {
-        "id": 3,
-        "name": "Launch Successful",
-        "abbrev": "Success"
-      },
-      "net_precision": {
-        "abbrev": "MIN",
-        "name": "Minute"
-      },
-      "provider": "China Aerospace Science and Technology Corporation",
-      "provider_abbrev": "CASC",
-      "vehicle": {
-        "name": "Long March 4B",
-        "family": "long-march",
-        "description": "The Long March 4B (Chinese: 长征四号乙火箭), also known as the Chang Zheng 4B, CZ-4B and LM-4B is a Chinese orbital carrier rocket. Launched from Launch Complex 1 at the Taiyuan Satellite Launch Center, it is a 3-stage rocket, used mostly to place satellites into low Earth and sun synchronous orbits.",
-        "length_m": 44.1,
-        "diameter_m": 3.35
-      },
-      "mission": {
-        "name": "Yaogan 56-04 to 09",
-        "type": "Government/Top Secret",
-        "description": "6 Chinese military “remote sensing” satellite of unknown purposes.",
-        "orbit": "Low Earth Orbit",
-        "orbit_abbrev": "LEO"
-      },
-      "pad": {
-        "name": "Launch Area 94 (SLS-2 / 603)",
-        "location": "Jiuquan Satellite Launch Center, People's Republic of China",
-        "country_code": "CN"
-      },
-      "vandenberg": false,
-      "webcasts": [],
-      "webcast_live": false,
-      "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_4b_l_image_thumbnail_20251209044052.jpeg",
-        "credit": "CASC"
-      },
-      "probability": null
-    },
     {
       "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
       "name": "Falcon 9 Block 5 | Starlink Group 15-21",
@@ -165,19 +119,19 @@
     },
     {
       "id": "5aa3575e-f3ff-48ec-969f-e7e4c669f866",
-      "name": "Electron | BlackSky Gen-3 7",
-      "slug": "electron-blacksky-gen-3-7",
-      "net": "2026-12-27T12:15:00Z",
+      "name": "Electron | The Fast And The Curious (BlackSky Gen-3 7)",
+      "slug": "electron-the-fast-and-the-curious-blacksky-gen-3-7",
+      "net": "2026-12-27T13:56:00Z",
       "window_start": "2026-12-27T12:15:00Z",
       "window_end": "2026-12-27T15:00:00Z",
       "status": {
-        "id": 1,
-        "name": "Go for Launch",
-        "abbrev": "Go"
+        "id": 3,
+        "name": "Launch Successful",
+        "abbrev": "Success"
       },
       "net_precision": {
-        "abbrev": "HR",
-        "name": "Hour"
+        "abbrev": "MIN",
+        "name": "Minute"
       },
       "provider": "Rocket Lab",
       "provider_abbrev": "RL",
@@ -189,14 +143,14 @@
         "diameter_m": 1.2
       },
       "mission": {
-        "name": "BlackSky Gen-3 7",
+        "name": "The Fast And The Curious (BlackSky Gen-3 7)",
         "type": "Earth Science",
-        "description": "Note: Payload and customer identities uncertain and is per launch drop zones locations, TBC.\r\n\r\n\r\n7th of the BlackSky Gen-3 high resolution Earth-imaging satellites.",
+        "description": "Note: Payload and customer identities were not publicly announced.\r\n\r\n7th of the BlackSky Gen-3 high resolution Earth-imaging satellites.",
         "orbit": "Low Earth Orbit",
         "orbit_abbrev": "LEO"
       },
       "pad": {
-        "name": "Unknown Pad",
+        "name": "Rocket Lab Launch Complex 1A",
         "location": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
         "country_code": "NZ"
       },
@@ -1451,6 +1405,52 @@
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193857.jpeg",
         "credit": null
+      },
+      "probability": null
+    },
+    {
+      "id": "c73425e7-d668-4b80-b123-39cff09b31d7",
+      "name": "Ariane 62 | Galileo L16 (FOC FM29 & FM30)",
+      "slug": "ariane-62-galileo-l16-foc-fm29-fm30",
+      "net": "2027-03-31T00:00:00Z",
+      "window_start": "2027-03-31T00:00:00Z",
+      "window_end": "2027-03-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "name": "To Be Determined",
+        "abbrev": "TBD"
+      },
+      "net_precision": {
+        "abbrev": "Q1",
+        "name": "Quarter 1"
+      },
+      "provider": "Arianespace",
+      "provider_abbrev": "ASA",
+      "vehicle": {
+        "name": "Ariane 62",
+        "family": "ariane6",
+        "description": "The Ariane 6 family is currently under development by the European Space Agency, with two variations including the Ariane 62 with two solid boosters intended for government and scientific missions.",
+        "length_m": 63.0,
+        "diameter_m": 5.4
+      },
+      "mission": {
+        "name": "Galileo L16 (FOC FM29 & FM30)",
+        "type": "Navigation",
+        "description": "Payload consists of two satellites for Europe's Galileo navigation system.",
+        "orbit": "Medium Earth Orbit",
+        "orbit_abbrev": "MEO"
+      },
+      "pad": {
+        "name": "Ariane Launch Area 4",
+        "location": "Guiana Space Centre, French Guiana",
+        "country_code": "GF"
+      },
+      "vandenberg": false,
+      "webcasts": [],
+      "webcast_live": false,
+      "image": {
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
+        "credit": "ESA/CNES/Arianespace/ArianeGroup/Optique vidéo du CSG–S. Martin"
       },
       "probability": null
     }
