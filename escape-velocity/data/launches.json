@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T22:05:40Z",
+  "updated": "2026-12-27T01:42:08Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
@@ -103,9 +103,9 @@
       "window_start": "2026-12-26T19:18:00Z",
       "window_end": "2026-12-26T23:18:00Z",
       "status": {
-        "id": 1,
-        "name": "Go for Launch",
-        "abbrev": "Go"
+        "id": 3,
+        "name": "Launch Successful",
+        "abbrev": "Success"
       },
       "net_precision": {
         "abbrev": "SEC",
@@ -137,7 +137,7 @@
         {
           "url": "https://www.youtube.com/watch?v=usLQWdGPMII",
           "title": "SpaceX Starlink Group 15-21",
-          "type": "Official Webcast"
+          "type": "Unofficial Re-stream"
         },
         {
           "url": "https://www.youtube.com/watch?v=YQo5e6UHRyY",
@@ -150,7 +150,7 @@
           "type": "Official Webcast"
         }
       ],
-      "webcast_live": true,
+      "webcast_live": false,
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192320.png",
         "credit": "SpaceX"
@@ -159,19 +159,19 @@
     },
     {
       "id": "fa12ae06-9a43-447b-836b-977e5a3fdc97",
-      "name": "Smart Dragon 3 | Geely Constellation Group 07?",
+      "name": "Smart Dragon 3 | Geely Constellation Group 07",
       "slug": "smart-dragon-3-geely-constellation-group-07",
-      "net": "2026-12-27T00:50:00Z",
+      "net": "2026-12-27T00:51:00Z",
       "window_start": "2026-12-27T00:41:00Z",
       "window_end": "2026-12-27T01:02:00Z",
       "status": {
-        "id": 1,
-        "name": "Go for Launch",
-        "abbrev": "Go"
+        "id": 6,
+        "name": "Launch in Flight",
+        "abbrev": "In Flight"
       },
       "net_precision": {
-        "abbrev": "HR",
-        "name": "Hour"
+        "abbrev": "MIN",
+        "name": "Minute"
       },
       "provider": "China Rocket Co. Ltd.",
       "provider_abbrev": "CHNR",
@@ -183,7 +183,7 @@
         "diameter_m": 2.64
       },
       "mission": {
-        "name": "Geely Constellation Group 07?",
+        "name": "Geely Constellation Group 07",
         "type": "Communications",
         "description": "12 LEO communications satellites for Chinese car manufacturer Geely Automotive for testing autonomous driving/inter-vehicle communication services. They also carry payloads for ocean observation.",
         "orbit": "Low Earth Orbit",
@@ -289,6 +289,11 @@
       "vandenberg": false,
       "webcasts": [
         {
+          "url": "https://www.youtube.com/watch?v=bWJNVIyAQ1U",
+          "title": "Vega C | Flight VV31 | IRIDE Nimbus SAR | Avio",
+          "type": "Official Webcast"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=Y4-I-_FLO8w",
           "title": "IRIDE satellite launch on Vega-C (Official broadcast)",
           "type": "Official Webcast"
@@ -343,7 +348,7 @@
         {
           "url": "https://www.youtube.com/watch?v=uIQvVStUl_k",
           "title": "SpaceX USSF-494",
-          "type": "Official Webcast"
+          "type": "Unofficial Re-stream"
         },
         {
           "url": "https://x.com/i/broadcasts/2VNzaXJAnLvKld",
@@ -400,7 +405,7 @@
         {
           "url": "https://www.youtube.com/watch?v=MZD8P9Wz-BY",
           "title": "SpaceX Starlink Group 15-19",
-          "type": "Official Webcast"
+          "type": "Unofficial Re-stream"
         },
         {
           "url": "https://x.com/i/broadcasts/2LPlgaVYRjNkQa",
