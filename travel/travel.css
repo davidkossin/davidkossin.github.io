@@ -396,33 +396,42 @@ input[type="search"]::placeholder { color: #8d96ba; }
   font-weight: 500;
 }
 
-.date-chips,
-.month-chips {
+.date-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.5rem;
 }
 
 .date-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.34rem 0.72rem;
-  min-height: 38px;
-  border-radius: 999px;
-  font-size: 0.88rem;
-  font-weight: 500;
+  gap: 0.35rem;
+  padding: 0.5rem 0.95rem;
+  min-height: 44px;
+  border-radius: 0.65rem;
+  font-size: 0.95rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   text-decoration: none;
-  color: #dff6ff;
-  background: rgba(86, 180, 233, 0.14);
-  border: 1px solid rgba(86, 180, 233, 0.48);
+  color: #04121c;
+  background: #56b4e9;
+  border: 1px solid #56b4e9;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
   white-space: nowrap;
+  cursor: pointer;
 }
 
 a.date-chip:hover {
-  background: rgba(86, 180, 233, 0.26);
+  background: #7cc4ee;
   border-color: #7cc4ee;
+}
+
+span.date-chip {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(232, 236, 255, 0.25);
+  box-shadow: none;
+  cursor: default;
 }
 
 .date-chip:focus-visible {
@@ -431,8 +440,22 @@ a.date-chip:hover {
 }
 
 .date-chip .chip-seats {
-  color: #9fd4f5;
-  font-weight: 400;
+  font-weight: 500;
+}
+
+.month-line {
+  color: #c3cae6;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.month-line-label {
+  color: var(--muted);
+}
+
+.month-item {
+  white-space: nowrap;
 }
 
 .date-chip .chip-arrow {
@@ -440,41 +463,10 @@ a.date-chip:hover {
   opacity: 0.85;
 }
 
-.month-chip {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.25rem;
-  padding: 0.24rem 0.62rem;
-  border-radius: 0.55rem;
-  font-size: 0.84rem;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  border: 1px solid rgba(232, 236, 255, 0.16);
-  background: rgba(255, 255, 255, 0.04);
-  color: #d6dcf5;
-}
 
-.month-chip .month-count {
-  font-weight: 600;
-}
 
-.month-chip.m-wide {
-  color: #b8f5e4;
-  background: rgba(0, 158, 115, 0.16);
-  border-color: rgba(0, 158, 115, 0.5);
-}
 
-.month-chip.m-good {
-  color: #cfeeff;
-  background: rgba(86, 180, 233, 0.13);
-  border-color: rgba(86, 180, 233, 0.42);
-}
 
-.month-chip.m-sparse {
-  color: #ffd98a;
-  background: rgba(230, 159, 0, 0.12);
-  border-color: rgba(230, 159, 0, 0.42);
-}
 
 .notes { color: #c3cae6; font-size: 0.98rem; line-height: 1.55; }
 

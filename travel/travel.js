@@ -189,7 +189,7 @@
     if (!items.length) return null;
 
     var sec = el("div", "card-section");
-    sec.appendChild(el("span", "sub-label", "Sample open dates"));
+    sec.appendChild(el("span", "sub-label", "Confirmed open dates (tap to search the airline)"));
     var row = el("div", "date-chips");
     items.forEach(function (sd) {
       var href = safeUrl(sd.bookingUrl) || fallbackUrl;
@@ -225,22 +225,13 @@
     });
     if (!items.length) return null;
 
-    var sec = el("div", "card-section");
-    sec.appendChild(el("span", "sub-label", "Open dates by month"));
-    var row = el("div", "month-chips");
-    items.forEach(function (mc) {
-      var dCount = Math.round(num(mc.dates));
-      var cls = "month-chip " + (dCount >= 10 ? "m-wide" : dCount >= 4 ? "m-good" : "m-sparse");
-      var chip = el("span", cls);
-      chip.appendChild(el("span", null, shortMonthLabel(mc.month)));
-      chip.appendChild(el("span", "month-count", "(" + dCount + ")"));
-      var tip = str(mc.month) + ": " + dCount + (dCount === 1 ? " open date" : " open dates");
-      if (num(mc.miles) !== null) tip += " from " + formatMiles(mc.miles);
-      chip.title = tip;
-      row.appendChild(chip);
+    var p = el("p", "month-line");
+    p.appendChild(el("span", "month-line-label", "Open dates per month: "));
+    items.forEach(function (mc, i) {
+      if (i) p.appendChild(document.createTextNode(" \u00b7 "));
+      p.appendChild(el("span", "month-item", shortMonthLabel(mc.month) + " \u2013 " + Math.round(num(mc.dates))));
     });
-    sec.appendChild(row);
-    return sec;
+    return p;
   }
 
   function renderCard(deal) {
@@ -276,7 +267,7 @@
     meta.appendChild(metaItem("Airline", str(deal.airline)));
     meta.appendChild(metaItem("Program", str(deal.program)));
     meta.appendChild(metaItem("Alliance", str(deal.alliance)));
-    meta.appendChild(metaItem("Dates", str(deal.dateWindow)));
+    meta.appendChild(metaItem("Seen available in", str(deal.dateWindow)));
     if (str(deal.dealRating)) {
       var r = str(deal.dealRating);
       var rn = el("span", "rating r-" + r.toLowerCase().replace(/[^a-z]/g, ""), r);
