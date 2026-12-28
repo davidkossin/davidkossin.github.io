@@ -357,8 +357,32 @@
     $("reset-btn").addEventListener("click", resetFilters);
   }
 
+  function renderSummary(text) {
+    var box = $("summary");
+    box.innerHTML = "";
+    var raw = str(text) || "Business class mileage deals from LAX and PSP to Europe and Asia.";
+    var lines = raw.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    var ul = null;
+    lines.forEach(function (line) {
+      if (/^[-•*]\s+/.test(line)) {
+        if (!ul) {
+          ul = document.createElement("ul");
+          box.appendChild(ul);
+        }
+        var li = document.createElement("li");
+        li.textContent = line.replace(/^[-•*]\s+/, "");
+        ul.appendChild(li);
+      } else {
+        ul = null;
+        var p = document.createElement("p");
+        p.textContent = line;
+        box.appendChild(p);
+      }
+    });
+  }
+
   function showError() {
-    $("summary").textContent = "Business class mileage deals from LAX and PSP to Europe and Asia.";
+    renderSummary("Business class mileage deals from LAX and PSP to Europe and Asia.");
     $("updated").textContent = "Last updated: unavailable";
     $("kpis").hidden = true;
     $("controls").hidden = true;
@@ -377,7 +401,7 @@
       .then(function (data) {
         if (!data || typeof data !== "object") throw new Error("bad data");
         state.deals = Array.isArray(data.deals) ? data.deals.filter(function (d) { return d && typeof d === "object"; }) : [];
-        $("summary").textContent = str(data.summary) || "Business class mileage deals from LAX and PSP to Europe and Asia.";
+        renderSummary(data.summary);
         var when = formatArizona(data.updatedAt);
         $("updated").textContent = when ? "Last updated: " + when : "Last updated: Awaiting first scan";
         renderKpis();
