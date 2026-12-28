@@ -1,0 +1,392 @@
+(function () {
+  "use strict";
+
+  var state = {
+    deals: [],
+    origin: "all",
+    region: "all",
+    alliance: "all",
+    airline: "all",
+    search: "",
+    sort: "availability",
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function str(v) {
+    if (v === null || v === undefined) return "";
+    if (Array.isArray(v)) return v.map(str).filter(Boolean).join(", ");
+    return String(v).trim();
+  }
+
+  function num(v) {
+    if (typeof v === "number") return isFinite(v) ? v : null;
+    if (typeof v === "string") {
+      var n = parseFloat(v.replace(/[^0-9.]/g, ""));
+      return isFinite(n) ? n : null;
+    }
+    return null;
+  }
+
+  function originsOf(deal) {
+    var o = deal.origin;
+    var parts = [];
+    if (Array.isArray(o)) parts = o.map(str);
+    else parts = str(o).split(/[\/,;&+]|\bor\b|\band\b/i);
+    return parts.map(function (p) { return p.trim().toUpperCase(); }).filter(Boolean);
+  }
+
+  function safeUrl(u) {
+    var s = str(u);
+    if (!s) return "";
+    try {
+      var url = new URL(s, location.href);
+      return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function formatArizona(value) {
+    if (!value) return "";
+    var d = new Date(value);
+    if (isNaN(d.getTime())) return str(value);
+    try {
+      var parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Phoenix",
+        month: "short", day: "numeric", year: "numeric",
+        hour: "numeric", minute: "2-digit",
+        timeZoneName: "short",
+      }).formatToParts(d);
+      var get = function (t) {
+        var p = parts.find(function (x) { return x.type === t; });
+        return p ? p.value : "";
+      };
+      return get("month") + " " + get("day") + ", " + get("year") + ", " +
+        get("hour") + ":" + get("minute") + " " + get("dayPeriod") + " " + get("timeZoneName");
+    } catch (e) {
+      return d.toLocaleString();
+    }
+  }
+
+  function formatMiles(v) {
+    var n = num(v);
+    if (n === null) return str(v) || "—";
+    return n.toLocaleString("en-US") + " miles";
+  }
+
+  function feesText(v) {
+    if (v === null || v === undefined || v === "") return "";
+    if (typeof v === "number") return "~$" + v.toLocaleString("en-US") + " fees";
+    var s = str(v);
+    if (/^\$?[0-9,.]+$/.test(s)) return "~$" + s.replace(/^\$/, "") + " fees";
+    return s;
+  }
+
+  function availClass(a) {
+    var s = str(a).toLowerCase();
+    if (s.indexOf("wide") !== -1 || s.indexOf("high") !== -1) return "wide";
+    if (s.indexOf("good") !== -1 || s.indexOf("moderate") !== -1 || s.indexOf("medium") !== -1) return "good";
+    if (s.indexOf("limited") !== -1 || s.indexOf("low") !== -1 || s.indexOf("scarce") !== -1) return "limited";
+    return "other";
+  }
+
+  function availRank(a) {
+    var c = availClass(a);
+    return { wide: 0, good: 1, limited: 2, other: 3 }[c];
+  }
+
+  function ratingRank(r) {
+    var s = str(r).toLowerCase();
+    if (s.indexOf("excellent") !== -1) return 0;
+    if (s.indexOf("great") !== -1) return 1;
+    if (s.indexOf("good") !== -1) return 2;
+    return 3;
+  }
+
+  function milesSort(a, b) {
+    var ma = num(a.milesOneWay), mb = num(b.milesOneWay);
+    if (ma === null && mb === null) return 0;
+    if (ma === null) return 1;
+    if (mb === null) return -1;
+    return ma - mb;
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+
+  function isFiltered() {
+    return state.origin !== "all" || state.region !== "all" || state.alliance !== "all" ||
+      state.airline !== "all" || state.search.trim() !== "";
+  }
+
+  function matches(deal) {
+    if (state.origin !== "all" && originsOf(deal).indexOf(state.origin) === -1) return false;
+    if (state.region !== "all" && str(deal.region).toLowerCase() !== state.region.toLowerCase()) return false;
+    if (state.alliance !== "all" && str(deal.alliance) !== state.alliance) return false;
+    if (state.airline !== "all" && str(deal.airline) !== state.airline) return false;
+    var q = state.search.trim().toLowerCase();
+    if (q) {
+      var hay = [deal.destinationCity, deal.destinationCode, deal.airline, deal.program, deal.notes, deal.origin, deal.alliance]
+        .map(str).join(" ").toLowerCase();
+      var words = q.split(/\s+/);
+      for (var i = 0; i < words.length; i++) if (hay.indexOf(words[i]) === -1) return false;
+    }
+    return true;
+  }
+
+  function sortDeals(list) {
+    var out = list.slice();
+    out.sort(function (a, b) {
+      var d = 0;
+      if (state.sort === "availability") d = availRank(a.availability) - availRank(b.availability) || milesSort(a, b);
+      else if (state.sort === "miles") d = milesSort(a, b);
+      else if (state.sort === "rating") d = ratingRank(a.dealRating) - ratingRank(b.dealRating) || milesSort(a, b);
+      else if (state.sort === "destination") {
+        d = str(a.destinationCity).localeCompare(str(b.destinationCity)) || milesSort(a, b);
+      }
+      return d;
+    });
+    return out;
+  }
+
+  function metaItem(label, value, valueNode) {
+    var wrap = el("div");
+    wrap.appendChild(el("dt", null, label));
+    var dd = el("dd");
+    if (valueNode) dd.appendChild(valueNode);
+    else dd.textContent = value || "—";
+    wrap.appendChild(dd);
+    return wrap;
+  }
+
+  function renderCard(deal) {
+    var card = el("article", "deal");
+    if (deal.id) card.dataset.id = str(deal.id);
+
+    var head = el("div", "deal-head");
+    var left = el("div");
+    var origins = originsOf(deal);
+    var route = (origins.length ? origins.join(" / ") : "—") + " → " + (str(deal.destinationCode) || "—");
+    left.appendChild(el("div", "route", route));
+    left.appendChild(el("div", "dest-city", str(deal.destinationCity)));
+    head.appendChild(left);
+
+    var badges = el("div", "badges");
+    if (str(deal.region)) badges.appendChild(el("span", "badge region", str(deal.region)));
+    if (str(deal.availability)) {
+      badges.appendChild(el("span", "badge avail-" + availClass(deal.availability), str(deal.availability) + " availability"));
+    }
+    head.appendChild(badges);
+    card.appendChild(head);
+
+    var mb = el("div", "miles-block");
+    mb.appendChild(el("span", "miles", formatMiles(deal.milesOneWay)));
+    mb.appendChild(el("span", "miles-unit", "one-way"));
+    var fees = feesText(deal.taxesFees);
+    if (fees) mb.appendChild(el("span", "fees", "· " + fees));
+    var cs = [str(deal.cabin), str(deal.stops)].filter(Boolean).join(" · ");
+    if (cs) mb.appendChild(el("span", "cabin-stops", cs));
+    card.appendChild(mb);
+
+    var meta = el("dl", "meta");
+    meta.appendChild(metaItem("Airline", str(deal.airline)));
+    meta.appendChild(metaItem("Program", str(deal.program)));
+    meta.appendChild(metaItem("Alliance", str(deal.alliance)));
+    meta.appendChild(metaItem("Dates", str(deal.dateWindow)));
+    if (str(deal.dealRating)) {
+      var r = str(deal.dealRating);
+      var rn = el("span", "rating r-" + r.toLowerCase().replace(/[^a-z]/g, ""), r);
+      meta.appendChild(metaItem("Deal rating", null, rn));
+    }
+    card.appendChild(meta);
+
+    if (str(deal.notes)) card.appendChild(el("p", "notes", str(deal.notes)));
+
+    var url = safeUrl(deal.airlineUrl);
+    if (url) {
+      var cta = el("a", "cta", "Search on " + (str(deal.airline) || "the airline") + " ↗");
+      cta.href = url;
+      cta.target = "_blank";
+      cta.rel = "noopener noreferrer";
+      card.appendChild(cta);
+    }
+
+    var foot = el("div", "deal-foot");
+    var verified = formatArizona(deal.verifiedAt);
+    if (verified) foot.appendChild(el("span", null, "Verified " + verified));
+    var src = safeUrl(deal.sourceUrl);
+    if (str(deal.sourceName) || src) {
+      if (src) {
+        var a = el("a", null, "Source: " + (str(deal.sourceName) || "link"));
+        a.href = src;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        foot.appendChild(a);
+      } else {
+        foot.appendChild(el("span", null, "Source: " + str(deal.sourceName)));
+      }
+    }
+    if (foot.childNodes.length) card.appendChild(foot);
+    return card;
+  }
+
+  function stateCard(title, text, opts) {
+    opts = opts || {};
+    var c = el("div", "state-card" + (opts.error ? " error" : ""));
+    c.appendChild(el("h2", null, title));
+    c.appendChild(el("p", null, text));
+    if (opts.reset) {
+      var b = el("button", "btn", "Reset filters");
+      b.type = "button";
+      b.addEventListener("click", resetFilters);
+      c.appendChild(b);
+    }
+    return c;
+  }
+
+  function renderKpis() {
+    var box = $("kpis");
+    box.innerHTML = "";
+    if (!state.deals.length) { box.hidden = true; return; }
+    var miles = state.deals.map(function (d) { return num(d.milesOneWay); }).filter(function (n) { return n !== null; });
+    var wide = state.deals.filter(function (d) { return availClass(d.availability) === "wide"; }).length;
+    var airlines = {};
+    state.deals.forEach(function (d) { var a = str(d.airline); if (a) airlines[a] = true; });
+    var items = [
+      [String(state.deals.length), "Total deals"],
+      [miles.length ? Math.min.apply(null, miles).toLocaleString("en-US") : "—", "Lowest one-way miles"],
+      [String(wide), "Wide availability"],
+      [String(Object.keys(airlines).length), "Airlines covered"],
+    ];
+    items.forEach(function (it) {
+      var k = el("div", "kpi");
+      k.appendChild(el("span", "kpi-value", it[0]));
+      k.appendChild(el("span", "kpi-label", it[1]));
+      box.appendChild(k);
+    });
+    box.hidden = false;
+  }
+
+  function fillSelect(sel, values, allLabel) {
+    var current = sel.value;
+    sel.innerHTML = "";
+    var o = el("option", null, allLabel);
+    o.value = "all";
+    sel.appendChild(o);
+    values.forEach(function (v) {
+      var op = el("option", null, v);
+      op.value = v;
+      sel.appendChild(op);
+    });
+    sel.value = values.indexOf(current) !== -1 ? current : "all";
+  }
+
+  function populateDropdowns() {
+    var alliances = {}, airlines = {};
+    state.deals.forEach(function (d) {
+      if (str(d.alliance)) alliances[str(d.alliance)] = true;
+      if (str(d.airline)) airlines[str(d.airline)] = true;
+    });
+    var cmp = function (a, b) { return a.localeCompare(b); };
+    fillSelect($("alliance-select"), Object.keys(alliances).sort(cmp), "All Alliances");
+    fillSelect($("airline-select"), Object.keys(airlines).sort(cmp), "All Airlines");
+  }
+
+  function render() {
+    var grid = $("deals-grid");
+    grid.innerHTML = "";
+    var filtered = isFiltered();
+    $("reset-btn").hidden = !filtered;
+
+    if (!state.deals.length) {
+      $("controls").hidden = true;
+      $("result-count").textContent = "";
+      grid.appendChild(stateCard("No deals posted yet", "New business class mileage deals will appear here after the next scan."));
+      return;
+    }
+    $("controls").hidden = false;
+
+    var list = sortDeals(state.deals.filter(matches));
+    $("result-count").textContent = "Showing " + list.length + " of " + state.deals.length + " deals";
+
+    if (!list.length) {
+      grid.appendChild(stateCard("No deals match these filters", "Try a different origin, region, airline, or search.", { reset: true }));
+      return;
+    }
+    list.forEach(function (d) { grid.appendChild(renderCard(d)); });
+  }
+
+  function syncPills() {
+    document.querySelectorAll("#origin-pills .pill").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.origin === state.origin ? "true" : "false");
+    });
+    document.querySelectorAll("#region-pills .pill").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.region === state.region ? "true" : "false");
+    });
+  }
+
+  function resetFilters() {
+    state.origin = "all";
+    state.region = "all";
+    state.alliance = "all";
+    state.airline = "all";
+    state.search = "";
+    $("alliance-select").value = "all";
+    $("airline-select").value = "all";
+    $("search-input").value = "";
+    syncPills();
+    render();
+  }
+
+  function bind() {
+    document.querySelectorAll("#origin-pills .pill").forEach(function (b) {
+      b.addEventListener("click", function () { state.origin = b.dataset.origin; syncPills(); render(); });
+    });
+    document.querySelectorAll("#region-pills .pill").forEach(function (b) {
+      b.addEventListener("click", function () { state.region = b.dataset.region; syncPills(); render(); });
+    });
+    $("alliance-select").addEventListener("change", function (e) { state.alliance = e.target.value; render(); });
+    $("airline-select").addEventListener("change", function (e) { state.airline = e.target.value; render(); });
+    $("sort-select").addEventListener("change", function (e) { state.sort = e.target.value; render(); });
+    $("search-input").addEventListener("input", function (e) { state.search = e.target.value; render(); });
+    $("reset-btn").addEventListener("click", resetFilters);
+  }
+
+  function showError() {
+    $("summary").textContent = "Business class mileage deals from LAX and PSP to Europe and Asia.";
+    $("updated").textContent = "Last updated: unavailable";
+    $("kpis").hidden = true;
+    $("controls").hidden = true;
+    var grid = $("deals-grid");
+    grid.innerHTML = "";
+    grid.appendChild(stateCard("Deals could not be loaded", "Please refresh the page in a few minutes to try again.", { error: true }));
+  }
+
+  function load() {
+    var url = "./deals.json?t=" + Math.floor(Date.now() / 60000);
+    fetch(url, { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!data || typeof data !== "object") throw new Error("bad data");
+        state.deals = Array.isArray(data.deals) ? data.deals.filter(function (d) { return d && typeof d === "object"; }) : [];
+        $("summary").textContent = str(data.summary) || "Business class mileage deals from LAX and PSP to Europe and Asia.";
+        var when = formatArizona(data.updatedAt);
+        $("updated").textContent = when ? "Last updated: " + when : "Last updated: Awaiting first scan";
+        renderKpis();
+        populateDropdowns();
+        render();
+      })
+      .catch(function () { showError(); });
+  }
+
+  bind();
+  load();
+})();

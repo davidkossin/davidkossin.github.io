@@ -1,0 +1,13 @@
+{
+  "updatedAt": null,
+  "origins": [
+    "LAX",
+    "PSP"
+  ],
+  "regions": [
+    "Europe",
+    "Asia"
+  ],
+  "summary": "Scanning major airlines for business class mileage deals from LAX and PSP to Europe and Asia.",
+  "deals": []
+}
