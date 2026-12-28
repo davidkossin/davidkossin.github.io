@@ -164,6 +164,85 @@
     return wrap;
   }
 
+  function shortDateLabel(sd) {
+    var lbl = str(sd.label);
+    if (lbl) return lbl.replace(/,\s*20\d{2}$/, "");
+    var iso = str(sd.date);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+      var parts = iso.split("-");
+      var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      var mi = parseInt(parts[1], 10) - 1;
+      if (mi >= 0 && mi < 12) return months[mi] + " " + parseInt(parts[2], 10);
+    }
+    return iso;
+  }
+
+  function shortMonthLabel(m) {
+    return str(m).replace(/\s+20(\d{2})$/, " '$1");
+  }
+
+  function renderSampleDates(deal, fallbackUrl) {
+    if (!Array.isArray(deal.sampleDates) || !deal.sampleDates.length) return null;
+    var items = deal.sampleDates.filter(function (sd) {
+      return sd && typeof sd === "object" && (str(sd.label) || str(sd.date));
+    });
+    if (!items.length) return null;
+
+    var sec = el("div", "card-section");
+    sec.appendChild(el("span", "sub-label", "Sample open dates"));
+    var row = el("div", "date-chips");
+    items.forEach(function (sd) {
+      var href = safeUrl(sd.bookingUrl) || fallbackUrl;
+      var chip = href ? el("a", "date-chip") : el("span", "date-chip");
+      if (href) {
+        chip.href = href;
+        chip.target = "_blank";
+        chip.rel = "noopener noreferrer";
+      }
+      var dateText = shortDateLabel(sd);
+      chip.appendChild(el("span", null, dateText));
+      var seats = num(sd.seats);
+      if (seats !== null && seats > 0) {
+        chip.appendChild(el("span", "chip-seats", "· " + seats + (seats === 1 ? " seat" : " seats")));
+      }
+      if (href) chip.appendChild(el("span", "chip-arrow", "↗"));
+
+      var tip = [str(sd.label) || str(sd.date)];
+      if (seats !== null && seats > 0) tip.push(seats + (seats === 1 ? " seat" : " seats"));
+      if (num(sd.miles) !== null) tip.push(formatMiles(sd.miles));
+      if (str(sd.stops)) tip.push(str(sd.stops));
+      chip.title = tip.join(" · ");
+      row.appendChild(chip);
+    });
+    sec.appendChild(row);
+    return sec;
+  }
+
+  function renderMonthlyCounts(deal) {
+    if (!Array.isArray(deal.monthlyCounts) || !deal.monthlyCounts.length) return null;
+    var items = deal.monthlyCounts.filter(function (mc) {
+      return mc && typeof mc === "object" && str(mc.month) && num(mc.dates) !== null && num(mc.dates) > 0;
+    });
+    if (!items.length) return null;
+
+    var sec = el("div", "card-section");
+    sec.appendChild(el("span", "sub-label", "Open dates by month"));
+    var row = el("div", "month-chips");
+    items.forEach(function (mc) {
+      var dCount = Math.round(num(mc.dates));
+      var cls = "month-chip " + (dCount >= 10 ? "m-wide" : dCount >= 4 ? "m-good" : "m-sparse");
+      var chip = el("span", cls);
+      chip.appendChild(el("span", null, shortMonthLabel(mc.month)));
+      chip.appendChild(el("span", "month-count", "(" + dCount + ")"));
+      var tip = str(mc.month) + ": " + dCount + (dCount === 1 ? " open date" : " open dates");
+      if (num(mc.miles) !== null) tip += " from " + formatMiles(mc.miles);
+      chip.title = tip;
+      row.appendChild(chip);
+    });
+    sec.appendChild(row);
+    return sec;
+  }
+
   function renderCard(deal) {
     var card = el("article", "deal");
     if (deal.id) card.dataset.id = str(deal.id);
@@ -205,9 +284,13 @@
     }
     card.appendChild(meta);
 
-    if (str(deal.notes)) card.appendChild(el("p", "notes", str(deal.notes)));
-
     var url = safeUrl(deal.airlineUrl);
+    var sdSec = renderSampleDates(deal, url);
+    if (sdSec) card.appendChild(sdSec);
+    var mcSec = renderMonthlyCounts(deal);
+    if (mcSec) card.appendChild(mcSec);
+
+    if (str(deal.notes)) card.appendChild(el("p", "notes", str(deal.notes)));
     if (url) {
       var cta = el("a", "cta", "Search on " + (str(deal.airline) || "the airline") + " ↗");
       cta.href = url;
