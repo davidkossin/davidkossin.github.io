@@ -360,7 +360,7 @@
   function renderSummary(text) {
     var box = $("summary");
     box.innerHTML = "";
-    var raw = str(text) || "Business class mileage deals from LAX and PSP to Europe and Asia.";
+    var raw = str(text) || "Business class mileage deals from LAX, PSP, and ONT to Europe and Asia.";
     var lines = raw.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
     var ul = null;
     lines.forEach(function (line) {
@@ -382,7 +382,7 @@
   }
 
   function showError() {
-    renderSummary("Business class mileage deals from LAX and PSP to Europe and Asia.");
+    renderSummary("Business class mileage deals from LAX, PSP, and ONT to Europe and Asia.");
     $("updated").textContent = "Last updated: unavailable";
     $("kpis").hidden = true;
     $("controls").hidden = true;
