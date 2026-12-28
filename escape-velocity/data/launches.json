@@ -1,122 +1,8 @@
 {
-  "updated": "2026-12-27T17:00:11Z",
+  "updated": "2026-12-28T06:58:56Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
-    {
-      "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
-      "name": "Falcon 9 Block 5 | Starlink Group 15-21",
-      "slug": "falcon-9-block-5-starlink-group-15-21",
-      "net": "2026-12-26T22:28:02Z",
-      "window_start": "2026-12-26T19:18:00Z",
-      "window_end": "2026-12-26T23:18:00Z",
-      "status": {
-        "id": 3,
-        "name": "Launch Successful",
-        "abbrev": "Success"
-      },
-      "net_precision": {
-        "abbrev": "SEC",
-        "name": "Second"
-      },
-      "provider": "SpaceX",
-      "provider_abbrev": "SpX",
-      "vehicle": {
-        "name": "Falcon 9 Block 5",
-        "family": "falcon9",
-        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
-        "length_m": 70.0,
-        "diameter_m": 3.65
-      },
-      "mission": {
-        "name": "Starlink Group 15-21",
-        "type": "Communications",
-        "description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-        "orbit": "Low Earth Orbit",
-        "orbit_abbrev": "LEO"
-      },
-      "pad": {
-        "name": "Space Launch Complex 4E",
-        "location": "Vandenberg SFB, CA, USA",
-        "country_code": "US"
-      },
-      "vandenberg": true,
-      "webcasts": [
-        {
-          "url": "https://www.youtube.com/watch?v=usLQWdGPMII",
-          "title": "SpaceX Starlink Group 15-21",
-          "type": "Unofficial Re-stream"
-        },
-        {
-          "url": "https://www.youtube.com/watch?v=YQo5e6UHRyY",
-          "title": "SpaceX Falcon 9 rocket launches from California with 27 Starlink satellites",
-          "type": "Unofficial Webcast"
-        },
-        {
-          "url": "https://x.com/i/broadcasts/2LPEklXbaRzaPX",
-          "title": "Starlink Mission",
-          "type": "Official Webcast"
-        }
-      ],
-      "webcast_live": false,
-      "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192320.png",
-        "credit": "SpaceX"
-      },
-      "probability": null
-    },
-    {
-      "id": "fa12ae06-9a43-447b-836b-977e5a3fdc97",
-      "name": "Smart Dragon 3 | Geely Constellation Group 07",
-      "slug": "smart-dragon-3-geely-constellation-group-07",
-      "net": "2026-12-27T00:51:00Z",
-      "window_start": "2026-12-27T00:41:00Z",
-      "window_end": "2026-12-27T01:02:00Z",
-      "status": {
-        "id": 3,
-        "name": "Launch Successful",
-        "abbrev": "Success"
-      },
-      "net_precision": {
-        "abbrev": "MIN",
-        "name": "Minute"
-      },
-      "provider": "China Rocket Co. Ltd.",
-      "provider_abbrev": "CHNR",
-      "vehicle": {
-        "name": "Smart Dragon 3",
-        "family": "generic",
-        "description": "Smart Dragon-3 is a solid fuel orbital rocket designed by a subsidiary of the state-owned CASC group built for the commercial market.",
-        "length_m": 32.0,
-        "diameter_m": 2.64
-      },
-      "mission": {
-        "name": "Geely Constellation Group 07",
-        "type": "Communications",
-        "description": "12 LEO communications satellites for Chinese car manufacturer Geely Automotive for testing autonomous driving/inter-vehicle communication services. They also carry payloads for ocean observation.",
-        "orbit": "Low Earth Orbit",
-        "orbit_abbrev": "LEO"
-      },
-      "pad": {
-        "name": "Haiyang offshore launch location",
-        "location": "Haiyang Oriental Spaceport",
-        "country_code": "CN"
-      },
-      "vandenberg": false,
-      "webcasts": [
-        {
-          "url": "https://weibo.com/l/wblive/p/show/1022:2321325380658007769309",
-          "title": "微博直播",
-          "type": "Unofficial Webcast"
-        }
-      ],
-      "webcast_live": false,
-      "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/smart_dragon_3__image_thumbnail_20240925074607.jpeg",
-        "credit": "CASC"
-      },
-      "probability": null
-    },
     {
       "id": "5aa3575e-f3ff-48ec-969f-e7e4c669f866",
       "name": "Electron | The Fast And The Curious (BlackSky Gen-3 7)",
@@ -1451,6 +1337,98 @@
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_thumbnail_20240711132056.jpeg",
         "credit": "ESA/CNES/Arianespace/ArianeGroup/Optique vidéo du CSG–S. Martin"
+      },
+      "probability": null
+    },
+    {
+      "id": "eda0f3bb-3a5e-438f-bdba-9dab2a86c281",
+      "name": "Electron | TSIS-2",
+      "slug": "electron-tsis-2",
+      "net": "2027-03-31T00:00:00Z",
+      "window_start": "2027-03-31T00:00:00Z",
+      "window_end": "2027-03-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "name": "To Be Determined",
+        "abbrev": "TBD"
+      },
+      "net_precision": {
+        "abbrev": "Q1",
+        "name": "Quarter 1"
+      },
+      "provider": "Rocket Lab",
+      "provider_abbrev": "RL",
+      "vehicle": {
+        "name": "Electron",
+        "family": "electron",
+        "description": "Electron is a two-stage orbital expendable launch vehicle (with an optional third stage) developed by the American aerospace company Rocket Lab. Electron is a small-lift launch vehicle designed to launch small satellites and cubesats to sun-synchronous orbit and low earth orbit. The Electron is the first orbital class rocket to use electric-pump-fed engines, powered by the 9 Rutherford engines on the first stage. It is also used as a suborbital testbed (called HASTE) for hypersonics research.",
+        "length_m": 18.0,
+        "diameter_m": 1.2
+      },
+      "mission": {
+        "name": "TSIS-2",
+        "type": "Astrophysics",
+        "description": "The Total and Spectral Solar Irradiance Sensor 2 (TSIS-2) is a satellite designed by NASA to measure the Sun's energy input to Earth. TSIS-2 comprises two instruments, the Total Irradiance Monitor (TIM), and the spectral Irradiance Monitor (SIM). TIM measures total brightness and SIM measures spectral irradiance over a wavelength range that includes 96% of the energy in the solar spectrum. Both instruments are similar to those used for the TSIS-1 mission onboard the International Space Station.",
+        "orbit": "Sun-Synchronous Orbit",
+        "orbit_abbrev": "SSO"
+      },
+      "pad": {
+        "name": "Unknown Pad",
+        "location": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+        "country_code": "NZ"
+      },
+      "vandenberg": false,
+      "webcasts": [],
+      "webcast_live": false,
+      "image": {
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193613.jpeg",
+        "credit": null
+      },
+      "probability": null
+    },
+    {
+      "id": "304b8810-9c89-47ee-a21a-05559fcf14af",
+      "name": "Eris-1 | Flight Two",
+      "slug": "eris-1-flight-two",
+      "net": "2027-03-31T00:00:00Z",
+      "window_start": "2027-03-31T00:00:00Z",
+      "window_end": "2027-03-31T00:00:00Z",
+      "status": {
+        "id": 2,
+        "name": "To Be Determined",
+        "abbrev": "TBD"
+      },
+      "net_precision": {
+        "abbrev": "Q1",
+        "name": "Quarter 1"
+      },
+      "provider": "Gilmour Space Technologies",
+      "provider_abbrev": "GST",
+      "vehicle": {
+        "name": "Eris Block 1",
+        "family": "generic",
+        "description": "Eris is a 3 stage orbital launch vehicle designed to deliver up to 305kg into a low earth orbit.",
+        "length_m": 25.0,
+        "diameter_m": 2.0
+      },
+      "mission": {
+        "name": "Flight Two",
+        "type": "Test Flight",
+        "description": "Second test flight of Gilmour Space's orbital launch vehicle Eris.",
+        "orbit": "Low Earth Orbit",
+        "orbit_abbrev": "LEO"
+      },
+      "pad": {
+        "name": "Eris Pad",
+        "location": "Bowen Orbital Spaceport",
+        "country_code": "AU"
+      },
+      "vandenberg": false,
+      "webcasts": [],
+      "webcast_live": false,
+      "image": {
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/eris_on_the_lau_image_thumbnail_20250227073032.jpeg",
+        "credit": "Gilmour Space"
       },
       "probability": null
     }
