@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T13:52:54-07:00",
+  "updatedAt": "2026-12-28T14:59:35-07:00",
   "origins": [
     "LAX",
     "PSP",
@@ -32,7 +32,82 @@
       "availability": "Wide",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 28; 305 departure date(s) at this price in its recent observations. Example: Jan 5, 2027, 3 seat(s). Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/find-flights?redeemMiles=true",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22AMS%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-05%22%7D%5D",
+      "sampleDates": [
+        {
+          "date": "2027-01-05",
+          "label": "Jan 5, 2027",
+          "seats": 3,
+          "miles": 57500,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22AMS%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-05%22%7D%5D"
+        },
+        {
+          "date": "2027-01-13",
+          "label": "Jan 13, 2027",
+          "seats": 2,
+          "miles": 57500,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22AMS%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-13%22%7D%5D"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Dec 2026",
+          "dates": 4,
+          "miles": 57500
+        },
+        {
+          "month": "Jan 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Feb 2027",
+          "dates": 26,
+          "miles": 57500
+        },
+        {
+          "month": "Mar 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Apr 2027",
+          "dates": 30,
+          "miles": 57500
+        },
+        {
+          "month": "May 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Jun 2027",
+          "dates": 29,
+          "miles": 57500
+        },
+        {
+          "month": "Jul 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Aug 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Sep 2027",
+          "dates": 30,
+          "miles": 57500
+        },
+        {
+          "month": "Oct 2027",
+          "dates": 31,
+          "miles": 57500
+        }
+      ],
       "sourceName": "AwardTool LAX–AMS business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-amsterdam-ams/business-class",
       "verifiedAt": "2026-12-28"
@@ -54,7 +129,82 @@
       "availability": "Wide",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 1 stop. AwardTool observed this program's price on Dec 28; 301 departure date(s) at this price in its recent observations. Example: Jan 1, 2027, 2 seat(s). Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways, Iberia. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/find-flights?redeemMiles=true",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22BCN%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-01%22%7D%5D",
+      "sampleDates": [
+        {
+          "date": "2027-01-01",
+          "label": "Jan 1, 2027",
+          "seats": 2,
+          "miles": 57500,
+          "stops": "1 stop",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22BCN%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-01%22%7D%5D"
+        },
+        {
+          "date": "2027-01-19",
+          "label": "Jan 19, 2027",
+          "seats": null,
+          "miles": 57500,
+          "stops": "1 stop",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22BCN%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-19%22%7D%5D"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Dec 2026",
+          "dates": 3,
+          "miles": 57500
+        },
+        {
+          "month": "Jan 2027",
+          "dates": 30,
+          "miles": 57500
+        },
+        {
+          "month": "Feb 2027",
+          "dates": 27,
+          "miles": 57500
+        },
+        {
+          "month": "Mar 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Apr 2027",
+          "dates": 30,
+          "miles": 57500
+        },
+        {
+          "month": "May 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Jun 2027",
+          "dates": 29,
+          "miles": 57500
+        },
+        {
+          "month": "Jul 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Aug 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Sep 2027",
+          "dates": 29,
+          "miles": 57500
+        },
+        {
+          "month": "Oct 2027",
+          "dates": 29,
+          "miles": 57500
+        }
+      ],
       "sourceName": "AwardTool LAX–BCN business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-barcelona-bcn/business-class",
       "verifiedAt": "2026-12-28"
@@ -76,7 +226,82 @@
       "availability": "Wide",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 27; 157 departure date(s) at this price in its recent observations. Example: Jan 4, 2027, 3 seat(s). Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways, Air Tahiti Nui. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/find-flights?redeemMiles=true",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22CPH%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-04%22%7D%5D",
+      "sampleDates": [
+        {
+          "date": "2027-01-04",
+          "label": "Jan 4, 2027",
+          "seats": 3,
+          "miles": 57500,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22CPH%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-04%22%7D%5D"
+        },
+        {
+          "date": "2027-01-05",
+          "label": "Jan 5, 2027",
+          "seats": 3,
+          "miles": 57500,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22CPH%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-05%22%7D%5D"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Dec 2026",
+          "dates": 2,
+          "miles": 57500
+        },
+        {
+          "month": "Jan 2027",
+          "dates": 13,
+          "miles": 57500
+        },
+        {
+          "month": "Feb 2027",
+          "dates": 12,
+          "miles": 57500
+        },
+        {
+          "month": "Mar 2027",
+          "dates": 9,
+          "miles": 57500
+        },
+        {
+          "month": "Apr 2027",
+          "dates": 3,
+          "miles": 57500
+        },
+        {
+          "month": "May 2027",
+          "dates": 8,
+          "miles": 57500
+        },
+        {
+          "month": "Jun 2027",
+          "dates": 30,
+          "miles": 57500
+        },
+        {
+          "month": "Jul 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Aug 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Sep 2027",
+          "dates": 6,
+          "miles": 57500
+        },
+        {
+          "month": "Oct 2027",
+          "dates": 12,
+          "miles": 57500
+        }
+      ],
       "sourceName": "AwardTool LAX–CPH business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-copenhagen-cph/business-class",
       "verifiedAt": "2026-12-28"
@@ -98,7 +323,82 @@
       "availability": "Wide",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 28; 286 departure date(s) at this price in its recent observations. Example: Dec 30, 2026, 4 seat(s). Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways, Aer Lingus. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/find-flights?redeemMiles=true",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22DUB%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222026-12-28%22%7D%5D",
+      "sampleDates": [
+        {
+          "date": "2026-12-28",
+          "label": "Dec 28, 2026",
+          "seats": 1,
+          "miles": 57500,
+          "stops": "1 stop",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22DUB%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222026-12-28%22%7D%5D"
+        },
+        {
+          "date": "2026-12-30",
+          "label": "Dec 30, 2026",
+          "seats": 4,
+          "miles": 57500,
+          "stops": "Nonstop",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22DUB%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222026-12-30%22%7D%5D"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Dec 2026",
+          "dates": 3,
+          "miles": 57500
+        },
+        {
+          "month": "Jan 2027",
+          "dates": 24,
+          "miles": 57500
+        },
+        {
+          "month": "Feb 2027",
+          "dates": 28,
+          "miles": 57500
+        },
+        {
+          "month": "Mar 2027",
+          "dates": 25,
+          "miles": 57500
+        },
+        {
+          "month": "Apr 2027",
+          "dates": 26,
+          "miles": 57500
+        },
+        {
+          "month": "May 2027",
+          "dates": 30,
+          "miles": 57500
+        },
+        {
+          "month": "Jun 2027",
+          "dates": 30,
+          "miles": 57500
+        },
+        {
+          "month": "Jul 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Aug 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Sep 2027",
+          "dates": 27,
+          "miles": 57500
+        },
+        {
+          "month": "Oct 2027",
+          "dates": 31,
+          "miles": 57500
+        }
+      ],
       "sourceName": "AwardTool LAX–DUB business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-dublin-dub/business-class",
       "verifiedAt": "2026-12-28"
@@ -120,7 +420,82 @@
       "availability": "Wide",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 28; 299 departure date(s) at this price in its recent observations. Example: Jan 5, 2027, 3 seat(s). Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways, Iberia, other partners. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/find-flights?redeemMiles=true",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22FRA%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-05%22%7D%5D",
+      "sampleDates": [
+        {
+          "date": "2027-01-05",
+          "label": "Jan 5, 2027",
+          "seats": 3,
+          "miles": 57500,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22FRA%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-05%22%7D%5D"
+        },
+        {
+          "date": "2027-01-07",
+          "label": "Jan 7, 2027",
+          "seats": 3,
+          "miles": 57500,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22FRA%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-07%22%7D%5D"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Dec 2026",
+          "dates": 4,
+          "miles": 57500
+        },
+        {
+          "month": "Jan 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Feb 2027",
+          "dates": 27,
+          "miles": 57500
+        },
+        {
+          "month": "Mar 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Apr 2027",
+          "dates": 29,
+          "miles": 57500
+        },
+        {
+          "month": "May 2027",
+          "dates": 30,
+          "miles": 57500
+        },
+        {
+          "month": "Jun 2027",
+          "dates": 30,
+          "miles": 57500
+        },
+        {
+          "month": "Jul 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Aug 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Sep 2027",
+          "dates": 28,
+          "miles": 57500
+        },
+        {
+          "month": "Oct 2027",
+          "dates": 27,
+          "miles": 57500
+        }
+      ],
       "sourceName": "AwardTool LAX–FRA business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-frankfurt-fra/business-class",
       "verifiedAt": "2026-12-28"
@@ -142,7 +517,72 @@
       "availability": "Wide",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 27; 64 departure date(s) at this price in its recent observations. Example: Jan 4, 2027, 3 seat(s). Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways, Air Tahiti Nui. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/find-flights?redeemMiles=true",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22IST%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-04%22%7D%5D",
+      "sampleDates": [
+        {
+          "date": "2027-01-04",
+          "label": "Jan 4, 2027",
+          "seats": 3,
+          "miles": 57500,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22IST%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-04%22%7D%5D"
+        },
+        {
+          "date": "2027-01-06",
+          "label": "Jan 6, 2027",
+          "seats": null,
+          "miles": 57500,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22IST%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-06%22%7D%5D"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Dec 2026",
+          "dates": 4,
+          "miles": 57500
+        },
+        {
+          "month": "Jan 2027",
+          "dates": 17,
+          "miles": 57500
+        },
+        {
+          "month": "Feb 2027",
+          "dates": 12,
+          "miles": 57500
+        },
+        {
+          "month": "Mar 2027",
+          "dates": 6,
+          "miles": 57500
+        },
+        {
+          "month": "Apr 2027",
+          "dates": 2,
+          "miles": 57500
+        },
+        {
+          "month": "May 2027",
+          "dates": 3,
+          "miles": 57500
+        },
+        {
+          "month": "Jun 2027",
+          "dates": 1,
+          "miles": 57500
+        },
+        {
+          "month": "Aug 2027",
+          "dates": 12,
+          "miles": 57500
+        },
+        {
+          "month": "Oct 2027",
+          "dates": 7,
+          "miles": 57500
+        }
+      ],
       "sourceName": "AwardTool LAX–IST business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-istanbul-ist/business-class",
       "verifiedAt": "2026-12-28"
@@ -164,7 +604,69 @@
       "availability": "Wide",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 28; 261 departure date(s) at this price in its recent observations. Example: Jan 5, 2027, 3 seat(s). Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways, Air Tahiti Nui. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/find-flights?redeemMiles=true",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22LIS%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-05%22%7D%5D",
+      "sampleDates": [
+        {
+          "date": "2027-01-05",
+          "label": "Jan 5, 2027",
+          "seats": 3,
+          "miles": 57500,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22LIS%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-05%22%7D%5D"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Dec 2026",
+          "dates": 3,
+          "miles": 57500
+        },
+        {
+          "month": "Jan 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Feb 2027",
+          "dates": 27,
+          "miles": 57500
+        },
+        {
+          "month": "Mar 2027",
+          "dates": 25,
+          "miles": 57500
+        },
+        {
+          "month": "Apr 2027",
+          "dates": 29,
+          "miles": 57500
+        },
+        {
+          "month": "Jun 2027",
+          "dates": 30,
+          "miles": 57500
+        },
+        {
+          "month": "Jul 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Aug 2027",
+          "dates": 29,
+          "miles": 57500
+        },
+        {
+          "month": "Sep 2027",
+          "dates": 26,
+          "miles": 57500
+        },
+        {
+          "month": "Oct 2027",
+          "dates": 30,
+          "miles": 57500
+        }
+      ],
       "sourceName": "AwardTool LAX–LIS business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-lisbon-lis/business-class",
       "verifiedAt": "2026-12-28"
@@ -186,7 +688,74 @@
       "availability": "Wide",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 28; 303 departure date(s) at this price in its recent observations. Example: Dec 30, 2026, 5 seat(s). Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways, Air Tahiti Nui. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/find-flights?redeemMiles=true",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22LHR%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222026-12-30%22%7D%5D",
+      "sampleDates": [
+        {
+          "date": "2026-12-30",
+          "label": "Dec 30, 2026",
+          "seats": 5,
+          "miles": 57500,
+          "stops": "1 stop",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22LHR%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222026-12-30%22%7D%5D"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Dec 2026",
+          "dates": 3,
+          "miles": 57500
+        },
+        {
+          "month": "Jan 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Feb 2027",
+          "dates": 27,
+          "miles": 57500
+        },
+        {
+          "month": "Mar 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Apr 2027",
+          "dates": 29,
+          "miles": 57500
+        },
+        {
+          "month": "May 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Jun 2027",
+          "dates": 30,
+          "miles": 57500
+        },
+        {
+          "month": "Jul 2027",
+          "dates": 30,
+          "miles": 57500
+        },
+        {
+          "month": "Aug 2027",
+          "dates": 30,
+          "miles": 57500
+        },
+        {
+          "month": "Sep 2027",
+          "dates": 30,
+          "miles": 57500
+        },
+        {
+          "month": "Oct 2027",
+          "dates": 31,
+          "miles": 57500
+        }
+      ],
       "sourceName": "AwardTool LAX–LHR business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-london-lhr/business-class",
       "verifiedAt": "2026-12-28"
@@ -208,7 +777,72 @@
       "availability": "Wide",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 28; 234 departure date(s) at this price in its recent observations. Example: Jan 12, 2027, 3 seat(s). Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways, Iberia, other partners. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/find-flights?redeemMiles=true",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22MAD%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-12%22%7D%5D",
+      "sampleDates": [
+        {
+          "date": "2027-01-12",
+          "label": "Jan 12, 2027",
+          "seats": 3,
+          "miles": 57500,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22MAD%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-12%22%7D%5D"
+        },
+        {
+          "date": "2027-01-13",
+          "label": "Jan 13, 2027",
+          "seats": 2,
+          "miles": 57500,
+          "stops": "1 stop",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22MAD%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-13%22%7D%5D"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Dec 2026",
+          "dates": 4,
+          "miles": 57500
+        },
+        {
+          "month": "Jan 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Feb 2027",
+          "dates": 26,
+          "miles": 57500
+        },
+        {
+          "month": "Mar 2027",
+          "dates": 27,
+          "miles": 57500
+        },
+        {
+          "month": "May 2027",
+          "dates": 27,
+          "miles": 57500
+        },
+        {
+          "month": "Jun 2027",
+          "dates": 29,
+          "miles": 57500
+        },
+        {
+          "month": "Jul 2027",
+          "dates": 28,
+          "miles": 57500
+        },
+        {
+          "month": "Aug 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Oct 2027",
+          "dates": 31,
+          "miles": 57500
+        }
+      ],
       "sourceName": "AwardTool LAX–MAD business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-madrid-mad/business-class",
       "verifiedAt": "2026-12-28"
@@ -230,7 +864,77 @@
       "availability": "Wide",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 27; 278 departure date(s) at this price in its recent observations. Example: Jan 12, 2027, 2 seat(s). Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, Finnair, British Airways, other partners. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/find-flights?redeemMiles=true",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22MXP%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-07%22%7D%5D",
+      "sampleDates": [
+        {
+          "date": "2027-01-07",
+          "label": "Jan 7, 2027",
+          "seats": 1,
+          "miles": 57500,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22MXP%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-07%22%7D%5D"
+        },
+        {
+          "date": "2027-01-12",
+          "label": "Jan 12, 2027",
+          "seats": 2,
+          "miles": 57500,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22MXP%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-12%22%7D%5D"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Dec 2026",
+          "dates": 4,
+          "miles": 57500
+        },
+        {
+          "month": "Jan 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Feb 2027",
+          "dates": 28,
+          "miles": 57500
+        },
+        {
+          "month": "Mar 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Apr 2027",
+          "dates": 30,
+          "miles": 57500
+        },
+        {
+          "month": "May 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Jun 2027",
+          "dates": 30,
+          "miles": 57500
+        },
+        {
+          "month": "Jul 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Aug 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Oct 2027",
+          "dates": 31,
+          "miles": 57500
+        }
+      ],
       "sourceName": "AwardTool LAX–MXP business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-milan-mxp/business-class",
       "verifiedAt": "2026-12-28"
@@ -252,7 +956,72 @@
       "availability": "Wide",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 28; 240 departure date(s) at this price in its recent observations. Example: Jan 12, 2027, 2 seat(s). Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways, Iberia. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/find-flights?redeemMiles=true",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22MUC%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222026-12-31%22%7D%5D",
+      "sampleDates": [
+        {
+          "date": "2026-12-31",
+          "label": "Dec 31, 2026",
+          "seats": null,
+          "miles": 57500,
+          "stops": "1 stop",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22MUC%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222026-12-31%22%7D%5D"
+        },
+        {
+          "date": "2027-01-12",
+          "label": "Jan 12, 2027",
+          "seats": 2,
+          "miles": 57500,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22MUC%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-12%22%7D%5D"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Dec 2026",
+          "dates": 4,
+          "miles": 57500
+        },
+        {
+          "month": "Jan 2027",
+          "dates": 25,
+          "miles": 57500
+        },
+        {
+          "month": "Feb 2027",
+          "dates": 27,
+          "miles": 57500
+        },
+        {
+          "month": "Mar 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Apr 2027",
+          "dates": 30,
+          "miles": 57500
+        },
+        {
+          "month": "Jun 2027",
+          "dates": 30,
+          "miles": 57500
+        },
+        {
+          "month": "Jul 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Aug 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Oct 2027",
+          "dates": 31,
+          "miles": 57500
+        }
+      ],
       "sourceName": "AwardTool LAX–MUC business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-munich-muc/business-class",
       "verifiedAt": "2026-12-28"
@@ -274,7 +1043,69 @@
       "availability": "Wide",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 27; 262 departure date(s) at this price in its recent observations. Example: Jan 3, 2027. Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways, Iberia, other partners. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/find-flights?redeemMiles=true",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22CDG%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-03%22%7D%5D",
+      "sampleDates": [
+        {
+          "date": "2027-01-03",
+          "label": "Jan 3, 2027",
+          "seats": null,
+          "miles": 57500,
+          "stops": "Nonstop",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22CDG%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-03%22%7D%5D"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Dec 2026",
+          "dates": 4,
+          "miles": 57500
+        },
+        {
+          "month": "Jan 2027",
+          "dates": 21,
+          "miles": 57500
+        },
+        {
+          "month": "Feb 2027",
+          "dates": 28,
+          "miles": 57500
+        },
+        {
+          "month": "Mar 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Apr 2027",
+          "dates": 30,
+          "miles": 57500
+        },
+        {
+          "month": "May 2027",
+          "dates": 28,
+          "miles": 57500
+        },
+        {
+          "month": "Jun 2027",
+          "dates": 29,
+          "miles": 57500
+        },
+        {
+          "month": "Jul 2027",
+          "dates": 29,
+          "miles": 57500
+        },
+        {
+          "month": "Aug 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Oct 2027",
+          "dates": 31,
+          "miles": 57500
+        }
+      ],
       "sourceName": "AwardTool LAX–CDG business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-paris-cdg/business-class",
       "verifiedAt": "2026-12-28"
@@ -296,7 +1127,82 @@
       "availability": "Wide",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 28; 297 departure date(s) at this price in its recent observations. Example: Jan 5, 2027, 3 seat(s). Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways, Iberia, other partners. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/find-flights?redeemMiles=true",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22FCO%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-04%22%7D%5D",
+      "sampleDates": [
+        {
+          "date": "2027-01-04",
+          "label": "Jan 4, 2027",
+          "seats": 2,
+          "miles": 57500,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22FCO%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-04%22%7D%5D"
+        },
+        {
+          "date": "2027-01-05",
+          "label": "Jan 5, 2027",
+          "seats": 3,
+          "miles": 57500,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22FCO%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-05%22%7D%5D"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Dec 2026",
+          "dates": 4,
+          "miles": 57500
+        },
+        {
+          "month": "Jan 2027",
+          "dates": 27,
+          "miles": 57500
+        },
+        {
+          "month": "Feb 2027",
+          "dates": 22,
+          "miles": 57500
+        },
+        {
+          "month": "Mar 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Apr 2027",
+          "dates": 30,
+          "miles": 57500
+        },
+        {
+          "month": "May 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Jun 2027",
+          "dates": 30,
+          "miles": 57500
+        },
+        {
+          "month": "Jul 2027",
+          "dates": 30,
+          "miles": 57500
+        },
+        {
+          "month": "Aug 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Sep 2027",
+          "dates": 30,
+          "miles": 57500
+        },
+        {
+          "month": "Oct 2027",
+          "dates": 31,
+          "miles": 57500
+        }
+      ],
       "sourceName": "AwardTool LAX–FCO business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-rome-fco/business-class",
       "verifiedAt": "2026-12-28"
@@ -318,7 +1224,62 @@
       "availability": "Wide",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 26; 37 departure date(s) at this price in its recent observations. Example: Jan 5, 2027, 3 seat(s). Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/find-flights?redeemMiles=true",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22WAW%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-04%22%7D%5D",
+      "sampleDates": [
+        {
+          "date": "2027-01-04",
+          "label": "Jan 4, 2027",
+          "seats": 1,
+          "miles": 57500,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22WAW%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-04%22%7D%5D"
+        },
+        {
+          "date": "2027-01-05",
+          "label": "Jan 5, 2027",
+          "seats": 3,
+          "miles": 57500,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22WAW%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-05%22%7D%5D"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Dec 2026",
+          "dates": 4,
+          "miles": 57500
+        },
+        {
+          "month": "Jan 2027",
+          "dates": 13,
+          "miles": 57500
+        },
+        {
+          "month": "Feb 2027",
+          "dates": 12,
+          "miles": 57500
+        },
+        {
+          "month": "Mar 2027",
+          "dates": 2,
+          "miles": 57500
+        },
+        {
+          "month": "Apr 2027",
+          "dates": 3,
+          "miles": 57500
+        },
+        {
+          "month": "Jun 2027",
+          "dates": 1,
+          "miles": 57500
+        },
+        {
+          "month": "Aug 2027",
+          "dates": 2,
+          "miles": 57500
+        }
+      ],
       "sourceName": "AwardTool LAX–WAW business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-warsaw-waw/business-class",
       "verifiedAt": "2026-12-28"
@@ -340,7 +1301,77 @@
       "availability": "Wide",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 28; 260 departure date(s) at this price in its recent observations. Example: Jan 4, 2027, 3 seat(s). Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways, Iberia, other partners. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/find-flights?redeemMiles=true",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22ZRH%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-04%22%7D%5D",
+      "sampleDates": [
+        {
+          "date": "2027-01-04",
+          "label": "Jan 4, 2027",
+          "seats": 3,
+          "miles": 57500,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22ZRH%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-04%22%7D%5D"
+        },
+        {
+          "date": "2027-01-05",
+          "label": "Jan 5, 2027",
+          "seats": 3,
+          "miles": 57500,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22ZRH%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-05%22%7D%5D"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Dec 2026",
+          "dates": 4,
+          "miles": 57500
+        },
+        {
+          "month": "Jan 2027",
+          "dates": 19,
+          "miles": 57500
+        },
+        {
+          "month": "Feb 2027",
+          "dates": 28,
+          "miles": 57500
+        },
+        {
+          "month": "Mar 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Apr 2027",
+          "dates": 29,
+          "miles": 57500
+        },
+        {
+          "month": "May 2027",
+          "dates": 28,
+          "miles": 57500
+        },
+        {
+          "month": "Jun 2027",
+          "dates": 29,
+          "miles": 57500
+        },
+        {
+          "month": "Jul 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Aug 2027",
+          "dates": 31,
+          "miles": 57500
+        },
+        {
+          "month": "Oct 2027",
+          "dates": 30,
+          "miles": 57500
+        }
+      ],
       "sourceName": "AwardTool LAX–ZRH business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-zurich-zrh/business-class",
       "verifiedAt": "2026-12-28"
@@ -362,7 +1393,47 @@
       "availability": "Wide",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 27; 22 departure date(s) at this price in its recent observations. Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/find-flights?redeemMiles=true",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22PSP%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22LHR%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-05%22%7D%5D",
+      "sampleDates": [
+        {
+          "date": "2027-01-05",
+          "label": "Jan 5, 2027",
+          "seats": 1,
+          "miles": 57500,
+          "stops": "1 stop",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22PSP%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22LHR%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-05%22%7D%5D"
+        },
+        {
+          "date": "2027-02-08",
+          "label": "Feb 8, 2027",
+          "seats": 3,
+          "miles": 57500,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22PSP%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22LHR%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-02-08%22%7D%5D"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Jan 2027",
+          "dates": 5,
+          "miles": 57500
+        },
+        {
+          "month": "Feb 2027",
+          "dates": 3,
+          "miles": 57500
+        },
+        {
+          "month": "Mar 2027",
+          "dates": 9,
+          "miles": 57500
+        },
+        {
+          "month": "Jul 2027",
+          "dates": 5,
+          "miles": 57500
+        }
+      ],
       "sourceName": "AwardTool PSP–LHR business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/palm-springs-psp-to-london-lhr/business-class",
       "verifiedAt": "2026-12-28"
@@ -384,7 +1455,45 @@
       "availability": "Wide",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 60,000 miles one-way in business, 1 stop. AwardTool observed this program's price on Dec 28; 34 departure date(s) at this price in its recent observations. Example: Jan 5, 2027, 3 seat(s). Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/find-flights?redeemMiles=true",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22ICN%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-01%22%7D%5D",
+      "sampleDates": [
+        {
+          "date": "2027-01-01",
+          "label": "Jan 1, 2027",
+          "seats": null,
+          "miles": 60000,
+          "stops": "1 stop",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22ICN%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-01%22%7D%5D"
+        },
+        {
+          "date": "2027-01-05",
+          "label": "Jan 5, 2027",
+          "seats": 3,
+          "miles": 60000,
+          "stops": "1 stop",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22ICN%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-05%22%7D%5D"
+        },
+        {
+          "date": "2027-01-06",
+          "label": "Jan 6, 2027",
+          "seats": null,
+          "miles": 60000,
+          "stops": "1 stop",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22ICN%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-06%22%7D%5D"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Dec 2026",
+          "dates": 3,
+          "miles": 60000
+        },
+        {
+          "month": "Jan 2027",
+          "dates": 31,
+          "miles": 60000
+        }
+      ],
       "sourceName": "AwardTool LAX–ICN business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-seoul-icn/business-class",
       "verifiedAt": "2026-12-28"
@@ -406,7 +1515,62 @@
       "availability": "Wide",
       "dealRating": "Good",
       "notes": "Bookable with United MileagePlus miles: 88,000 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 27; 211 departure date(s) at this price in its recent observations. Example: Jan 28, 2027, 4 seat(s). Airlines seen on this route by AwardTool: Discover Airlines, Air Canada, ITA Airways, JetBlue, other partners. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights",
+      "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=CPH&d=2027-01-28&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
+      "sampleDates": [
+        {
+          "date": "2027-01-28",
+          "label": "Jan 28, 2027",
+          "seats": 4,
+          "miles": 88000,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=CPH&d=2027-01-28&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2"
+        },
+        {
+          "date": "2027-02-02",
+          "label": "Feb 2, 2027",
+          "seats": 1,
+          "miles": 88000,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=CPH&d=2027-02-02&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Jan 2027",
+          "dates": 31,
+          "miles": 88000
+        },
+        {
+          "month": "Feb 2027",
+          "dates": 28,
+          "miles": 88000
+        },
+        {
+          "month": "Mar 2027",
+          "dates": 31,
+          "miles": 88000
+        },
+        {
+          "month": "Apr 2027",
+          "dates": 30,
+          "miles": 88000
+        },
+        {
+          "month": "Aug 2027",
+          "dates": 30,
+          "miles": 88000
+        },
+        {
+          "month": "Sep 2027",
+          "dates": 30,
+          "miles": 88000
+        },
+        {
+          "month": "Oct 2027",
+          "dates": 31,
+          "miles": 88000
+        }
+      ],
       "sourceName": "AwardTool LAX–CPH business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-copenhagen-cph/business-class",
       "verifiedAt": "2026-12-28"
@@ -428,7 +1592,64 @@
       "availability": "Wide",
       "dealRating": "Good",
       "notes": "Bookable with United MileagePlus miles: 88,000 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 28; 274 departure date(s) at this price in its recent observations. Airlines seen on this route by AwardTool: Discover Airlines, Air Canada, ITA Airways, JetBlue, other partners. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights",
+      "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=FRA&d=2027-02-03&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
+      "sampleDates": [
+        {
+          "date": "2027-02-03",
+          "label": "Feb 3, 2027",
+          "seats": 3,
+          "miles": 88000,
+          "stops": "Nonstop",
+          "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=FRA&d=2027-02-03&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Jan 2027",
+          "dates": 31,
+          "miles": 88000
+        },
+        {
+          "month": "Feb 2027",
+          "dates": 28,
+          "miles": 88000
+        },
+        {
+          "month": "Mar 2027",
+          "dates": 31,
+          "miles": 88000
+        },
+        {
+          "month": "Apr 2027",
+          "dates": 30,
+          "miles": 88000
+        },
+        {
+          "month": "May 2027",
+          "dates": 31,
+          "miles": 88000
+        },
+        {
+          "month": "Jul 2027",
+          "dates": 31,
+          "miles": 88000
+        },
+        {
+          "month": "Aug 2027",
+          "dates": 31,
+          "miles": 88000
+        },
+        {
+          "month": "Sep 2027",
+          "dates": 30,
+          "miles": 88000
+        },
+        {
+          "month": "Oct 2027",
+          "dates": 31,
+          "miles": 88000
+        }
+      ],
       "sourceName": "AwardTool LAX–FRA business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-frankfurt-fra/business-class",
       "verifiedAt": "2026-12-28"
@@ -450,7 +1671,57 @@
       "availability": "Wide",
       "dealRating": "Good",
       "notes": "Bookable with United MileagePlus miles: 88,000 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 28; 180 departure date(s) at this price in its recent observations. Example: Feb 22, 2027, 3 seat(s). Airlines seen on this route by AwardTool: Discover Airlines, Aegean Airlines, Air Canada, ITA Airways, other partners. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights",
+      "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=HEL&d=2027-01-26&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
+      "sampleDates": [
+        {
+          "date": "2027-01-26",
+          "label": "Jan 26, 2027",
+          "seats": 1,
+          "miles": 88000,
+          "stops": "1 stop",
+          "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=HEL&d=2027-01-26&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2"
+        },
+        {
+          "date": "2027-02-22",
+          "label": "Feb 22, 2027",
+          "seats": 3,
+          "miles": 88000,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=HEL&d=2027-02-22&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Jan 2027",
+          "dates": 31,
+          "miles": 88000
+        },
+        {
+          "month": "Feb 2027",
+          "dates": 27,
+          "miles": 88000
+        },
+        {
+          "month": "Mar 2027",
+          "dates": 31,
+          "miles": 88000
+        },
+        {
+          "month": "Apr 2027",
+          "dates": 30,
+          "miles": 88000
+        },
+        {
+          "month": "Jul 2027",
+          "dates": 30,
+          "miles": 88000
+        },
+        {
+          "month": "Aug 2027",
+          "dates": 31,
+          "miles": 88000
+        }
+      ],
       "sourceName": "AwardTool LAX–HEL business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-helsinki-hel/business-class",
       "verifiedAt": "2026-12-28"
@@ -472,7 +1743,44 @@
       "availability": "Wide",
       "dealRating": "Good",
       "notes": "Bookable with United MileagePlus miles: 88,000 miles one-way in business, 1 stop. AwardTool observed this program's price on Dec 28; 152 departure date(s) at this price in its recent observations. Airlines seen on this route by AwardTool: ITA Airways, JetBlue, Aer Lingus, Lufthansa, other partners. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights",
+      "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=LHR&d=2027-02-02&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
+      "sampleDates": [
+        {
+          "date": "2027-02-02",
+          "label": "Feb 2, 2027",
+          "seats": 2,
+          "miles": 88000,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=LHR&d=2027-02-02&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Jan 2027",
+          "dates": 31,
+          "miles": 88000
+        },
+        {
+          "month": "Feb 2027",
+          "dates": 28,
+          "miles": 88000
+        },
+        {
+          "month": "Mar 2027",
+          "dates": 31,
+          "miles": 88000
+        },
+        {
+          "month": "Jul 2027",
+          "dates": 31,
+          "miles": 88000
+        },
+        {
+          "month": "Aug 2027",
+          "dates": 31,
+          "miles": 88000
+        }
+      ],
       "sourceName": "AwardTool LAX–LHR business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-london-lhr/business-class",
       "verifiedAt": "2026-12-28"
@@ -494,7 +1802,49 @@
       "availability": "Wide",
       "dealRating": "Good",
       "notes": "Bookable with United MileagePlus miles: 88,000 miles one-way in business, 1 stop. AwardTool observed this program's price on Dec 27; 182 departure date(s) at this price in its recent observations. Example: Jan 24, 2027, 3 seat(s). Airlines seen on this route by AwardTool: Discover Airlines, Air Canada, ITA Airways, JetBlue, other partners. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights",
+      "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=MXP&d=2027-01-24&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
+      "sampleDates": [
+        {
+          "date": "2027-01-24",
+          "label": "Jan 24, 2027",
+          "seats": 3,
+          "miles": 88000,
+          "stops": "1 stop",
+          "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=MXP&d=2027-01-24&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Jan 2027",
+          "dates": 31,
+          "miles": 88000
+        },
+        {
+          "month": "Feb 2027",
+          "dates": 28,
+          "miles": 88000
+        },
+        {
+          "month": "Mar 2027",
+          "dates": 31,
+          "miles": 88000
+        },
+        {
+          "month": "Apr 2027",
+          "dates": 30,
+          "miles": 88000
+        },
+        {
+          "month": "Jul 2027",
+          "dates": 31,
+          "miles": 88000
+        },
+        {
+          "month": "Aug 2027",
+          "dates": 31,
+          "miles": 88000
+        }
+      ],
       "sourceName": "AwardTool LAX–MXP business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-milan-mxp/business-class",
       "verifiedAt": "2026-12-28"
@@ -516,7 +1866,54 @@
       "availability": "Wide",
       "dealRating": "Good",
       "notes": "Bookable with United MileagePlus miles: 88,000 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 28; 212 departure date(s) at this price in its recent observations. Example: Jan 25, 2027, 1 seat(s). Operating carriers observed for this award: Lufthansa. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights",
+      "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=MUC&d=2027-01-25&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
+      "sampleDates": [
+        {
+          "date": "2027-01-25",
+          "label": "Jan 25, 2027",
+          "seats": 1,
+          "miles": 88000,
+          "stops": "Nonstop",
+          "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=MUC&d=2027-01-25&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Jan 2027",
+          "dates": 31,
+          "miles": 88000
+        },
+        {
+          "month": "Feb 2027",
+          "dates": 28,
+          "miles": 88000
+        },
+        {
+          "month": "Mar 2027",
+          "dates": 31,
+          "miles": 88000
+        },
+        {
+          "month": "Apr 2027",
+          "dates": 30,
+          "miles": 88000
+        },
+        {
+          "month": "Jul 2027",
+          "dates": 31,
+          "miles": 88000
+        },
+        {
+          "month": "Aug 2027",
+          "dates": 31,
+          "miles": 88000
+        },
+        {
+          "month": "Sep 2027",
+          "dates": 30,
+          "miles": 88000
+        }
+      ],
       "sourceName": "AwardTool LAX–MUC business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-munich-muc/business-class",
       "verifiedAt": "2026-12-28"
@@ -538,7 +1935,67 @@
       "availability": "Wide",
       "dealRating": "Good",
       "notes": "Bookable with United MileagePlus miles: 88,000 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 28; 242 departure date(s) at this price in its recent observations. Example: Jan 30, 2027, 3 seat(s). Operating carriers observed for this award: LOT Polish Airlines. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights",
+      "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=WAW&d=2027-01-30&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
+      "sampleDates": [
+        {
+          "date": "2027-01-30",
+          "label": "Jan 30, 2027",
+          "seats": 3,
+          "miles": 88000,
+          "stops": "Nonstop",
+          "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=WAW&d=2027-01-30&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2"
+        },
+        {
+          "date": "2027-02-13",
+          "label": "Feb 13, 2027",
+          "seats": 1,
+          "miles": 88000,
+          "stops": "Nonstop",
+          "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=WAW&d=2027-02-13&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Jan 2027",
+          "dates": 31,
+          "miles": 88000
+        },
+        {
+          "month": "Feb 2027",
+          "dates": 28,
+          "miles": 88000
+        },
+        {
+          "month": "Mar 2027",
+          "dates": 31,
+          "miles": 88000
+        },
+        {
+          "month": "Apr 2027",
+          "dates": 30,
+          "miles": 88000
+        },
+        {
+          "month": "Jun 2027",
+          "dates": 30,
+          "miles": 88000
+        },
+        {
+          "month": "Jul 2027",
+          "dates": 31,
+          "miles": 88000
+        },
+        {
+          "month": "Aug 2027",
+          "dates": 31,
+          "miles": 88000
+        },
+        {
+          "month": "Sep 2027",
+          "dates": 30,
+          "miles": 88000
+        }
+      ],
       "sourceName": "AwardTool LAX–WAW business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-warsaw-waw/business-class",
       "verifiedAt": "2026-12-28"
@@ -560,7 +2017,57 @@
       "availability": "Wide",
       "dealRating": "Good",
       "notes": "Bookable with United MileagePlus miles: 110,000 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 28; 157 departure date(s) at this price in its recent observations. Example: Dec 31, 2026, 1 seat(s). Airlines seen on this route by AwardTool: EVA Air, Air China, Juneyao Air, Lufthansa, other partners. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights",
+      "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=TPE&d=2026-12-31&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
+      "sampleDates": [
+        {
+          "date": "2026-12-31",
+          "label": "Dec 31, 2026",
+          "seats": 1,
+          "miles": 110000,
+          "stops": "Nonstop",
+          "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=TPE&d=2026-12-31&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2"
+        },
+        {
+          "date": "2027-01-01",
+          "label": "Jan 1, 2027",
+          "seats": 3,
+          "miles": 110000,
+          "stops": "1 stop",
+          "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=TPE&d=2027-01-01&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Dec 2026",
+          "dates": 4,
+          "miles": 110000
+        },
+        {
+          "month": "Jan 2027",
+          "dates": 31,
+          "miles": 110000
+        },
+        {
+          "month": "May 2027",
+          "dates": 31,
+          "miles": 110000
+        },
+        {
+          "month": "Jun 2027",
+          "dates": 30,
+          "miles": 110000
+        },
+        {
+          "month": "Sep 2027",
+          "dates": 30,
+          "miles": 110000
+        },
+        {
+          "month": "Oct 2027",
+          "dates": 31,
+          "miles": 110000
+        }
+      ],
       "sourceName": "AwardTool LAX–TPE business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-taipei-tpe/business-class",
       "verifiedAt": "2026-12-28"
@@ -582,7 +2089,82 @@
       "availability": "Wide",
       "dealRating": "Good",
       "notes": "Bookable with United MileagePlus miles: 110,000 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 28; 307 departure date(s) at this price in its recent observations. Example: Dec 31, 2026, 8 seat(s). Operating carriers observed for this award: ANA. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights",
+      "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=HND&d=2026-12-30&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
+      "sampleDates": [
+        {
+          "date": "2026-12-30",
+          "label": "Dec 30, 2026",
+          "seats": 4,
+          "miles": 110000,
+          "stops": "Nonstop",
+          "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=HND&d=2026-12-30&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2"
+        },
+        {
+          "date": "2026-12-31",
+          "label": "Dec 31, 2026",
+          "seats": 8,
+          "miles": 110000,
+          "stops": "Nonstop",
+          "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=HND&d=2026-12-31&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Dec 2026",
+          "dates": 4,
+          "miles": 110000
+        },
+        {
+          "month": "Jan 2027",
+          "dates": 31,
+          "miles": 110000
+        },
+        {
+          "month": "Feb 2027",
+          "dates": 28,
+          "miles": 110000
+        },
+        {
+          "month": "Mar 2027",
+          "dates": 31,
+          "miles": 110000
+        },
+        {
+          "month": "Apr 2027",
+          "dates": 30,
+          "miles": 110000
+        },
+        {
+          "month": "May 2027",
+          "dates": 31,
+          "miles": 110000
+        },
+        {
+          "month": "Jun 2027",
+          "dates": 30,
+          "miles": 110000
+        },
+        {
+          "month": "Jul 2027",
+          "dates": 31,
+          "miles": 110000
+        },
+        {
+          "month": "Aug 2027",
+          "dates": 31,
+          "miles": 110000
+        },
+        {
+          "month": "Sep 2027",
+          "dates": 30,
+          "miles": 110000
+        },
+        {
+          "month": "Nov 2027",
+          "dates": 30,
+          "miles": 110000
+        }
+      ],
       "sourceName": "AwardTool LAX–HND business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-tokyo-hnd/business-class",
       "verifiedAt": "2026-12-28"
@@ -604,7 +2186,77 @@
       "availability": "Wide",
       "dealRating": "Good",
       "notes": "Bookable with United MileagePlus miles: 110,000 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 28; 276 departure date(s) at this price in its recent observations. Example: Dec 31, 2026, 8 seat(s). Operating carriers observed for this award: ANA. AwardClaw shows a current saver drop at 110,000 listing United MileagePlus with 1 outbound flights (Dec 2026). Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights",
+      "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=NRT&d=2026-12-30&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
+      "sampleDates": [
+        {
+          "date": "2026-12-30",
+          "label": "Dec 30, 2026",
+          "seats": 4,
+          "miles": 110000,
+          "stops": "Nonstop",
+          "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=NRT&d=2026-12-30&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2"
+        },
+        {
+          "date": "2026-12-31",
+          "label": "Dec 31, 2026",
+          "seats": 8,
+          "miles": 110000,
+          "stops": "Nonstop",
+          "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=NRT&d=2026-12-31&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Dec 2026",
+          "dates": 4,
+          "miles": 110000
+        },
+        {
+          "month": "Jan 2027",
+          "dates": 31,
+          "miles": 110000
+        },
+        {
+          "month": "Feb 2027",
+          "dates": 28,
+          "miles": 110000
+        },
+        {
+          "month": "Mar 2027",
+          "dates": 31,
+          "miles": 110000
+        },
+        {
+          "month": "Apr 2027",
+          "dates": 30,
+          "miles": 110000
+        },
+        {
+          "month": "May 2027",
+          "dates": 31,
+          "miles": 110000
+        },
+        {
+          "month": "Jun 2027",
+          "dates": 30,
+          "miles": 110000
+        },
+        {
+          "month": "Jul 2027",
+          "dates": 31,
+          "miles": 110000
+        },
+        {
+          "month": "Aug 2027",
+          "dates": 31,
+          "miles": 110000
+        },
+        {
+          "month": "Nov 2027",
+          "dates": 29,
+          "miles": 110000
+        }
+      ],
       "sourceName": "AwardTool LAX–NRT business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-tokyo-nrt/business-class",
       "verifiedAt": "2026-12-28"
@@ -626,7 +2278,37 @@
       "availability": "Good",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 1 stop. AwardTool observed this program's price on Dec 27; 12 departure date(s) at this price in its recent observations. Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/find-flights?redeemMiles=true",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22ONT%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22LHR%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222026-12-29%22%7D%5D",
+      "sampleDates": [
+        {
+          "date": "2026-12-29",
+          "label": "Dec 29, 2026",
+          "seats": 2,
+          "miles": 57500,
+          "stops": "1 stop",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22ONT%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22LHR%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222026-12-29%22%7D%5D"
+        },
+        {
+          "date": "2027-01-06",
+          "label": "Jan 6, 2027",
+          "seats": 3,
+          "miles": 57500,
+          "stops": "1 stop",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22ONT%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22LHR%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-06%22%7D%5D"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Dec 2026",
+          "dates": 3,
+          "miles": 57500
+        },
+        {
+          "month": "Jan 2027",
+          "dates": 9,
+          "miles": 57500
+        }
+      ],
       "sourceName": "AwardTool ONT–LHR business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/ontario-california-ont-to-london-lhr/business-class",
       "verifiedAt": "2026-12-28"
@@ -648,7 +2330,20 @@
       "availability": "Good",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 21; 8 departure date(s) at this price in its recent observations. Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/find-flights?redeemMiles=true",
+      "airlineUrl": "https://www.aa.com/booking/search?type=OneWay&searchType=Award&from=PSP&to=AMS&pax=1&adult=1&cabin=BUSINESS%2CFIRST&locale=en_US&nearbyAirports=false&carriers=ALL&pos=US",
+      "sampleDates": [],
+      "monthlyCounts": [
+        {
+          "month": "Jul 2027",
+          "dates": 3,
+          "miles": 57500
+        },
+        {
+          "month": "Aug 2027",
+          "dates": 5,
+          "miles": 57500
+        }
+      ],
       "sourceName": "AwardTool PSP–AMS business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/palm-springs-psp-to-amsterdam-ams/business-class",
       "verifiedAt": "2026-12-28"
@@ -670,7 +2365,29 @@
       "availability": "Good",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 26; 7 departure date(s) at this price in its recent observations. Example: Jan 20, 2027. Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/find-flights?redeemMiles=true",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22PSP%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22ATH%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-20%22%7D%5D",
+      "sampleDates": [
+        {
+          "date": "2027-01-20",
+          "label": "Jan 20, 2027",
+          "seats": null,
+          "miles": 57500,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22PSP%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22ATH%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-20%22%7D%5D"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Jan 2027",
+          "dates": 1,
+          "miles": 57500
+        },
+        {
+          "month": "Aug 2027",
+          "dates": 6,
+          "miles": 57500
+        }
+      ],
       "sourceName": "AwardTool PSP–ATH business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/palm-springs-psp-to-athens-ath/business-class",
       "verifiedAt": "2026-12-28"
@@ -692,7 +2409,42 @@
       "availability": "Good",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 15; 12 departure date(s) at this price in its recent observations. Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways, Air Tahiti Nui. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/find-flights?redeemMiles=true",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22PSP%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22CDG%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222026-12-29%22%7D%5D",
+      "sampleDates": [
+        {
+          "date": "2026-12-29",
+          "label": "Dec 29, 2026",
+          "seats": 4,
+          "miles": 57500,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22PSP%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22CDG%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222026-12-29%22%7D%5D"
+        },
+        {
+          "date": "2026-12-30",
+          "label": "Dec 30, 2026",
+          "seats": 2,
+          "miles": 57500,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22PSP%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22CDG%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222026-12-30%22%7D%5D"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Dec 2026",
+          "dates": 2,
+          "miles": 57500
+        },
+        {
+          "month": "Jan 2027",
+          "dates": 5,
+          "miles": 57500
+        },
+        {
+          "month": "Jun 2027",
+          "dates": 5,
+          "miles": 57500
+        }
+      ],
       "sourceName": "AwardTool PSP–CDG business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/palm-springs-psp-to-paris-cdg/business-class",
       "verifiedAt": "2026-12-28"
@@ -714,7 +2466,15 @@
       "availability": "Limited",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 27; 4 departure date(s) at this price in its recent observations. Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/find-flights?redeemMiles=true",
+      "airlineUrl": "https://www.aa.com/booking/search?type=OneWay&searchType=Award&from=ONT&to=BCN&pax=1&adult=1&cabin=BUSINESS%2CFIRST&locale=en_US&nearbyAirports=false&carriers=ALL&pos=US",
+      "sampleDates": [],
+      "monthlyCounts": [
+        {
+          "month": "Mar 2027",
+          "dates": 4,
+          "miles": 57500
+        }
+      ],
       "sourceName": "AwardTool ONT–BCN business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/ontario-california-ont-to-barcelona-bcn/business-class",
       "verifiedAt": "2026-12-28"
@@ -736,7 +2496,29 @@
       "availability": "Limited",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 22; 3 departure date(s) at this price in its recent observations. Example: Dec 29, 2026. Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/find-flights?redeemMiles=true",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22ONT%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22FRA%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222026-12-29%22%7D%5D",
+      "sampleDates": [
+        {
+          "date": "2026-12-29",
+          "label": "Dec 29, 2026",
+          "seats": null,
+          "miles": 57500,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22ONT%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22FRA%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222026-12-29%22%7D%5D"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Dec 2026",
+          "dates": 2,
+          "miles": 57500
+        },
+        {
+          "month": "Apr 2027",
+          "dates": 1,
+          "miles": 57500
+        }
+      ],
       "sourceName": "AwardTool ONT–FRA business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/ontario-california-ont-to-frankfurt-fra/business-class",
       "verifiedAt": "2026-12-28"
@@ -758,7 +2540,24 @@
       "availability": "Limited",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 23; 1 departure date(s) at this price in its recent observations. Example: Dec 30, 2026. Airlines seen on this route by AwardTool: American Airlines, British Airways. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/find-flights?redeemMiles=true",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22ONT%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22LIS%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222026-12-30%22%7D%5D",
+      "sampleDates": [
+        {
+          "date": "2026-12-30",
+          "label": "Dec 30, 2026",
+          "seats": null,
+          "miles": 57500,
+          "stops": "2 stops",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22ONT%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22LIS%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222026-12-30%22%7D%5D"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Dec 2026",
+          "dates": 1,
+          "miles": 57500
+        }
+      ],
       "sourceName": "AwardTool ONT–LIS business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/ontario-california-ont-to-lisbon-lis/business-class",
       "verifiedAt": "2026-12-28"
@@ -780,7 +2579,24 @@
       "availability": "Limited",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 1 stop. AwardTool observed this program's price on Dec 22; 1 departure date(s) at this price in its recent observations. Example: Dec 28, 2026. Airlines seen on this route by AwardTool: American Airlines, Aer Lingus. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/find-flights?redeemMiles=true",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22PSP%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22DUB%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222026-12-28%22%7D%5D",
+      "sampleDates": [
+        {
+          "date": "2026-12-28",
+          "label": "Dec 28, 2026",
+          "seats": null,
+          "miles": 57500,
+          "stops": "1 stop",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22PSP%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22DUB%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222026-12-28%22%7D%5D"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Dec 2026",
+          "dates": 1,
+          "miles": 57500
+        }
+      ],
       "sourceName": "AwardTool PSP–DUB business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/palm-springs-psp-to-dublin-dub/business-class",
       "verifiedAt": "2026-12-28"
@@ -802,7 +2618,24 @@
       "availability": "Limited",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 60,000 miles one-way in business, 1 stop. AwardTool observed this program's price on Dec 28; 4 departure date(s) at this price in its recent observations. Example: Dec 31, 2026, 2 seat(s). Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, Japan Airlines. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/find-flights?redeemMiles=true",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22NRT%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222026-12-31%22%7D%5D",
+      "sampleDates": [
+        {
+          "date": "2026-12-31",
+          "label": "Dec 31, 2026",
+          "seats": 2,
+          "miles": 60000,
+          "stops": "1 stop",
+          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22NRT%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222026-12-31%22%7D%5D"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "month": "Dec 2026",
+          "dates": 4,
+          "miles": 60000
+        }
+      ],
       "sourceName": "AwardTool LAX–NRT business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-tokyo-nrt/business-class",
       "verifiedAt": "2026-12-28"
