@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T14:59:35-07:00",
+  "updatedAt": "2026-12-29T07:34:28-07:00",
   "origins": [
     "LAX",
     "PSP",
@@ -110,7 +110,7 @@
       ],
       "sourceName": "AwardTool LAX–AMS business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-amsterdam-ams/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "lax-bcn-aa-57500",
@@ -207,7 +207,7 @@
       ],
       "sourceName": "AwardTool LAX–BCN business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-barcelona-bcn/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "lax-cph-aa-57500",
@@ -304,7 +304,7 @@
       ],
       "sourceName": "AwardTool LAX–CPH business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-copenhagen-cph/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "lax-dub-aa-57500",
@@ -323,16 +323,8 @@
       "availability": "Wide",
       "dealRating": "Excellent",
       "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 28; 286 departure date(s) at this price in its recent observations. Example: Dec 30, 2026, 4 seat(s). Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways, Aer Lingus. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22DUB%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222026-12-28%22%7D%5D",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22DUB%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222026-12-30%22%7D%5D",
       "sampleDates": [
-        {
-          "date": "2026-12-28",
-          "label": "Dec 28, 2026",
-          "seats": 1,
-          "miles": 57500,
-          "stops": "1 stop",
-          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22DUB%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222026-12-28%22%7D%5D"
-        },
         {
           "date": "2026-12-30",
           "label": "Dec 30, 2026",
@@ -401,7 +393,7 @@
       ],
       "sourceName": "AwardTool LAX–DUB business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-dublin-dub/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "lax-fra-aa-57500",
@@ -498,7 +490,7 @@
       ],
       "sourceName": "AwardTool LAX–FRA business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-frankfurt-fra/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "lax-ist-aa-57500",
@@ -585,7 +577,7 @@
       ],
       "sourceName": "AwardTool LAX–IST business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-istanbul-ist/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "lax-lis-aa-57500",
@@ -669,7 +661,7 @@
       ],
       "sourceName": "AwardTool LAX–LIS business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-lisbon-lis/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "lax-lhr-aa-57500",
@@ -758,7 +750,7 @@
       ],
       "sourceName": "AwardTool LAX–LHR business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-london-lhr/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "lax-mad-aa-57500",
@@ -845,7 +837,7 @@
       ],
       "sourceName": "AwardTool LAX–MAD business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-madrid-mad/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "lax-mxp-aa-57500",
@@ -937,7 +929,7 @@
       ],
       "sourceName": "AwardTool LAX–MXP business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-milan-mxp/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "lax-muc-aa-57500",
@@ -1024,7 +1016,7 @@
       ],
       "sourceName": "AwardTool LAX–MUC business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-munich-muc/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "lax-cdg-aa-57500",
@@ -1108,7 +1100,7 @@
       ],
       "sourceName": "AwardTool LAX–CDG business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-paris-cdg/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "lax-fco-aa-57500",
@@ -1205,7 +1197,7 @@
       ],
       "sourceName": "AwardTool LAX–FCO business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-rome-fco/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "lax-waw-aa-57500",
@@ -1282,7 +1274,7 @@
       ],
       "sourceName": "AwardTool LAX–WAW business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-warsaw-waw/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "lax-zrh-aa-57500",
@@ -1374,7 +1366,7 @@
       ],
       "sourceName": "AwardTool LAX–ZRH business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-zurich-zrh/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "psp-lhr-aa-57500",
@@ -1436,7 +1428,7 @@
       ],
       "sourceName": "AwardTool PSP–LHR business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/palm-springs-psp-to-london-lhr/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "lax-icn-aa-60000",
@@ -1496,7 +1488,7 @@
       ],
       "sourceName": "AwardTool LAX–ICN business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-seoul-icn/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "lax-cph-united-88000",
@@ -1573,7 +1565,7 @@
       ],
       "sourceName": "AwardTool LAX–CPH business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-copenhagen-cph/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "lax-fra-united-88000",
@@ -1652,7 +1644,7 @@
       ],
       "sourceName": "AwardTool LAX–FRA business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-frankfurt-fra/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "lax-hel-united-88000",
@@ -1724,7 +1716,7 @@
       ],
       "sourceName": "AwardTool LAX–HEL business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-helsinki-hel/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "lax-lhr-united-88000",
@@ -1783,7 +1775,7 @@
       ],
       "sourceName": "AwardTool LAX–LHR business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-london-lhr/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "lax-mxp-united-88000",
@@ -1847,7 +1839,7 @@
       ],
       "sourceName": "AwardTool LAX–MXP business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-milan-mxp/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "lax-muc-united-88000",
@@ -1916,7 +1908,7 @@
       ],
       "sourceName": "AwardTool LAX–MUC business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-munich-muc/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "lax-waw-united-88000",
@@ -1998,7 +1990,7 @@
       ],
       "sourceName": "AwardTool LAX–WAW business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-warsaw-waw/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "lax-tpe-united-110000",
@@ -2016,7 +2008,7 @@
       "dateWindow": "Dec 2026–Jan 2027, May 2027–Jun 2027, Sep 2027–Oct 2027",
       "availability": "Wide",
       "dealRating": "Good",
-      "notes": "Bookable with United MileagePlus miles: 110,000 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 28; 157 departure date(s) at this price in its recent observations. Example: Dec 31, 2026, 1 seat(s). Airlines seen on this route by AwardTool: EVA Air, Air China, Juneyao Air, Lufthansa, other partners. Confirm live on the airline site before booking.",
+      "notes": "Bookable with United MileagePlus miles: 110,000 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 28; 157 departure date(s) at this price in its recent observations. Example: Dec 31, 2026, 1 seat(s). Operating carriers observed for this award: EVA Air. Confirm live on the airline site before booking.",
       "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=TPE&d=2026-12-31&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
       "sampleDates": [
         {
@@ -2070,7 +2062,7 @@
       ],
       "sourceName": "AwardTool LAX–TPE business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-taipei-tpe/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "lax-hnd-united-110000",
@@ -2088,7 +2080,7 @@
       "dateWindow": "Dec 2026–Sep 2027, Nov 2027",
       "availability": "Wide",
       "dealRating": "Good",
-      "notes": "Bookable with United MileagePlus miles: 110,000 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 28; 307 departure date(s) at this price in its recent observations. Example: Dec 31, 2026, 8 seat(s). Operating carriers observed for this award: ANA. Confirm live on the airline site before booking.",
+      "notes": "Bookable with United MileagePlus miles: 110,000 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 28; 307 departure date(s) at this price in its recent observations. Example: Dec 31, 2026, 8 seat(s). Operating carriers observed for this award: ANA. AwardClaw shows a current saver drop at 110,000 listing United MileagePlus with 1 outbound flights (Jan 2027). Confirm live on the airline site before booking.",
       "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=HND&d=2026-12-30&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
       "sampleDates": [
         {
@@ -2167,7 +2159,7 @@
       ],
       "sourceName": "AwardTool LAX–HND business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-tokyo-hnd/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "lax-nrt-united-110000",
@@ -2185,7 +2177,7 @@
       "dateWindow": "Dec 2026–Aug 2027, Nov 2027",
       "availability": "Wide",
       "dealRating": "Good",
-      "notes": "Bookable with United MileagePlus miles: 110,000 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 28; 276 departure date(s) at this price in its recent observations. Example: Dec 31, 2026, 8 seat(s). Operating carriers observed for this award: ANA. AwardClaw shows a current saver drop at 110,000 listing United MileagePlus with 1 outbound flights (Dec 2026). Confirm live on the airline site before booking.",
+      "notes": "Bookable with United MileagePlus miles: 110,000 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 28; 276 departure date(s) at this price in its recent observations. Example: Dec 31, 2026, 8 seat(s). Operating carriers observed for this award: ANA. AwardClaw shows a current saver drop at 110,000 listing United MileagePlus with 2 outbound flights (). Confirm live on the airline site before booking.",
       "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=NRT&d=2026-12-30&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
       "sampleDates": [
         {
@@ -2259,7 +2251,7 @@
       ],
       "sourceName": "AwardTool LAX–NRT business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-tokyo-nrt/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "ont-lhr-aa-57500",
@@ -2311,7 +2303,7 @@
       ],
       "sourceName": "AwardTool ONT–LHR business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/ontario-california-ont-to-london-lhr/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "psp-ams-aa-57500",
@@ -2346,7 +2338,7 @@
       ],
       "sourceName": "AwardTool PSP–AMS business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/palm-springs-psp-to-amsterdam-ams/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "psp-ath-aa-57500",
@@ -2390,7 +2382,7 @@
       ],
       "sourceName": "AwardTool PSP–ATH business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/palm-springs-psp-to-athens-ath/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "psp-cdg-aa-57500",
@@ -2447,7 +2439,7 @@
       ],
       "sourceName": "AwardTool PSP–CDG business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/palm-springs-psp-to-paris-cdg/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "ont-bcn-aa-57500",
@@ -2477,7 +2469,7 @@
       ],
       "sourceName": "AwardTool ONT–BCN business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/ontario-california-ont-to-barcelona-bcn/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "ont-fra-aa-57500",
@@ -2521,7 +2513,7 @@
       ],
       "sourceName": "AwardTool ONT–FRA business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/ontario-california-ont-to-frankfurt-fra/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "ont-lis-aa-57500",
@@ -2560,7 +2552,7 @@
       ],
       "sourceName": "AwardTool ONT–LIS business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/ontario-california-ont-to-lisbon-lis/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "psp-dub-aa-57500",
@@ -2578,18 +2570,9 @@
       "dateWindow": "Dec 2026",
       "availability": "Limited",
       "dealRating": "Excellent",
-      "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 1 stop. AwardTool observed this program's price on Dec 22; 1 departure date(s) at this price in its recent observations. Example: Dec 28, 2026. Airlines seen on this route by AwardTool: American Airlines, Aer Lingus. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22PSP%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22DUB%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222026-12-28%22%7D%5D",
-      "sampleDates": [
-        {
-          "date": "2026-12-28",
-          "label": "Dec 28, 2026",
-          "seats": null,
-          "miles": 57500,
-          "stops": "1 stop",
-          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22PSP%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22DUB%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222026-12-28%22%7D%5D"
-        }
-      ],
+      "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 1 stop. AwardTool observed this program's price on Dec 22; 1 departure date(s) at this price in its recent observations. Airlines seen on this route by AwardTool: American Airlines, Aer Lingus. Confirm live on the airline site before booking.",
+      "airlineUrl": "https://www.aa.com/booking/search?type=OneWay&searchType=Award&from=PSP&to=DUB&pax=1&adult=1&cabin=BUSINESS%2CFIRST&locale=en_US&nearbyAirports=false&carriers=ALL&pos=US",
+      "sampleDates": [],
       "monthlyCounts": [
         {
           "month": "Dec 2026",
@@ -2599,7 +2582,7 @@
       ],
       "sourceName": "AwardTool PSP–DUB business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/palm-springs-psp-to-dublin-dub/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "lax-nrt-aa-60000",
@@ -2638,7 +2621,7 @@
       ],
       "sourceName": "AwardTool LAX–NRT business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-tokyo-nrt/business-class",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     }
   ]
 }
