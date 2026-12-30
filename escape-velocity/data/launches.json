@@ -1,70 +1,8 @@
 {
-  "updated": "2026-12-29T21:21:36Z",
+  "updated": "2026-12-30T02:48:32Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
-    {
-      "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
-      "name": "Falcon 9 Block 5 | USSF-494",
-      "slug": "falcon-9-block-5-ussf-494",
-      "net": "2026-12-30T01:28:11Z",
-      "window_start": "2026-12-30T01:20:00Z",
-      "window_end": "2026-12-30T05:20:00Z",
-      "status": {
-        "id": 1,
-        "name": "Go for Launch",
-        "abbrev": "Go"
-      },
-      "net_precision": {
-        "abbrev": "SEC",
-        "name": "Second"
-      },
-      "provider": "SpaceX",
-      "provider_abbrev": "SpX",
-      "vehicle": {
-        "name": "Falcon 9 Block 5",
-        "family": "falcon9",
-        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
-        "length_m": 70.0,
-        "diameter_m": 3.65
-      },
-      "mission": {
-        "name": "USSF-494",
-        "type": "Government/Top Secret",
-        "description": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
-        "orbit": "Low Earth Orbit",
-        "orbit_abbrev": "LEO"
-      },
-      "pad": {
-        "name": "Space Launch Complex 4E",
-        "location": "Vandenberg SFB, CA, USA",
-        "country_code": "US"
-      },
-      "vandenberg": true,
-      "webcasts": [
-        {
-          "url": "https://www.youtube.com/watch?v=uIQvVStUl_k",
-          "title": "SpaceX USSF-494",
-          "type": "Unofficial Re-stream"
-        },
-        {
-          "url": "https://www.youtube.com/watch?v=kHD2ATjdk3g",
-          "title": "SpaceX Falcon 9 rocket launches from California on secretive mission for U.S. Space Force",
-          "type": "Unofficial Webcast"
-        },
-        {
-          "url": "https://x.com/i/broadcasts/2VNzaXJAnLvKld",
-          "title": "USSF-494 Mission",
-          "type": "Official Webcast"
-        }
-      ],
-      "webcast_live": false,
-      "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_thumbnail_20260816171423.jpeg",
-        "credit": "SpaceX"
-      },
-      "probability": null
-    },
     {
       "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
       "name": "Falcon 9 Block 5 | Starlink Group 15-19",
@@ -118,6 +56,68 @@
       "webcast_live": false,
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192320.png",
+        "credit": "SpaceX"
+      },
+      "probability": null
+    },
+    {
+      "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
+      "name": "Falcon 9 Block 5 | USSF-494",
+      "slug": "falcon-9-block-5-ussf-494",
+      "net": "2027-01-04T00:11:00Z",
+      "window_start": "2027-01-04T00:11:00Z",
+      "window_end": "2027-01-04T04:11:00Z",
+      "status": {
+        "id": 1,
+        "name": "Go for Launch",
+        "abbrev": "Go"
+      },
+      "net_precision": {
+        "abbrev": "MIN",
+        "name": "Minute"
+      },
+      "provider": "SpaceX",
+      "provider_abbrev": "SpX",
+      "vehicle": {
+        "name": "Falcon 9 Block 5",
+        "family": "falcon9",
+        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
+        "length_m": 70.0,
+        "diameter_m": 3.65
+      },
+      "mission": {
+        "name": "USSF-494",
+        "type": "Government/Top Secret",
+        "description": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
+        "orbit": "Low Earth Orbit",
+        "orbit_abbrev": "LEO"
+      },
+      "pad": {
+        "name": "Space Launch Complex 4E",
+        "location": "Vandenberg SFB, CA, USA",
+        "country_code": "US"
+      },
+      "vandenberg": true,
+      "webcasts": [
+        {
+          "url": "https://www.youtube.com/watch?v=uIQvVStUl_k",
+          "title": "SpaceX USSF-494",
+          "type": "Unofficial Re-stream"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=kHD2ATjdk3g",
+          "title": "SpaceX Falcon 9 rocket launches from California on secretive mission for U.S. Space Force",
+          "type": "Unofficial Webcast"
+        },
+        {
+          "url": "https://x.com/i/broadcasts/2VNzaXJAnLvKld",
+          "title": "USSF-494 Mission",
+          "type": "Official Webcast"
+        }
+      ],
+      "webcast_live": false,
+      "image": {
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_thumbnail_20260816171423.jpeg",
         "credit": "SpaceX"
       },
       "probability": null
