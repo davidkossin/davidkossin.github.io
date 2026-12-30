@@ -181,6 +181,34 @@
     return str(m).replace(/\s+20(\d{2})$/, " '$1");
   }
 
+  function seenText(sd) {
+    var age = null;
+    var raw = sd.ageDays;
+    if (typeof raw === "number" && isFinite(raw)) {
+      age = Math.floor(raw);
+    } else if (typeof raw === "string" && /^\s*\d+\s*$/.test(raw)) {
+      age = parseInt(raw, 10);
+    } else if (str(sd.observedAt)) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str(sd.observedAt));
+      if (m) {
+        var observed = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+        var check = new Date(observed);
+        if (check.getUTCFullYear() === +m[1] && check.getUTCMonth() === +m[2] - 1 && check.getUTCDate() === +m[3]) {
+          var parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: "America/Phoenix", year: "numeric", month: "2-digit", day: "2-digit"
+          }).formatToParts(new Date());
+          var get = function (t) {
+            return +parts.find(function (x) { return x.type === t; }).value;
+          };
+          var today = Date.UTC(get("year"), get("month") - 1, get("day"));
+          age = Math.max(0, Math.round((today - observed) / 86400000));
+        }
+      }
+    }
+    if (age === null || age < 0) return "";
+    return age === 0 ? "seen today" : "seen " + age + "d ago";
+  }
+
   function renderSampleDates(deal, fallbackUrl) {
     if (!Array.isArray(deal.sampleDates) || !deal.sampleDates.length) return null;
     var items = deal.sampleDates.filter(function (sd) {
@@ -207,7 +235,17 @@
       }
       if (href) chip.appendChild(el("span", "chip-arrow", "↗"));
 
+      var seen = seenText(sd);
+      if (seen) {
+        var mainLine = el("span", "chip-main");
+        while (chip.firstChild) mainLine.appendChild(chip.firstChild);
+        chip.appendChild(mainLine);
+        chip.appendChild(el("span", "chip-age", seen));
+        chip.classList.add("has-age");
+      }
+
       var tip = [str(sd.label) || str(sd.date)];
+      if (seen) tip.push(seen.charAt(0).toUpperCase() + seen.slice(1));
       if (seats !== null && seats > 0) tip.push(seats + (seats === 1 ? " seat" : " seats"));
       if (num(sd.miles) !== null) tip.push(formatMiles(sd.miles));
       if (str(sd.stops)) tip.push(str(sd.stops));
@@ -253,6 +291,19 @@
     }
     head.appendChild(badges);
     card.appendChild(head);
+
+    if (deal.confidence === "verify") {
+      var verify = el("div", "verify-info");
+      var verifyBadge = el("span", "badge verify", "Verify first");
+      var confidenceNote = str(deal.confidenceNote);
+      if (confidenceNote) {
+        verifyBadge.title = confidenceNote;
+        verify.title = confidenceNote;
+      }
+      verify.appendChild(verifyBadge);
+      if (confidenceNote) verify.appendChild(el("p", "verify-note", confidenceNote));
+      card.appendChild(verify);
+    }
 
     var mb = el("div", "miles-block");
     mb.appendChild(el("span", "miles", formatMiles(deal.milesOneWay)));
@@ -485,6 +536,37 @@
       .catch(function () { showError(); });
   }
 
+  function watchStickyFilters() {
+    var head = document.querySelector(".controls-head");
+    var bar = $("primary-filters");
+    var controls = $("controls");
+    var mq = window.matchMedia("(max-width: 860px)");
+    var queued = false;
+
+    function update() {
+      queued = false;
+      var stuck = mq.matches && !controls.hidden && head.getBoundingClientRect().bottom <= 0;
+      if (!stuck && mq.matches && !controls.hidden) {
+        var b = bar.getBoundingClientRect();
+        stuck = window.scrollY > 0 && b.top <= 0;
+      }
+      bar.classList.toggle("is-stuck", !!stuck);
+    }
+
+    function schedule() {
+      if (!queued) {
+        queued = true;
+        window.requestAnimationFrame(update);
+      }
+    }
+
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    if (mq.addEventListener) mq.addEventListener("change", schedule);
+    update();
+  }
+
+  watchStickyFilters();
   bind();
   load();
 })();
