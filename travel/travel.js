@@ -3,6 +3,7 @@
 
   var state = {
     deals: [],
+    direction: "outbound",
     origin: "all",
     region: "all",
     alliance: "all",
@@ -34,6 +35,65 @@
     if (Array.isArray(o)) parts = o.map(str);
     else parts = str(o).split(/[\/,;&+]|\bor\b|\band\b/i);
     return parts.map(function (p) { return p.trim().toUpperCase(); }).filter(Boolean);
+  }
+
+  var homeCities = { LAX: "Los Angeles", PSP: "Palm Springs", ONT: "Ontario" };
+
+  function directionOf(deal) {
+    return str(deal.direction).toLowerCase() === "return" ? "return" : "outbound";
+  }
+
+  function inDirection(deal, direction) {
+    return direction === "both" || directionOf(deal) === direction;
+  }
+
+  function homeAirportsOf(deal) {
+    var home = str(deal.homeAirport).toUpperCase();
+    if (home) return [home];
+    if (directionOf(deal) === "return") {
+      var dest = str(deal.destinationCode).toUpperCase();
+      return dest ? [dest] : [];
+    }
+    return originsOf(deal);
+  }
+
+  function homeCity(code) {
+    return Object.prototype.hasOwnProperty.call(homeCities, code) ? homeCities[code] : "";
+  }
+
+  function endpoint(city, code) {
+    city = str(city);
+    code = str(code);
+    if (city && code) return city + " (" + code + ")";
+    return city || code || "—";
+  }
+
+  function metroLabel(deal, label) {
+    var metro = str(deal.metro);
+    return metro ? metro + " · " + label : label;
+  }
+
+  function departureLabel(deal) {
+    var label = departureEndpoint(deal);
+    return directionOf(deal) === "return" ? metroLabel(deal, label) : label;
+  }
+
+  function departureEndpoint(deal) {
+    var origins = originsOf(deal);
+    var city = str(deal.originCity);
+    if (city) return endpoint(city, origins.join(" / "));
+    if (!origins.length) return "—";
+    return origins.map(function (code) {
+      return endpoint(directionOf(deal) === "outbound" ? homeCity(code) : "", code);
+    }).join(" / ");
+  }
+
+  function arrivalLabel(deal) {
+    var code = str(deal.destinationCode);
+    var city = str(deal.destinationCity);
+    if (!city && directionOf(deal) === "return") city = homeCity(code.toUpperCase());
+    var label = endpoint(city, code);
+    return directionOf(deal) === "outbound" ? metroLabel(deal, label) : label;
   }
 
   function safeUrl(u) {
@@ -125,13 +185,14 @@
   }
 
   function matches(deal) {
-    if (state.origin !== "all" && originsOf(deal).indexOf(state.origin) === -1) return false;
+    if (!inDirection(deal, state.direction)) return false;
+    if (state.origin !== "all" && homeAirportsOf(deal).indexOf(state.origin) === -1) return false;
     if (state.region !== "all" && str(deal.region).toLowerCase() !== state.region.toLowerCase()) return false;
     if (state.alliance !== "all" && str(deal.alliance) !== state.alliance) return false;
     if (state.airline !== "all" && str(deal.airline) !== state.airline) return false;
     var q = state.search.trim().toLowerCase();
     if (q) {
-      var hay = [deal.destinationCity, deal.destinationCode, deal.airline, deal.program, deal.notes, deal.origin, deal.alliance]
+      var hay = [deal.metro, deal.originCity, deal.destinationCity, deal.destinationCode, deal.airline, deal.program, deal.notes, deal.origin, deal.alliance, deal.homeAirport, departureLabel(deal), arrivalLabel(deal)]
         .map(str).join(" ").toLowerCase();
       var words = q.split(/\s+/);
       for (var i = 0; i < words.length; i++) if (hay.indexOf(words[i]) === -1) return false;
@@ -278,13 +339,18 @@
 
     var head = el("div", "deal-head");
     var left = el("div");
-    var origins = originsOf(deal);
-    var route = (origins.length ? origins.join(" / ") : "—") + " → " + (str(deal.destinationCode) || "—");
-    left.appendChild(el("div", "route", route));
-    left.appendChild(el("div", "dest-city", str(deal.destinationCity)));
+    var route = el("h3", "route");
+    route.appendChild(el("span", "route-part", departureLabel(deal)));
+    route.appendChild(document.createTextNode(" "));
+    var arrival = el("span", "route-part", "→ " + arrivalLabel(deal));
+    route.appendChild(arrival);
+    left.appendChild(route);
     head.appendChild(left);
 
     var badges = el("div", "badges");
+    if (state.direction === "both") {
+      badges.appendChild(el("span", "badge direction", directionOf(deal) === "return" ? "Return home" : "Outbound"));
+    }
     if (str(deal.region)) badges.appendChild(el("span", "badge region", str(deal.region)));
     if (str(deal.availability)) {
       badges.appendChild(el("span", "badge avail-" + availClass(deal.availability), str(deal.availability) + " availability"));
@@ -310,6 +376,19 @@
     mb.appendChild(el("span", "miles-unit", "one-way"));
     var fees = feesText(deal.taxesFees);
     if (fees) mb.appendChild(el("span", "fees", "· " + fees));
+    var feesWarning = str(deal.feesWarning);
+    if (feesWarning) {
+      var feeBadge = el("span", "fees-warning");
+      var feeIcon = el("span", "fees-warning-icon", "⚠");
+      feeIcon.setAttribute("aria-hidden", "true");
+      feeBadge.appendChild(feeIcon);
+      feeBadge.appendChild(document.createTextNode(" "));
+      var feeText = el("span");
+      feeText.appendChild(el("strong", null, "High fees: "));
+      feeText.appendChild(document.createTextNode(feesWarning));
+      feeBadge.appendChild(feeText);
+      mb.appendChild(feeBadge);
+    }
     var cs = [str(deal.cabin), str(deal.stops)].filter(Boolean).join(" · ");
     if (cs) mb.appendChild(el("span", "cabin-stops", cs));
     card.appendChild(mb);
@@ -364,7 +443,7 @@
     opts = opts || {};
     var c = el("div", "state-card" + (opts.error ? " error" : ""));
     c.appendChild(el("h2", null, title));
-    c.appendChild(el("p", null, text));
+    if (text) c.appendChild(el("p", null, text));
     if (opts.reset) {
       var b = el("button", "btn", "Reset filters");
       b.type = "button";
@@ -378,12 +457,15 @@
     var box = $("kpis");
     box.innerHTML = "";
     if (!state.deals.length) { box.hidden = true; return; }
-    var miles = state.deals.map(function (d) { return num(d.milesOneWay); }).filter(function (n) { return n !== null; });
-    var wide = state.deals.filter(function (d) { return availClass(d.availability) === "wide"; }).length;
+    var deals = state.deals.filter(function (d) { return inDirection(d, state.direction); });
+    var miles = deals.map(function (d) { return num(d.milesOneWay); }).filter(function (n) { return n !== null; });
+    var wide = deals.filter(function (d) { return availClass(d.availability) === "wide"; }).length;
     var airlines = {};
-    state.deals.forEach(function (d) { var a = str(d.airline); if (a) airlines[a] = true; });
+    deals.forEach(function (d) { var a = str(d.airline); if (a) airlines[a] = true; });
+    var totalLabel = state.direction === "return" ? "Return deals" :
+      state.direction === "both" ? "Total deals, both directions" : "Outbound deals";
     var items = [
-      [String(state.deals.length), "Total deals"],
+      [String(deals.length), totalLabel],
       [miles.length ? Math.min.apply(null, miles).toLocaleString("en-US") : "—", "Lowest one-way miles"],
       [String(wide), "Wide availability"],
       [String(Object.keys(airlines).length), "Airlines covered"],
@@ -436,17 +518,40 @@
     }
     $("controls").hidden = false;
 
+    document.querySelectorAll("#direction-toggle .direction-btn").forEach(function (b) {
+      var dir = b.dataset.direction;
+      var count = state.deals.filter(function (d) { return inDirection(d, dir); }).length;
+      b.querySelector(".direction-count").textContent = String(count);
+      b.setAttribute("aria-label", b.firstElementChild.textContent + ", " + count + (count === 1 ? " deal" : " deals"));
+    });
+    renderKpis();
+
     var list = sortDeals(state.deals.filter(matches));
-    $("result-count").textContent = "Showing " + list.length + " of " + state.deals.length + " deals";
+    var total = state.deals.filter(function (d) { return inDirection(d, state.direction); }).length;
+    var noun = state.direction === "return" ? "return" : state.direction === "outbound" ? "outbound" : "deals";
+    if (state.direction === "both") {
+      $("result-count").textContent = "Showing " + list.length + " of " + total + " deals";
+    } else {
+      $("result-count").textContent = "Showing " + list.length + " of " + total + " " + noun + (total === 1 ? " deal" : " deals");
+    }
+
+    if (!total) {
+      var empty = state.direction === "return" ? "No return deals yet." : "No outbound deals yet.";
+      grid.appendChild(stateCard(empty, ""));
+      return;
+    }
 
     if (!list.length) {
-      grid.appendChild(stateCard("No deals match these filters", "Try a different origin, region, airline, or search.", { reset: true }));
+      grid.appendChild(stateCard("No deals match these filters", "Try a different home airport, region, airline, or search.", { reset: true }));
       return;
     }
     list.forEach(function (d) { grid.appendChild(renderCard(d)); });
   }
 
   function syncPills() {
+    document.querySelectorAll("#direction-toggle .direction-btn").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.direction === state.direction ? "true" : "false");
+    });
     document.querySelectorAll("#origin-pills .pill").forEach(function (b) {
       b.setAttribute("aria-pressed", b.dataset.origin === state.origin ? "true" : "false");
     });
@@ -469,6 +574,13 @@
   }
 
   function bind() {
+    document.querySelectorAll("#direction-toggle .direction-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.direction = b.dataset.direction;
+        syncPills();
+        render();
+      });
+    });
     document.querySelectorAll("#origin-pills .pill").forEach(function (b) {
       b.addEventListener("click", function () { state.origin = b.dataset.origin; syncPills(); render(); });
     });
@@ -485,7 +597,7 @@
   function renderSummary(text) {
     var box = $("summary");
     box.innerHTML = "";
-    var raw = str(text) || "Business class mileage deals from LAX, PSP, and ONT to Europe and Asia.";
+    var raw = str(text) || "Outbound and return business class mileage deals between LAX, PSP, and ONT and Europe and Asia.";
     var lines = raw.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
     var ul = null;
     lines.forEach(function (line) {
@@ -507,7 +619,7 @@
   }
 
   function showError() {
-    renderSummary("Business class mileage deals from LAX, PSP, and ONT to Europe and Asia.");
+    renderSummary("Outbound and return business class mileage deals between LAX, PSP, and ONT and Europe and Asia.");
     $("updated").textContent = "Last updated: unavailable";
     $("kpis").hidden = true;
     $("controls").hidden = true;
