@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T15:21:45-07:00",
+  "updatedAt": "2026-12-31T07:33:01-07:00",
   "origins": [
     "LAX",
     "PSP",
@@ -49,7 +49,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22AGP%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-11%22%7D%5D",
           "observedAt": "2026-12-28",
-          "ageDays": 2
+          "ageDays": 3
         },
         {
           "date": "2027-02-03",
@@ -59,7 +59,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22AGP%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-02-03%22%7D%5D",
           "observedAt": "2026-12-28",
-          "ageDays": 2
+          "ageDays": 3
         }
       ],
       "monthlyCounts": [
@@ -103,7 +103,7 @@
       "confidenceNote": "Only 1 seat seen; 2+ stops on partner airlines",
       "sourceName": "AwardTool AGP–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/malaga-agp-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "ams-lax-aa-57500",
@@ -135,7 +135,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22AMS%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-12%22%7D%5D",
           "observedAt": "2026-12-28",
-          "ageDays": 2
+          "ageDays": 3
         },
         {
           "date": "2027-01-13",
@@ -145,7 +145,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22AMS%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-13%22%7D%5D",
           "observedAt": "2026-12-28",
-          "ageDays": 2
+          "ageDays": 3
         }
       ],
       "monthlyCounts": [
@@ -209,7 +209,7 @@
       "confidenceNote": "2+ stops on partner airlines",
       "sourceName": "AwardTool AMS–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/amsterdam-ams-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "arn-lax-aa-57500",
@@ -241,7 +241,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22ARN%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-11%22%7D%5D",
           "observedAt": "2026-12-28",
-          "ageDays": 2
+          "ageDays": 3
         },
         {
           "date": "2027-01-27",
@@ -251,7 +251,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22ARN%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-27%22%7D%5D",
           "observedAt": "2026-12-27",
-          "ageDays": 3
+          "ageDays": 4
         }
       ],
       "monthlyCounts": [
@@ -295,7 +295,7 @@
       "confidenceNote": "Only 1 seat seen; 2+ stops on partner airlines",
       "sourceName": "AwardTool ARN–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/stockholm-arn-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "ath-lax-aa-57500",
@@ -327,7 +327,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22ATH%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-26%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         },
         {
           "date": "2027-02-24",
@@ -337,7 +337,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22ATH%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-02-24%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -386,7 +386,7 @@
       "confidenceNote": "Dates seen in the last week; seat count not reported",
       "sourceName": "AwardTool ATH–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/athens-ath-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "bcn-lax-aa-57500",
@@ -418,7 +418,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22BCN%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222026-12-31%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         },
         {
           "date": "2027-02-06",
@@ -428,7 +428,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22BCN%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-02-06%22%7D%5D",
           "observedAt": "2026-12-28",
-          "ageDays": 2
+          "ageDays": 3
         }
       ],
       "monthlyCounts": [
@@ -497,7 +497,7 @@
       "confidenceNote": "2+ stops on partner airlines",
       "sourceName": "AwardTool BCN–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/barcelona-bcn-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "ber-lax-aa-57500",
@@ -582,7 +582,7 @@
       "confidenceNote": "No dates confirmed in the last week; 2+ stops on partner airlines",
       "sourceName": "AwardTool BER–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/berlin-ber-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "bgy-lax-aa-57500",
@@ -643,7 +643,7 @@
       "confidenceNote": "No dates confirmed in the last week; 2+ stops on partner airlines",
       "sourceName": "AwardTool BGY–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/bergamo-bgy-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "bud-lax-aa-57500",
@@ -675,7 +675,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22BUD%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-11%22%7D%5D",
           "observedAt": "2026-12-28",
-          "ageDays": 2
+          "ageDays": 3
         }
       ],
       "monthlyCounts": [
@@ -724,7 +724,7 @@
       "confidenceNote": "2+ stops on partner airlines",
       "sourceName": "AwardTool BUD–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/budapest-bud-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "cdg-lax-aa-57500",
@@ -757,7 +757,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22CDG%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-02-01%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         },
         {
           "date": "2027-02-07",
@@ -767,7 +767,7 @@
           "stops": "Nonstop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22CDG%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-02-07%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -826,7 +826,7 @@
       "confidenceNote": "Dates seen in the last week; up to 2 seats",
       "sourceName": "AwardTool CDG–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/paris-cdg-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "cph-lax-aa-57500",
@@ -858,7 +858,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22CPH%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222026-12-31%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -917,7 +917,7 @@
       "confidenceNote": "2+ stops on partner airlines",
       "sourceName": "AwardTool CPH–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/copenhagen-cph-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "dub-lax-aa-57500",
@@ -949,7 +949,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22DUB%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-02-16%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -1003,7 +1003,7 @@
       "confidenceNote": "Dates seen in the last week; up to 4 seats",
       "sourceName": "AwardTool DUB–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/dublin-dub-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "fco-lax-aa-57500",
@@ -1036,7 +1036,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22FCO%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-28%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         },
         {
           "date": "2027-01-29",
@@ -1046,7 +1046,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22FCO%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-29%22%7D%5D",
           "observedAt": "2026-12-28",
-          "ageDays": 2
+          "ageDays": 3
         }
       ],
       "monthlyCounts": [
@@ -1095,7 +1095,7 @@
       "confidenceNote": "Dates seen in the last week; up to 2 seats",
       "sourceName": "AwardTool FCO–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/rome-fco-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "fra-lax-aa-57500",
@@ -1127,17 +1127,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22FRA%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222026-12-31%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
-        },
-        {
-          "date": "2027-01-29",
-          "label": "Jan 29, 2027",
-          "seats": 1,
-          "miles": 57500,
-          "stops": "2 stops",
-          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22FRA%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-29%22%7D%5D",
-          "observedAt": "2026-12-23",
-          "ageDays": 7
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -1206,7 +1196,7 @@
       "confidenceNote": "Only 1 seat seen; 2+ stops on partner airlines",
       "sourceName": "AwardTool FRA–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/frankfurt-fra-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "ham-lax-aa-57500",
@@ -1238,7 +1228,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22HAM%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-01%22%7D%5D",
           "observedAt": "2026-12-25",
-          "ageDays": 5
+          "ageDays": 6
         }
       ],
       "monthlyCounts": [
@@ -1277,7 +1267,7 @@
       "confidenceNote": "Only 1 seat seen; 2+ stops on partner airlines",
       "sourceName": "AwardTool HAM–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/hamburg-ham-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "ist-lax-aa-57500",
@@ -1299,19 +1289,9 @@
       "dateWindow": "Dec 2026–May 2027, Jul 2027",
       "availability": "Wide",
       "dealRating": "Excellent",
-      "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 29; 62 departure date(s) at this price in its recent observations. Example: Dec 30, 2026, 1 seat(s). Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22IST%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222026-12-30%22%7D%5D",
+      "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 29; 62 departure date(s) at this price in its recent observations. Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways. Confirm live on the airline site before booking.",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22IST%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-02-23%22%7D%5D",
       "sampleDates": [
-        {
-          "date": "2026-12-30",
-          "label": "Dec 30, 2026",
-          "seats": 1,
-          "miles": 57500,
-          "stops": "2 stops",
-          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22IST%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222026-12-30%22%7D%5D",
-          "observedAt": "2026-12-29",
-          "ageDays": 1
-        },
         {
           "date": "2027-02-23",
           "label": "Feb 23, 2027",
@@ -1320,7 +1300,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22IST%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-02-23%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -1361,10 +1341,10 @@
         }
       ],
       "confidence": "verify",
-      "confidenceNote": "Only 1 seat seen; 2+ stops on partner airlines",
+      "confidenceNote": "2+ stops on partner airlines",
       "sourceName": "AwardTool IST–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/istanbul-ist-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-ams-aa-57500",
@@ -1396,7 +1376,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22AMS%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-04%22%7D%5D",
           "observedAt": "2026-12-28",
-          "ageDays": 2
+          "ageDays": 3
         },
         {
           "date": "2027-01-05",
@@ -1406,7 +1386,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22AMS%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-05%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -1465,7 +1445,7 @@
       "confidenceNote": "Dates seen in the last week; up to 3 seats",
       "sourceName": "AwardTool LAX–AMS business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-amsterdam-ams/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-ath-aa-57500",
@@ -1497,7 +1477,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22ATH%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-05%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         },
         {
           "date": "2027-01-12",
@@ -1507,7 +1487,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22ATH%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-12%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -1566,7 +1546,7 @@
       "confidenceNote": "Dates seen in the last week; up to 2 seats",
       "sourceName": "AwardTool LAX–ATH business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-athens-ath/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-cph-aa-57500",
@@ -1587,19 +1567,9 @@
       "dateWindow": "Dec 2026–Oct 2027",
       "availability": "Wide",
       "dealRating": "Excellent",
-      "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 30; 149 departure date(s) at this price in its recent observations. Example: Jan 5, 2027, 3 seat(s). Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22CPH%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-05%22%7D%5D",
+      "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 30; 149 departure date(s) at this price in its recent observations. Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways. Confirm live on the airline site before booking.",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22CPH%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-02-15%22%7D%5D",
       "sampleDates": [
-        {
-          "date": "2027-01-05",
-          "label": "Jan 5, 2027",
-          "seats": 3,
-          "miles": 57500,
-          "stops": "2 stops",
-          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22CPH%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-05%22%7D%5D",
-          "observedAt": "2026-12-23",
-          "ageDays": 7
-        },
         {
           "date": "2027-02-15",
           "label": "Feb 15, 2027",
@@ -1608,7 +1578,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22CPH%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-02-15%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -1672,7 +1642,7 @@
       "confidenceNote": "2+ stops on partner airlines",
       "sourceName": "AwardTool LAX–CPH business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-copenhagen-cph/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-dub-aa-57500",
@@ -1693,19 +1663,9 @@
       "dateWindow": "Dec 2026–Oct 2027",
       "availability": "Wide",
       "dealRating": "Excellent",
-      "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 30; 285 departure date(s) at this price in its recent observations. Example: Dec 30, 2026. Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways, Aer Lingus. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22DUB%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222026-12-30%22%7D%5D",
+      "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 30; 285 departure date(s) at this price in its recent observations. Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways, Aer Lingus. Confirm live on the airline site before booking.",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22DUB%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222026-12-31%22%7D%5D",
       "sampleDates": [
-        {
-          "date": "2026-12-30",
-          "label": "Dec 30, 2026",
-          "seats": null,
-          "miles": 57500,
-          "stops": "Nonstop",
-          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22DUB%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222026-12-30%22%7D%5D",
-          "observedAt": "2026-12-29",
-          "ageDays": 1
-        },
         {
           "date": "2026-12-31",
           "label": "Dec 31, 2026",
@@ -1714,7 +1674,7 @@
           "stops": "Nonstop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22DUB%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222026-12-31%22%7D%5D",
           "observedAt": "2026-12-28",
-          "ageDays": 2
+          "ageDays": 3
         }
       ],
       "monthlyCounts": [
@@ -1778,7 +1738,7 @@
       "confidenceNote": "Dates seen in the last week; seat count not reported",
       "sourceName": "AwardTool LAX–DUB business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-dublin-dub/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-fra-aa-57500",
@@ -1810,7 +1770,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22FRA%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-13%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         },
         {
           "date": "2027-01-14",
@@ -1820,7 +1780,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22FRA%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-14%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -1884,7 +1844,7 @@
       "confidenceNote": "2+ stops on partner airlines",
       "sourceName": "AwardTool LAX–FRA business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-frankfurt-fra/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-hel-aa-57500",
@@ -1916,7 +1876,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22HEL%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-02-10%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -1985,7 +1945,7 @@
       "confidenceNote": "2+ stops on partner airlines",
       "sourceName": "AwardTool LAX–HEL business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-helsinki-hel/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-ist-aa-57500",
@@ -2018,7 +1978,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22IST%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-12%22%7D%5D",
           "observedAt": "2026-12-24",
-          "ageDays": 6
+          "ageDays": 7
         }
       ],
       "monthlyCounts": [
@@ -2072,7 +2032,7 @@
       "confidenceNote": "2+ stops on partner airlines",
       "sourceName": "AwardTool LAX–IST business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-istanbul-ist/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-lis-aa-57500",
@@ -2093,20 +2053,9 @@
       "dateWindow": "Dec 2026–Apr 2027, Jun 2027–Aug 2027, Oct 2027",
       "availability": "Wide",
       "dealRating": "Excellent",
-      "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 30; 235 departure date(s) at this price in its recent observations. Example: Jan 4, 2027, 3 seat(s). Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways, Air Tahiti Nui. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22LIS%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-04%22%7D%5D",
-      "sampleDates": [
-        {
-          "date": "2027-01-04",
-          "label": "Jan 4, 2027",
-          "seats": 3,
-          "miles": 57500,
-          "stops": "2 stops",
-          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22LIS%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-04%22%7D%5D",
-          "observedAt": "2026-12-23",
-          "ageDays": 7
-        }
-      ],
+      "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 30; 235 departure date(s) at this price in its recent observations. Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways, Air Tahiti Nui. Confirm live on the airline site before booking.",
+      "airlineUrl": "https://www.aa.com/booking/search?type=OneWay&searchType=Award&from=LAX&to=LIS&pax=1&adult=1&cabin=BUSINESS%2CFIRST&locale=en_US&nearbyAirports=true&carriers=ALL&pos=US",
+      "sampleDates": [],
       "monthlyCounts": [
         {
           "month": "Dec 2026",
@@ -2155,10 +2104,10 @@
         }
       ],
       "confidence": "verify",
-      "confidenceNote": "2+ stops on partner airlines",
+      "confidenceNote": "No dates confirmed in the last week; 2+ stops on partner airlines",
       "sourceName": "AwardTool LAX–LIS business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-lisbon-lis/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-lhr-aa-57500",
@@ -2191,7 +2140,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22LHR%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-12%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -2255,7 +2204,7 @@
       "confidenceNote": "Only 1 seat seen",
       "sourceName": "AwardTool LAX–LHR business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-london-lhr/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-lgw-aa-57500",
@@ -2288,7 +2237,7 @@
           "stops": "Nonstop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22LGW%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222026-12-31%22%7D%5D",
           "observedAt": "2026-12-28",
-          "ageDays": 2
+          "ageDays": 3
         }
       ],
       "monthlyCounts": [
@@ -2347,7 +2296,7 @@
       "confidenceNote": "Dates seen in the last week; seat count not reported",
       "sourceName": "AwardTool LAX–LGW business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-london-lgw/business-class",
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31",
       "feesWarning": "High carrier surcharges (~$734). Common on British Airways."
     },
     {
@@ -2419,7 +2368,7 @@
       "confidenceNote": "No dates confirmed in the last week",
       "sourceName": "AwardTool LAX–LCY business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-london-lcy/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-stn-aa-57500",
@@ -2452,7 +2401,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22STN%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-05%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         },
         {
           "date": "2027-01-12",
@@ -2462,7 +2411,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22STN%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-12%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -2501,7 +2450,7 @@
       "confidenceNote": "Dates seen in the last week; up to 3 seats",
       "sourceName": "AwardTool LAX–STN business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-london-stn/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-mad-aa-57500",
@@ -2533,7 +2482,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22MAD%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-05%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         },
         {
           "date": "2027-01-23",
@@ -2543,7 +2492,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22MAD%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-23%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -2597,7 +2546,7 @@
       "confidenceNote": "Dates seen in the last week; up to 2 seats",
       "sourceName": "AwardTool LAX–MAD business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-madrid-mad/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-mxp-aa-57500",
@@ -2630,7 +2579,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22MXP%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-07%22%7D%5D",
           "observedAt": "2026-12-25",
-          "ageDays": 5
+          "ageDays": 6
         },
         {
           "date": "2027-01-12",
@@ -2640,7 +2589,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22MXP%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-12%22%7D%5D",
           "observedAt": "2026-12-27",
-          "ageDays": 3
+          "ageDays": 4
         }
       ],
       "monthlyCounts": [
@@ -2699,7 +2648,7 @@
       "confidenceNote": "2+ stops on partner airlines",
       "sourceName": "AwardTool LAX–MXP business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-milan-mxp/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-bgy-aa-57500",
@@ -2721,20 +2670,9 @@
       "dateWindow": "Jan 2027, Apr 2027–May 2027",
       "availability": "Wide",
       "dealRating": "Excellent",
-      "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 29; 24 departure date(s) at this price in its recent observations. Example: Jan 12, 2027. Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22BGY%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-12%22%7D%5D",
-      "sampleDates": [
-        {
-          "date": "2027-01-12",
-          "label": "Jan 12, 2027",
-          "seats": null,
-          "miles": 57500,
-          "stops": "2 stops",
-          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22BGY%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-12%22%7D%5D",
-          "observedAt": "2026-12-23",
-          "ageDays": 7
-        }
-      ],
+      "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 29; 24 departure date(s) at this price in its recent observations. Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways. Confirm live on the airline site before booking.",
+      "airlineUrl": "https://www.aa.com/booking/search?type=OneWay&searchType=Award&from=LAX&to=BGY&pax=1&adult=1&cabin=BUSINESS%2CFIRST&locale=en_US&nearbyAirports=true&carriers=ALL&pos=US",
+      "sampleDates": [],
       "monthlyCounts": [
         {
           "month": "Jan 2027",
@@ -2753,10 +2691,10 @@
         }
       ],
       "confidence": "verify",
-      "confidenceNote": "2+ stops on partner airlines",
+      "confidenceNote": "No dates confirmed in the last week; 2+ stops on partner airlines",
       "sourceName": "AwardTool LAX–BGY business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-bergamo-bgy/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-lin-aa-57500",
@@ -2842,7 +2780,7 @@
       "confidenceNote": "No dates confirmed in the last week; 2+ stops on partner airlines",
       "sourceName": "AwardTool LAX–LIN business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-milan-lin/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-muc-aa-57500",
@@ -2874,7 +2812,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22MUC%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-29%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         },
         {
           "date": "2027-02-07",
@@ -2884,7 +2822,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22MUC%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-02-07%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -2943,7 +2881,7 @@
       "confidenceNote": "Only 1 seat seen; 2+ stops on partner airlines",
       "sourceName": "AwardTool LAX–MUC business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-munich-muc/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-osl-aa-57500",
@@ -2975,7 +2913,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22OSL%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-05%22%7D%5D",
           "observedAt": "2026-12-24",
-          "ageDays": 6
+          "ageDays": 7
         },
         {
           "date": "2027-02-02",
@@ -2985,7 +2923,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22OSL%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-02-02%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -3029,7 +2967,7 @@
       "confidenceNote": "2+ stops on partner airlines",
       "sourceName": "AwardTool LAX–OSL business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-oslo-osl/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-cdg-aa-57500",
@@ -3051,19 +2989,9 @@
       "dateWindow": "Dec 2026–Apr 2027, Jun 2027–Aug 2027, Oct 2027",
       "availability": "Wide",
       "dealRating": "Excellent",
-      "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 30; 233 departure date(s) at this price in its recent observations. Example: Dec 30, 2026. Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways, Iberia, other partners. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22CDG%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222026-12-30%22%7D%5D",
+      "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 30; 233 departure date(s) at this price in its recent observations. Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways, Iberia, other partners. Confirm live on the airline site before booking.",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22CDG%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-01%22%7D%5D",
       "sampleDates": [
-        {
-          "date": "2026-12-30",
-          "label": "Dec 30, 2026",
-          "seats": null,
-          "miles": 57500,
-          "stops": "Nonstop",
-          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22CDG%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222026-12-30%22%7D%5D",
-          "observedAt": "2026-12-29",
-          "ageDays": 1
-        },
         {
           "date": "2027-01-01",
           "label": "Jan 1, 2027",
@@ -3072,7 +3000,7 @@
           "stops": "Nonstop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22CDG%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-01%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -3126,7 +3054,7 @@
       "confidenceNote": "Dates seen in the last week; seat count not reported",
       "sourceName": "AwardTool LAX–CDG business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-paris-cdg/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-ory-aa-57500",
@@ -3142,7 +3070,7 @@
       "program": "American Airlines AAdvantage",
       "alliance": "oneworld",
       "milesOneWay": 57500,
-      "taxesFees": "$786.70",
+      "taxesFees": "$62.20",
       "cabin": "Business",
       "stops": "2 stops",
       "dateWindow": "Dec 2026–Jan 2027, Apr 2027–Jul 2027, Oct 2027",
@@ -3192,8 +3120,7 @@
       "confidenceNote": "No dates confirmed in the last week; 2+ stops on partner airlines",
       "sourceName": "AwardTool LAX–ORY business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-paris-ory/business-class",
-      "verifiedAt": "2026-12-30",
-      "feesWarning": "High carrier surcharges (~$787). Common on British Airways."
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-fco-aa-57500",
@@ -3226,7 +3153,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22FCO%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-21%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         },
         {
           "date": "2027-01-31",
@@ -3236,7 +3163,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22FCO%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-31%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -3295,7 +3222,7 @@
       "confidenceNote": "2+ stops on partner airlines",
       "sourceName": "AwardTool LAX–FCO business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-rome-fco/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-arn-aa-57500",
@@ -3316,20 +3243,9 @@
       "dateWindow": "Dec 2026–Aug 2027",
       "availability": "Wide",
       "dealRating": "Excellent",
-      "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 29; 20 departure date(s) at this price in its recent observations. Example: Jan 12, 2027, 3 seat(s). Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, Finnair, British Airways, other partners. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22ARN%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-12%22%7D%5D",
-      "sampleDates": [
-        {
-          "date": "2027-01-12",
-          "label": "Jan 12, 2027",
-          "seats": 3,
-          "miles": 57500,
-          "stops": "2 stops",
-          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22ARN%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-12%22%7D%5D",
-          "observedAt": "2026-12-23",
-          "ageDays": 7
-        }
-      ],
+      "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 29; 20 departure date(s) at this price in its recent observations. Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, Finnair, British Airways, other partners. Confirm live on the airline site before booking.",
+      "airlineUrl": "https://www.aa.com/booking/search?type=OneWay&searchType=Award&from=LAX&to=ARN&pax=1&adult=1&cabin=BUSINESS%2CFIRST&locale=en_US&nearbyAirports=true&carriers=ALL&pos=US",
+      "sampleDates": [],
       "monthlyCounts": [
         {
           "month": "Dec 2026",
@@ -3378,10 +3294,10 @@
         }
       ],
       "confidence": "verify",
-      "confidenceNote": "2+ stops on partner airlines",
+      "confidenceNote": "No dates confirmed in the last week; 2+ stops on partner airlines",
       "sourceName": "AwardTool LAX–ARN business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-stockholm-arn/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-waw-aa-57500",
@@ -3413,7 +3329,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22WAW%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-24%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         },
         {
           "date": "2027-01-27",
@@ -3423,7 +3339,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22WAW%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-27%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -3467,7 +3383,7 @@
       "confidenceNote": "2+ stops on partner airlines",
       "sourceName": "AwardTool LAX–WAW business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-warsaw-waw/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-zrh-aa-57500",
@@ -3499,7 +3415,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22ZRH%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-05%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         },
         {
           "date": "2027-01-06",
@@ -3509,7 +3425,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22ZRH%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-06%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -3568,7 +3484,7 @@
       "confidenceNote": "Dates seen in the last week; up to 3 seats",
       "sourceName": "AwardTool LAX–ZRH business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-zurich-zrh/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lcy-lax-aa-57500",
@@ -3590,20 +3506,9 @@
       "dateWindow": "Dec 2026–Jan 2027, Mar 2027–Aug 2027",
       "availability": "Wide",
       "dealRating": "Excellent",
-      "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 29; 50 departure date(s) at this price in its recent observations. Example: Jan 12, 2027. Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LCY%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-12%22%7D%5D",
-      "sampleDates": [
-        {
-          "date": "2027-01-12",
-          "label": "Jan 12, 2027",
-          "seats": null,
-          "miles": 57500,
-          "stops": "Nonstop",
-          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LCY%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-12%22%7D%5D",
-          "observedAt": "2026-12-23",
-          "ageDays": 7
-        }
-      ],
+      "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 29; 50 departure date(s) at this price in its recent observations. Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways. Confirm live on the airline site before booking.",
+      "airlineUrl": "https://www.aa.com/booking/search?type=OneWay&searchType=Award&from=LCY&to=LAX&pax=1&adult=1&cabin=BUSINESS%2CFIRST&locale=en_US&nearbyAirports=true&carriers=ALL&pos=US",
+      "sampleDates": [],
       "monthlyCounts": [
         {
           "month": "Dec 2026",
@@ -3646,11 +3551,11 @@
           "miles": 57500
         }
       ],
-      "confidence": "high",
-      "confidenceNote": "Dates seen in the last week; seat count not reported",
+      "confidence": "verify",
+      "confidenceNote": "No dates confirmed in the last week",
       "sourceName": "AwardTool LCY–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/london-lcy-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31",
       "feesWarning": "High carrier surcharges (~$862). Common on British Airways."
     },
     {
@@ -3684,7 +3589,7 @@
           "stops": "Nonstop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LGW%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-02-11%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -3753,7 +3658,7 @@
       "confidenceNote": "Dates seen in the last week; seat count not reported",
       "sourceName": "AwardTool LGW–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/london-lgw-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31",
       "feesWarning": "High carrier surcharges (~$863). Common on British Airways."
     },
     {
@@ -3787,7 +3692,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LHR%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-19%22%7D%5D",
           "observedAt": "2026-12-25",
-          "ageDays": 5
+          "ageDays": 6
         }
       ],
       "monthlyCounts": [
@@ -3851,7 +3756,7 @@
       "confidenceNote": "Dates seen in the last week; up to 3 seats",
       "sourceName": "AwardTool LHR–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/london-lhr-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31",
       "feesWarning": "High carrier surcharges (~$409). Common on British Airways."
     },
     {
@@ -3885,7 +3790,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LHR%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22ONT%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-24%22%7D%5D",
           "observedAt": "2026-12-27",
-          "ageDays": 3
+          "ageDays": 4
         },
         {
           "date": "2027-01-28",
@@ -3895,7 +3800,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LHR%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22ONT%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-28%22%7D%5D",
           "observedAt": "2026-12-27",
-          "ageDays": 3
+          "ageDays": 4
         }
       ],
       "monthlyCounts": [
@@ -3929,7 +3834,7 @@
       "confidenceNote": "Dates seen in the last week; up to 2 seats",
       "sourceName": "AwardTool LHR–ONT business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/london-lhr-to-ontario-california-ont/business-class",
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31",
       "feesWarning": "High carrier surcharges (~$872). Common on British Airways."
     },
     {
@@ -3963,7 +3868,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LIN%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-15%22%7D%5D",
           "observedAt": "2026-12-27",
-          "ageDays": 3
+          "ageDays": 4
         }
       ],
       "monthlyCounts": [
@@ -4017,7 +3922,7 @@
       "confidenceNote": "2+ stops on partner airlines",
       "sourceName": "AwardTool LIN–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/milan-lin-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lis-lax-aa-57500",
@@ -4097,7 +4002,7 @@
       "confidenceNote": "No dates confirmed in the last week; 2+ stops on partner airlines",
       "sourceName": "AwardTool LIS–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/lisbon-lis-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "mad-lax-aa-57500",
@@ -4129,7 +4034,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22MAD%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-18%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         },
         {
           "date": "2027-02-03",
@@ -4139,7 +4044,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22MAD%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-02-03%22%7D%5D",
           "observedAt": "2026-12-28",
-          "ageDays": 2
+          "ageDays": 3
         }
       ],
       "monthlyCounts": [
@@ -4208,7 +4113,7 @@
       "confidenceNote": "Dates seen in the last week; up to 2 seats",
       "sourceName": "AwardTool MAD–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/madrid-mad-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "muc-lax-aa-57500",
@@ -4240,7 +4145,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22MUC%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-17%22%7D%5D",
           "observedAt": "2026-12-24",
-          "ageDays": 6
+          "ageDays": 7
         }
       ],
       "monthlyCounts": [
@@ -4294,7 +4199,7 @@
       "confidenceNote": "2+ stops on partner airlines",
       "sourceName": "AwardTool MUC–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/munich-muc-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "mxp-lax-aa-57500",
@@ -4327,7 +4232,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22MXP%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-11%22%7D%5D",
           "observedAt": "2026-12-28",
-          "ageDays": 2
+          "ageDays": 3
         },
         {
           "date": "2027-01-29",
@@ -4337,7 +4242,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22MXP%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-29%22%7D%5D",
           "observedAt": "2026-12-27",
-          "ageDays": 3
+          "ageDays": 4
         }
       ],
       "monthlyCounts": [
@@ -4396,7 +4301,7 @@
       "confidenceNote": "2+ stops on partner airlines",
       "sourceName": "AwardTool MXP–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/milan-mxp-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "ory-lax-aa-57500",
@@ -4429,7 +4334,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22ORY%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-11%22%7D%5D",
           "observedAt": "2026-12-28",
-          "ageDays": 2
+          "ageDays": 3
         }
       ],
       "monthlyCounts": [
@@ -4473,7 +4378,7 @@
       "confidenceNote": "Only 1 seat seen; 2+ stops on partner airlines",
       "sourceName": "AwardTool ORY–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/paris-ory-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "osl-lax-aa-57500",
@@ -4505,7 +4410,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22OSL%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-18%22%7D%5D",
           "observedAt": "2026-12-28",
-          "ageDays": 2
+          "ageDays": 3
         }
       ],
       "monthlyCounts": [
@@ -4554,7 +4459,7 @@
       "confidenceNote": "2+ stops on partner airlines",
       "sourceName": "AwardTool OSL–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/oslo-osl-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "psp-lhr-aa-57500",
@@ -4605,7 +4510,7 @@
       "confidenceNote": "No dates confirmed in the last week; 2+ stops on partner airlines",
       "sourceName": "AwardTool PSP–LHR business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/palm-springs-psp-to-london-lhr/business-class",
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31",
       "feesWarning": "High carrier surcharges (~$738). Common on British Airways."
     },
     {
@@ -4628,20 +4533,9 @@
       "dateWindow": "Dec 2026–Jan 2027, Mar 2027, Jun 2027–Aug 2027",
       "availability": "Wide",
       "dealRating": "Excellent",
-      "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 29; 37 departure date(s) at this price in its recent observations. Example: Jan 12, 2027. Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22STN%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-12%22%7D%5D",
-      "sampleDates": [
-        {
-          "date": "2027-01-12",
-          "label": "Jan 12, 2027",
-          "seats": null,
-          "miles": 57500,
-          "stops": "Nonstop",
-          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22STN%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-12%22%7D%5D",
-          "observedAt": "2026-12-23",
-          "ageDays": 7
-        }
-      ],
+      "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 29; 37 departure date(s) at this price in its recent observations. Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways. Confirm live on the airline site before booking.",
+      "airlineUrl": "https://www.aa.com/booking/search?type=OneWay&searchType=Award&from=STN&to=LAX&pax=1&adult=1&cabin=BUSINESS%2CFIRST&locale=en_US&nearbyAirports=true&carriers=ALL&pos=US",
+      "sampleDates": [],
       "monthlyCounts": [
         {
           "month": "Dec 2026",
@@ -4674,11 +4568,11 @@
           "miles": 57500
         }
       ],
-      "confidence": "high",
-      "confidenceNote": "Dates seen in the last week; seat count not reported",
+      "confidence": "verify",
+      "confidenceNote": "No dates confirmed in the last week",
       "sourceName": "AwardTool STN–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/london-stn-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31",
       "feesWarning": "High carrier surcharges (~$862). Common on British Airways."
     },
     {
@@ -4711,7 +4605,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22VCE%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-15%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         },
         {
           "date": "2027-01-16",
@@ -4721,7 +4615,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22VCE%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-16%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -4775,7 +4669,7 @@
       "confidenceNote": "Dates seen in the last week; up to 2 seats",
       "sourceName": "AwardTool VCE–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/venice-vce-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "waw-lax-aa-57500",
@@ -4807,7 +4701,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22WAW%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-07%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         },
         {
           "date": "2027-01-18",
@@ -4817,7 +4711,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22WAW%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-18%22%7D%5D",
           "observedAt": "2026-12-24",
-          "ageDays": 6
+          "ageDays": 7
         }
       ],
       "monthlyCounts": [
@@ -4871,7 +4765,7 @@
       "confidenceNote": "2+ stops on partner airlines",
       "sourceName": "AwardTool WAW–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/warsaw-waw-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "zrh-lax-aa-57500",
@@ -4903,7 +4797,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22ZRH%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-10%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         },
         {
           "date": "2027-01-11",
@@ -4913,7 +4807,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22ZRH%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-11%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -4982,7 +4876,7 @@
       "confidenceNote": "Dates seen in the last week; up to 3 seats",
       "sourceName": "AwardTool ZRH–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/zurich-zrh-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "icn-lax-aa-60000",
@@ -5015,7 +4909,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22ICN%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-18%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         },
         {
           "date": "2027-02-06",
@@ -5025,7 +4919,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22ICN%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-02-06%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -5049,7 +4943,7 @@
       "confidenceNote": "Dates seen in the last week; up to 3 seats",
       "sourceName": "AwardTool ICN–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/seoul-icn-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-icn-aa-60000",
@@ -5082,7 +4976,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22ICN%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-05%22%7D%5D",
           "observedAt": "2026-12-30",
-          "ageDays": 0
+          "ageDays": 1
         },
         {
           "date": "2027-01-06",
@@ -5092,7 +4986,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22ICN%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-06%22%7D%5D",
           "observedAt": "2026-12-30",
-          "ageDays": 0
+          "ageDays": 1
         },
         {
           "date": "2027-01-07",
@@ -5102,7 +4996,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22ICN%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-07%22%7D%5D",
           "observedAt": "2026-12-30",
-          "ageDays": 0
+          "ageDays": 1
         }
       ],
       "monthlyCounts": [
@@ -5121,7 +5015,7 @@
       "confidenceNote": "Dates seen in the last week; up to 3 seats",
       "sourceName": "AwardTool LAX–ICN business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-seoul-icn/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "del-lax-aa-70000",
@@ -5153,7 +5047,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22DEL%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-27%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         },
         {
           "date": "2027-02-09",
@@ -5163,7 +5057,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22DEL%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-02-09%22%7D%5D",
           "observedAt": "2026-12-26",
-          "ageDays": 4
+          "ageDays": 5
         }
       ],
       "monthlyCounts": [
@@ -5187,7 +5081,7 @@
       "confidenceNote": "2+ stops on partner airlines",
       "sourceName": "AwardTool DEL–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/new-delhi-del-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31",
       "feesWarning": "High carrier surcharges (~$821). Common on British Airways."
     },
     {
@@ -5248,7 +5142,7 @@
       "confidenceNote": "No dates confirmed in the last week",
       "sourceName": "AwardTool AGP–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/malaga-agp-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "ath-lax-united-88000",
@@ -5318,7 +5212,7 @@
       "confidenceNote": "No dates confirmed in the last week",
       "sourceName": "AwardTool ATH–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/athens-ath-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "bcn-lax-united-88000",
@@ -5388,7 +5282,7 @@
       "confidenceNote": "No dates confirmed in the last week",
       "sourceName": "AwardTool BCN–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/barcelona-bcn-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "bud-lax-united-88000",
@@ -5420,7 +5314,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=BUD&t=LAX&d=2027-01-27&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
           "observedAt": "2026-12-24",
-          "ageDays": 6
+          "ageDays": 7
         }
       ],
       "monthlyCounts": [
@@ -5474,7 +5368,7 @@
       "confidenceNote": "Only 1 seat seen",
       "sourceName": "AwardTool BUD–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/budapest-bud-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "cph-lax-united-88000",
@@ -5554,7 +5448,7 @@
       "confidenceNote": "No dates confirmed in the last week",
       "sourceName": "AwardTool CPH–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/copenhagen-cph-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "fco-lax-united-88000",
@@ -5640,7 +5534,7 @@
       "confidenceNote": "No dates confirmed in the last week",
       "sourceName": "AwardTool FCO–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/rome-fco-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "fra-lax-united-88000",
@@ -5672,7 +5566,7 @@
           "stops": "Nonstop",
           "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=FRA&t=LAX&d=2027-02-17&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
           "observedAt": "2026-12-25",
-          "ageDays": 5
+          "ageDays": 6
         }
       ],
       "monthlyCounts": [
@@ -5726,7 +5620,7 @@
       "confidenceNote": "Dates seen in the last week; up to 9 seats",
       "sourceName": "AwardTool FRA–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/frankfurt-fra-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "ham-lax-united-88000",
@@ -5781,7 +5675,7 @@
       "confidenceNote": "No dates confirmed in the last week",
       "sourceName": "AwardTool HAM–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/hamburg-ham-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "ist-lax-united-88000",
@@ -5814,7 +5708,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=IST&t=LAX&d=2027-02-16&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
           "observedAt": "2026-12-30",
-          "ageDays": 0
+          "ageDays": 1
         },
         {
           "date": "2027-02-25",
@@ -5824,7 +5718,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=IST&t=LAX&d=2027-02-25&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
           "observedAt": "2026-12-30",
-          "ageDays": 0
+          "ageDays": 1
         }
       ],
       "monthlyCounts": [
@@ -5873,7 +5767,7 @@
       "confidenceNote": "Dates seen in the last week; up to 7 seats",
       "sourceName": "AwardTool IST–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/istanbul-ist-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-cph-united-88000",
@@ -5905,7 +5799,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=CPH&d=2027-01-28&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
           "observedAt": "2026-12-24",
-          "ageDays": 6
+          "ageDays": 7
         },
         {
           "date": "2027-02-02",
@@ -5915,7 +5809,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=CPH&d=2027-02-02&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
           "observedAt": "2026-12-24",
-          "ageDays": 6
+          "ageDays": 7
         }
       ],
       "monthlyCounts": [
@@ -5954,7 +5848,7 @@
       "confidenceNote": "Dates seen in the last week; up to 4 seats",
       "sourceName": "AwardTool LAX–CPH business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-copenhagen-cph/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-fra-united-88000",
@@ -5986,7 +5880,7 @@
           "stops": "Nonstop",
           "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=FRA&d=2027-02-03&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
           "observedAt": "2026-12-28",
-          "ageDays": 2
+          "ageDays": 3
         }
       ],
       "monthlyCounts": [
@@ -6040,7 +5934,7 @@
       "confidenceNote": "Dates seen in the last week; up to 6 seats",
       "sourceName": "AwardTool LAX–FRA business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-frankfurt-fra/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-hel-united-88000",
@@ -6072,7 +5966,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=HEL&d=2027-01-26&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
           "observedAt": "2026-12-27",
-          "ageDays": 3
+          "ageDays": 4
         }
       ],
       "monthlyCounts": [
@@ -6111,7 +6005,7 @@
       "confidenceNote": "Only 1 seat seen",
       "sourceName": "AwardTool LAX–HEL business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-helsinki-hel/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-lhr-united-88000",
@@ -6144,7 +6038,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=LHR&d=2027-02-09&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -6178,7 +6072,7 @@
       "confidenceNote": "Dates seen in the last week; up to 3 seats",
       "sourceName": "AwardTool LAX–LHR business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-london-lhr/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-mxp-united-88000",
@@ -6239,7 +6133,7 @@
       "confidenceNote": "No dates confirmed in the last week",
       "sourceName": "AwardTool LAX–MXP business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-milan-mxp/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-waw-united-88000",
@@ -6271,7 +6165,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=WAW&d=2027-01-28&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         },
         {
           "date": "2027-02-27",
@@ -6281,7 +6175,7 @@
           "stops": "Nonstop",
           "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=WAW&d=2027-02-27&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -6335,7 +6229,7 @@
       "confidenceNote": "Dates seen in the last week; up to 3 seats",
       "sourceName": "AwardTool LAX–WAW business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-warsaw-waw/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lis-lax-united-88000",
@@ -6367,7 +6261,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LIS&t=LAX&d=2027-02-03&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -6416,7 +6310,7 @@
       "confidenceNote": "Dates seen in the last week; up to 9 seats",
       "sourceName": "AwardTool LIS–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/lisbon-lis-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "mad-lax-united-88000",
@@ -6448,7 +6342,7 @@
           "stops": "3 stops",
           "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=MAD&t=LAX&d=2027-02-19&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
           "observedAt": "2026-12-28",
-          "ageDays": 2
+          "ageDays": 3
         }
       ],
       "monthlyCounts": [
@@ -6497,7 +6391,7 @@
       "confidenceNote": "Dates seen in the last week; up to 4 seats",
       "sourceName": "AwardTool MAD–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/madrid-mad-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "muc-lax-united-88000",
@@ -6577,7 +6471,7 @@
       "confidenceNote": "No dates confirmed in the last week",
       "sourceName": "AwardTool MUC–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/munich-muc-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "vce-lax-united-88000",
@@ -6652,7 +6546,7 @@
       "confidenceNote": "No dates confirmed in the last week",
       "sourceName": "AwardTool VCE–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/venice-vce-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "waw-lax-united-88000",
@@ -6727,7 +6621,7 @@
       "confidenceNote": "No dates confirmed in the last week",
       "sourceName": "AwardTool WAW–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/warsaw-waw-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "del-lax-united-93500",
@@ -6759,7 +6653,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=DEL&t=LAX&d=2027-01-28&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -6773,7 +6667,7 @@
       "confidenceNote": "Only 1 seat seen",
       "sourceName": "AwardTool DEL–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/new-delhi-del-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "bkk-lax-united-110000",
@@ -6849,7 +6743,7 @@
       "confidenceNote": "No dates confirmed in the last week",
       "sourceName": "AwardTool BKK–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/bangkok-bkk-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "hnd-lax-united-110000",
@@ -6882,7 +6776,7 @@
           "stops": "Nonstop",
           "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=HND&t=LAX&d=2027-01-28&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
           "observedAt": "2026-12-30",
-          "ageDays": 0
+          "ageDays": 1
         }
       ],
       "monthlyCounts": [
@@ -6936,7 +6830,7 @@
       "confidenceNote": "Dates seen in the last week; up to 2 seats",
       "sourceName": "AwardTool HND–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/tokyo-hnd-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "icn-lax-united-110000",
@@ -6972,7 +6866,7 @@
       "confidenceNote": "No dates confirmed in the last week",
       "sourceName": "AwardTool ICN–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/seoul-icn-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "kix-lax-united-110000",
@@ -7008,7 +6902,7 @@
       "confidenceNote": "No dates confirmed in the last week",
       "sourceName": "AwardTool KIX–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/osaka-kix-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-bkk-united-110000",
@@ -7030,20 +6924,9 @@
       "dateWindow": "Dec 2026, Aug 2027, Oct 2027",
       "availability": "Wide",
       "dealRating": "Good",
-      "notes": "Bookable with United MileagePlus miles: 110,000 miles one-way in business, 1 stop. AwardTool observed this program's price on Dec 30; 64 departure date(s) at this price in its recent observations. Example: Dec 30, 2026, 4 seat(s). Airlines seen on this route by AwardTool: ITA Airways, EVA Air, Air China, Air Dolomiti, other partners. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=BKK&d=2026-12-30&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
-      "sampleDates": [
-        {
-          "date": "2026-12-30",
-          "label": "Dec 30, 2026",
-          "seats": 4,
-          "miles": 110000,
-          "stops": "1 stop",
-          "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=BKK&d=2026-12-30&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
-          "observedAt": "2026-12-29",
-          "ageDays": 1
-        }
-      ],
+      "notes": "Bookable with United MileagePlus miles: 110,000 miles one-way in business, 1 stop. AwardTool observed this program's price on Dec 30; 64 departure date(s) at this price in its recent observations. Airlines seen on this route by AwardTool: ITA Airways, EVA Air, Air China, Air Dolomiti, other partners. Confirm live on the airline site before booking.",
+      "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=BKK&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
+      "sampleDates": [],
       "monthlyCounts": [
         {
           "month": "Dec 2026",
@@ -7061,11 +6944,11 @@
           "miles": 110000
         }
       ],
-      "confidence": "high",
-      "confidenceNote": "Dates seen in the last week; up to 4 seats",
+      "confidence": "verify",
+      "confidenceNote": "No dates confirmed in the last week",
       "sourceName": "AwardTool LAX–BKK business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-bangkok-bkk/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-hnd-united-110000",
@@ -7087,7 +6970,7 @@
       "dateWindow": "Dec 2026–Feb 2027, Apr 2027, Aug 2027–Oct 2027",
       "availability": "Wide",
       "dealRating": "Good",
-      "notes": "Bookable with United MileagePlus miles: 110,000 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 30; 183 departure date(s) at this price in its recent observations. Example: Jan 2, 2027, 7 seat(s). Operating carriers observed for this award: ANA. AwardClaw shows a current saver drop at 110,000 listing United MileagePlus with 1 outbound flights (Jan 2027). Confirm live on the airline site before booking.",
+      "notes": "Bookable with United MileagePlus miles: 110,000 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 30; 183 departure date(s) at this price in its recent observations. Example: Jan 2, 2027, 7 seat(s). Operating carriers observed for this award: ANA. Confirm live on the airline site before booking.",
       "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=HND&d=2027-01-02&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
       "sampleDates": [
         {
@@ -7098,7 +6981,7 @@
           "stops": "Nonstop",
           "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=HND&d=2027-01-02&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -7142,7 +7025,7 @@
       "confidenceNote": "Dates seen in the last week; up to 7 seats",
       "sourceName": "AwardTool LAX–HND business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-tokyo-hnd/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-nrt-united-110000",
@@ -7164,7 +7047,7 @@
       "dateWindow": "Dec 2026–Feb 2027, Apr 2027–Jun 2027, Aug 2027–Nov 2027",
       "availability": "Wide",
       "dealRating": "Good",
-      "notes": "Bookable with United MileagePlus miles: 110,000 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 30; 274 departure date(s) at this price in its recent observations. Example: Jan 2, 2027, 7 seat(s). Operating carriers observed for this award: ANA. AwardClaw shows a current saver drop at 110,000 listing United MileagePlus with 1 outbound flights (Jan 2027). Confirm live on the airline site before booking.",
+      "notes": "Bookable with United MileagePlus miles: 110,000 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 30; 274 departure date(s) at this price in its recent observations. Example: Jan 2, 2027, 7 seat(s). Operating carriers observed for this award: ANA. Confirm live on the airline site before booking.",
       "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=NRT&d=2027-01-01&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
       "sampleDates": [
         {
@@ -7175,7 +7058,7 @@
           "stops": "Nonstop",
           "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=NRT&d=2027-01-01&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         },
         {
           "date": "2027-01-02",
@@ -7185,7 +7068,7 @@
           "stops": "Nonstop",
           "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=LAX&t=NRT&d=2027-01-02&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -7244,7 +7127,7 @@
       "confidenceNote": "Dates seen in the last week; up to 7 seats",
       "sourceName": "AwardTool LAX–NRT business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-tokyo-nrt/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "nrt-lax-united-110000",
@@ -7277,7 +7160,7 @@
           "stops": "Nonstop",
           "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=NRT&t=LAX&d=2027-01-20&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -7326,7 +7209,7 @@
       "confidenceNote": "Dates seen in the last week; up to 2 seats",
       "sourceName": "AwardTool NRT–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/tokyo-nrt-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "cdg-psp-aa-57500",
@@ -7367,7 +7250,7 @@
       "confidenceNote": "No dates confirmed in the last week; 2+ stops on partner airlines",
       "sourceName": "AwardTool CDG–PSP business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/paris-cdg-to-palm-springs-psp/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "fco-ont-aa-57500",
@@ -7403,7 +7286,7 @@
       "confidenceNote": "No dates confirmed in the last week; 2+ stops on partner airlines",
       "sourceName": "AwardTool FCO–ONT business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/rome-fco-to-ontario-california-ont/business-class",
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31",
       "feesWarning": "High carrier surcharges (~$1,045). Common on British Airways."
     },
     {
@@ -7439,7 +7322,7 @@
       "confidenceNote": "No dates confirmed in the last week; 2+ stops on partner airlines",
       "sourceName": "AwardTool MAD–ONT business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/madrid-mad-to-ontario-california-ont/business-class",
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31",
       "feesWarning": "High carrier surcharges (~$1,030). Common on British Airways."
     },
     {
@@ -7480,7 +7363,7 @@
       "confidenceNote": "No dates confirmed in the last week",
       "sourceName": "AwardTool MUC–PSP business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/munich-muc-to-palm-springs-psp/business-class",
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31",
       "feesWarning": "High carrier surcharges (~$1,100). Common on British Airways."
     },
     {
@@ -7516,7 +7399,7 @@
       "confidenceNote": "No dates confirmed in the last week; 2+ stops on partner airlines",
       "sourceName": "AwardTool ONT–BCN business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/ontario-california-ont-to-barcelona-bcn/business-class",
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31",
       "feesWarning": "High carrier surcharges (~$759). Common on British Airways."
     },
     {
@@ -7563,7 +7446,7 @@
       "confidenceNote": "No dates confirmed in the last week",
       "sourceName": "AwardTool ONT–LHR business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/ontario-california-ont-to-london-lhr/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "psp-ams-aa-57500",
@@ -7603,7 +7486,7 @@
       "confidenceNote": "No dates confirmed in the last week; 2+ stops on partner airlines",
       "sourceName": "AwardTool PSP–AMS business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/palm-springs-psp-to-amsterdam-ams/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "psp-ath-aa-57500",
@@ -7643,7 +7526,7 @@
       "confidenceNote": "No dates confirmed in the last week; 2+ stops on partner airlines",
       "sourceName": "AwardTool PSP–ATH business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/palm-springs-psp-to-athens-ath/business-class",
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31",
       "feesWarning": "High carrier surcharges (~$759). Common on British Airways."
     },
     {
@@ -7665,19 +7548,9 @@
       "dateWindow": "Jan 2027–Mar 2027, Jun 2027",
       "availability": "Good",
       "dealRating": "Excellent",
-      "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 29; 7 departure date(s) at this price in its recent observations. Example: Jan 30, 2027, 2 seat(s). Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways, Iberia, other partners. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22VLC%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-30%22%7D%5D",
+      "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 29; 7 departure date(s) at this price in its recent observations. Example: Feb 19, 2027, 3 seat(s). Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways, Iberia, other partners. Confirm live on the airline site before booking.",
+      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22VLC%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-02-19%22%7D%5D",
       "sampleDates": [
-        {
-          "date": "2027-01-30",
-          "label": "Jan 30, 2027",
-          "seats": 2,
-          "miles": 57500,
-          "stops": "2 stops",
-          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22VLC%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-30%22%7D%5D",
-          "observedAt": "2026-12-23",
-          "ageDays": 7
-        },
         {
           "date": "2027-02-19",
           "label": "Feb 19, 2027",
@@ -7686,7 +7559,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22VLC%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-02-19%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -7715,7 +7588,7 @@
       "confidenceNote": "2+ stops on partner airlines",
       "sourceName": "AwardTool VLC–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/valencia-vlc-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "vlc-lax-united-88000",
@@ -7736,20 +7609,9 @@
       "dateWindow": "Feb 2027, Aug 2027",
       "availability": "Good",
       "dealRating": "Good",
-      "notes": "Bookable with United MileagePlus miles: 88,000 miles one-way in business, 3 stops. AwardTool observed this program's price on Dec 29; 6 departure date(s) at this price in its recent observations. Example: Feb 1, 2027, 2 seat(s). Airlines seen on this route by AwardTool: Discover Airlines, Air Canada, ITA Airways, JetBlue, other partners. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights?f=VLC&t=LAX&d=2027-02-01&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
-      "sampleDates": [
-        {
-          "date": "2027-02-01",
-          "label": "Feb 1, 2027",
-          "seats": 2,
-          "miles": 88000,
-          "stops": "3 stops",
-          "bookingUrl": "https://www.united.com/en/us/fsr/choose-flights?f=VLC&t=LAX&d=2027-02-01&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
-          "observedAt": "2026-12-23",
-          "ageDays": 7
-        }
-      ],
+      "notes": "Bookable with United MileagePlus miles: 88,000 miles one-way in business, 3 stops. AwardTool observed this program's price on Dec 29; 6 departure date(s) at this price in its recent observations. Airlines seen on this route by AwardTool: Discover Airlines, Air Canada, ITA Airways, JetBlue, other partners. Confirm live on the airline site before booking.",
+      "airlineUrl": "https://www.united.com/en/us/fsr/choose-flights?f=VLC&t=LAX&tt=1&at=1&sc=7&px=1&taxng=1&newHP=True&clm=7&st=bestmatches&tqp=A&act=2",
+      "sampleDates": [],
       "monthlyCounts": [
         {
           "month": "Feb 2027",
@@ -7762,11 +7624,11 @@
           "miles": 88000
         }
       ],
-      "confidence": "high",
-      "confidenceNote": "Dates seen in the last week; up to 2 seats",
+      "confidence": "verify",
+      "confidenceNote": "No dates confirmed in the last week",
       "sourceName": "AwardTool VLC–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/valencia-vlc-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "bcn-ont-aa-57500",
@@ -7801,7 +7663,7 @@
       "confidenceNote": "No dates confirmed in the last week; 2+ stops on partner airlines",
       "sourceName": "AwardTool BCN–ONT business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/barcelona-bcn-to-ontario-california-ont/business-class",
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31",
       "feesWarning": "High carrier surcharges (~$1,018). Common on British Airways."
     },
     {
@@ -7838,7 +7700,7 @@
       "confidenceNote": "No dates confirmed in the last week; 2+ stops on partner airlines",
       "sourceName": "AwardTool CDG–ONT business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/paris-cdg-to-ontario-california-ont/business-class",
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31",
       "feesWarning": "High carrier surcharges (~$1,167). Common on British Airways."
     },
     {
@@ -7868,7 +7730,7 @@
       "confidenceNote": "No dates confirmed in the last week; 2+ stops on partner airlines",
       "sourceName": "AwardTool DUB–ONT business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/dublin-dub-to-ontario-california-ont/business-class",
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31",
       "feesWarning": "High carrier surcharges (~$1,014). Common on British Airways."
     },
     {
@@ -7905,7 +7767,7 @@
       "confidenceNote": "No dates confirmed in the last week; 2+ stops on partner airlines",
       "sourceName": "AwardTool FCO–PSP business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/rome-fco-to-palm-springs-psp/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-ltn-aa-57500",
@@ -7938,7 +7800,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22LTN%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-05%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         },
         {
           "date": "2027-01-12",
@@ -7948,7 +7810,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22LTN%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-12%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [],
@@ -7956,7 +7818,7 @@
       "confidenceNote": "Dates seen in the last week; up to 3 seats",
       "sourceName": "AwardTool LAX–LTN business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-london-ltn/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "ltn-lax-aa-57500",
@@ -7978,36 +7840,15 @@
       "dateWindow": "Jan 12, 2027, Jan 13, 2027",
       "availability": "Limited",
       "dealRating": "Excellent",
-      "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 29; 0 departure date(s) at this price in its recent observations. Example: Jan 12, 2027. Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LTN%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-12%22%7D%5D",
-      "sampleDates": [
-        {
-          "date": "2027-01-12",
-          "label": "Jan 12, 2027",
-          "seats": null,
-          "miles": 57500,
-          "stops": "Nonstop",
-          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LTN%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-12%22%7D%5D",
-          "observedAt": "2026-12-23",
-          "ageDays": 7
-        },
-        {
-          "date": "2027-01-13",
-          "label": "Jan 13, 2027",
-          "seats": 3,
-          "miles": 57500,
-          "stops": "1 stop",
-          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LTN%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22LAX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-13%22%7D%5D",
-          "observedAt": "2026-12-23",
-          "ageDays": 7
-        }
-      ],
+      "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, nonstop. AwardTool observed this program's price on Dec 29; 0 departure date(s) at this price in its recent observations. Airlines seen on this route by AwardTool: American Airlines, Alaska Airlines, British Airways. Confirm live on the airline site before booking.",
+      "airlineUrl": "https://www.aa.com/booking/search?type=OneWay&searchType=Award&from=LTN&to=LAX&pax=1&adult=1&cabin=BUSINESS%2CFIRST&locale=en_US&nearbyAirports=true&carriers=ALL&pos=US",
+      "sampleDates": [],
       "monthlyCounts": [],
-      "confidence": "high",
-      "confidenceNote": "Dates seen in the last week; up to 3 seats",
+      "confidence": "verify",
+      "confidenceNote": "No dates confirmed in the last week",
       "sourceName": "AwardTool LTN–LAX business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/london-ltn-to-los-angeles-lax/business-class",
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31",
       "feesWarning": "High carrier surcharges (~$409). Common on British Airways."
     },
     {
@@ -8029,20 +7870,9 @@
       "dateWindow": "Dec 2026",
       "availability": "Limited",
       "dealRating": "Excellent",
-      "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 28; 1 departure date(s) at this price in its recent observations. Example: Dec 30, 2026, 3 seat(s). Airlines seen on this route by AwardTool: American Airlines, British Airways. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22ONT%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22LIS%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222026-12-30%22%7D%5D",
-      "sampleDates": [
-        {
-          "date": "2026-12-30",
-          "label": "Dec 30, 2026",
-          "seats": 3,
-          "miles": 57500,
-          "stops": "2 stops",
-          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22ONT%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22LIS%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222026-12-30%22%7D%5D",
-          "observedAt": "2026-12-28",
-          "ageDays": 2
-        }
-      ],
+      "notes": "Bookable with American Airlines AAdvantage miles: 57,500 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 28; 1 departure date(s) at this price in its recent observations. Airlines seen on this route by AwardTool: American Airlines, British Airways. Confirm live on the airline site before booking.",
+      "airlineUrl": "https://www.aa.com/booking/search?type=OneWay&searchType=Award&from=ONT&to=LIS&pax=1&adult=1&cabin=BUSINESS%2CFIRST&locale=en_US&nearbyAirports=true&carriers=ALL&pos=US",
+      "sampleDates": [],
       "monthlyCounts": [
         {
           "month": "Dec 2026",
@@ -8051,10 +7881,10 @@
         }
       ],
       "confidence": "verify",
-      "confidenceNote": "2+ stops on partner airlines",
+      "confidenceNote": "No dates confirmed in the last week; 2+ stops on partner airlines",
       "sourceName": "AwardTool ONT–LIS business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/ontario-california-ont-to-lisbon-lis/business-class",
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31",
       "feesWarning": "High carrier surcharges (~$756). Common on British Airways."
     },
     {
@@ -8090,7 +7920,7 @@
       "confidenceNote": "No dates confirmed in the last week; 2+ stops on partner airlines",
       "sourceName": "AwardTool ONT–MAD business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/ontario-california-ont-to-madrid-mad/business-class",
-      "verifiedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31",
       "feesWarning": "High carrier surcharges (~$759). Common on British Airways."
     },
     {
@@ -8124,7 +7954,7 @@
           "stops": "1 stop",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22KIX%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-02-27%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -8143,7 +7973,7 @@
       "confidenceNote": "Dates seen in the last week; seat count not reported",
       "sourceName": "AwardTool LAX–KIX business class + AwardClaw LAX route page",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-osaka-kix/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-pek-aa-70000",
@@ -8176,7 +8006,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22PEK%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-25%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         },
         {
           "date": "2027-01-28",
@@ -8186,7 +8016,7 @@
           "stops": "2 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22PEK%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-28%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -8200,7 +8030,7 @@
       "confidenceNote": "2+ stops on partner airlines",
       "sourceName": "AwardTool LAX–PEK business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-beijing-pek/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "lax-pvg-aa-70000",
@@ -8222,20 +8052,9 @@
       "dateWindow": "Dec 2026",
       "availability": "Limited",
       "dealRating": "Excellent",
-      "notes": "Bookable with American Airlines AAdvantage miles: 70,000 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 30; 2 departure date(s) at this price in its recent observations. Example: Dec 30, 2026, 1 seat(s). Airlines seen on this route by AwardTool: American Airlines, Japan Airlines. Confirm live on the airline site before booking.",
-      "airlineUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22PVG%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222026-12-30%22%7D%5D",
-      "sampleDates": [
-        {
-          "date": "2026-12-30",
-          "label": "Dec 30, 2026",
-          "seats": 1,
-          "miles": 70000,
-          "stops": "2 stops",
-          "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22LAX%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22PVG%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222026-12-30%22%7D%5D",
-          "observedAt": "2026-12-29",
-          "ageDays": 1
-        }
-      ],
+      "notes": "Bookable with American Airlines AAdvantage miles: 70,000 miles one-way in business, 2 stops. AwardTool observed this program's price on Dec 30; 2 departure date(s) at this price in its recent observations. Airlines seen on this route by AwardTool: American Airlines, Japan Airlines. Confirm live on the airline site before booking.",
+      "airlineUrl": "https://www.aa.com/booking/search?type=OneWay&searchType=Award&from=LAX&to=PVG&pax=1&adult=1&cabin=BUSINESS%2CFIRST&locale=en_US&nearbyAirports=true&carriers=ALL&pos=US",
+      "sampleDates": [],
       "monthlyCounts": [
         {
           "month": "Dec 2026",
@@ -8244,10 +8063,10 @@
         }
       ],
       "confidence": "verify",
-      "confidenceNote": "Only 1 seat seen; 2+ stops on partner airlines",
+      "confidenceNote": "No dates confirmed in the last week; 2+ stops on partner airlines",
       "sourceName": "AwardTool LAX–PVG business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/los-angeles-lax-to-shanghai-pvg/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     {
       "id": "tpe-ont-aa-70000",
@@ -8280,7 +8099,7 @@
           "stops": "3 stops",
           "bookingUrl": "https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Award&cabin=BUSINESS%2CFIRST&carriers=ALL&slices=%5B%7B%22orig%22%3A%22TPE%22%2C%22origNearby%22%3Atrue%2C%22dest%22%3A%22ONT%22%2C%22destNearby%22%3Atrue%2C%22date%22%3A%222027-01-19%22%7D%5D",
           "observedAt": "2026-12-29",
-          "ageDays": 1
+          "ageDays": 2
         }
       ],
       "monthlyCounts": [
@@ -8294,7 +8113,7 @@
       "confidenceNote": "Only 1 seat seen; 2+ stops on partner airlines",
       "sourceName": "AwardTool TPE–ONT business class",
       "sourceUrl": "https://www.awardtool.com/award-flights/taipei-tpe-to-ontario-california-ont/business-class",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     }
   ]
 }
