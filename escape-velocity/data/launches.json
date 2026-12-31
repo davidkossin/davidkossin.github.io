@@ -1,15 +1,61 @@
 {
-  "updated": "2026-12-30T19:44:30Z",
+  "updated": "2026-12-31T01:09:09Z",
   "source": "https://ll.thespacedevs.com/2.3.0/",
   "count": 30,
   "launches": [
     {
+      "id": "c277ebf9-3ce3-49d6-b212-2f350a2b89ee",
+      "name": "Falcon 9 Block 5 | Amazon Leo (LF-05)",
+      "slug": "falcon-9-block-5-amazon-leo-lf-05",
+      "net": "2027-01-07T23:49:00Z",
+      "window_start": "2027-01-07T23:49:00Z",
+      "window_end": "2027-01-08T03:06:00Z",
+      "status": {
+        "id": 8,
+        "name": "To Be Confirmed",
+        "abbrev": "TBC"
+      },
+      "net_precision": {
+        "abbrev": "MIN",
+        "name": "Minute"
+      },
+      "provider": "SpaceX",
+      "provider_abbrev": "SpX",
+      "vehicle": {
+        "name": "Falcon 9 Block 5",
+        "family": "falcon9",
+        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
+        "length_m": 70.0,
+        "diameter_m": 3.65
+      },
+      "mission": {
+        "name": "Amazon Leo (LF-05)",
+        "type": "Communications",
+        "description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
+        "orbit": "Low Earth Orbit",
+        "orbit_abbrev": "LEO"
+      },
+      "pad": {
+        "name": "Space Launch Complex 40",
+        "location": "Cape Canaveral SFS, FL, USA",
+        "country_code": "US"
+      },
+      "vandenberg": false,
+      "webcasts": [],
+      "webcast_live": false,
+      "image": {
+        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
+        "credit": "SpaceX"
+      },
+      "probability": null
+    },
+    {
       "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
       "name": "Falcon 9 Block 5 | USSF-494",
       "slug": "falcon-9-block-5-ussf-494",
-      "net": "2027-01-04T00:11:00Z",
-      "window_start": "2027-01-04T00:11:00Z",
-      "window_end": "2027-01-04T04:11:00Z",
+      "net": "2027-01-08T23:02:00Z",
+      "window_start": "2027-01-08T23:02:00Z",
+      "window_end": "2027-01-09T03:02:00Z",
       "status": {
         "id": 1,
         "name": "Go for Launch",
@@ -61,52 +107,6 @@
       "webcast_live": false,
       "image": {
         "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_thumbnail_20260816171423.jpeg",
-        "credit": "SpaceX"
-      },
-      "probability": null
-    },
-    {
-      "id": "c277ebf9-3ce3-49d6-b212-2f350a2b89ee",
-      "name": "Falcon 9 Block 5 | Amazon Leo (LF-05)",
-      "slug": "falcon-9-block-5-amazon-leo-lf-05",
-      "net": "2027-01-07T23:49:00Z",
-      "window_start": "2027-01-07T23:49:00Z",
-      "window_end": "2027-01-08T03:06:00Z",
-      "status": {
-        "id": 8,
-        "name": "To Be Confirmed",
-        "abbrev": "TBC"
-      },
-      "net_precision": {
-        "abbrev": "MIN",
-        "name": "Minute"
-      },
-      "provider": "SpaceX",
-      "provider_abbrev": "SpX",
-      "vehicle": {
-        "name": "Falcon 9 Block 5",
-        "family": "falcon9",
-        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
-        "length_m": 70.0,
-        "diameter_m": 3.65
-      },
-      "mission": {
-        "name": "Amazon Leo (LF-05)",
-        "type": "Communications",
-        "description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
-        "orbit": "Low Earth Orbit",
-        "orbit_abbrev": "LEO"
-      },
-      "pad": {
-        "name": "Space Launch Complex 40",
-        "location": "Cape Canaveral SFS, FL, USA",
-        "country_code": "US"
-      },
-      "vandenberg": false,
-      "webcasts": [],
-      "webcast_live": false,
-      "image": {
-        "url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193628.jpeg",
         "credit": "SpaceX"
       },
       "probability": null
